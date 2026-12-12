@@ -506,6 +506,48 @@ aside{padding:20px 12px 40px}
 .concl-line b{color:var(--blue2)}
 @media(max-width:900px){main{padding:22px 16px 80px}h1{font-size:24px}.wb-big{font-size:44px}.hero-num{font-size:44px}}
 
+
+/* ===== 首页去重三块：今天先做什么 / 进度一句话 / 角色泳道 ===== */
+.home-today{display:grid;grid-template-columns:1.65fr .85fr;gap:18px;margin:4px 0 18px;align-items:stretch}
+.home-today .wb-card{margin:0}
+.home-short{display:flex;flex-direction:column;gap:12px}
+.home-short h2{margin:0 0 2px;font-size:17px}
+.home-short .qa{flex:1;display:flex;flex-direction:column;justify-content:center}
+.home-progress{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);
+  padding:16px 24px;margin:0 0 18px;font-size:14.5px;color:var(--ink2)}
+.home-progress .hp-label{font-weight:700;color:var(--ink)}
+.home-progress b{font-family:var(--serif);font-size:22px;color:var(--blue2);margin:0 2px}
+.home-progress small{color:var(--mut);font-size:12.5px;margin-left:6px}
+.home-progress .hp-sep{width:1px;height:26px;background:var(--line)}
+@media(max-width:900px){.home-today{grid-template-columns:1fr}
+  .home-progress{gap:8px 16px;padding:14px 18px}.home-progress .hp-sep{display:none}}
+.grp-done{color:var(--green);font-size:11px;letter-spacing:0}
+/* ===== 泳道四角色标识色（低饱和，只做区分） ===== */
+.role-0{--rc:#14532d;--rc-bg:#e7f0e2}
+.role-1{--rc:#9c5a10;--rc-bg:#f7ead2}
+.role-2{--rc:#41607a;--rc-bg:#e3ebf2}
+.role-3{--rc:#9a4636;--rc-bg:#f6e3dd}
+.sw-role{background:var(--rc-bg);border-color:var(--rc-bg);border-left:5px solid var(--rc)}
+.sw-role b{color:var(--rc);font-size:13.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sw-swatch{width:11px;height:11px;border-radius:3px;background:var(--rc);flex:0 0 auto}
+.sw-me{background:#fff;color:var(--rc);border-radius:99px;padding:0 8px;font-size:11px;
+  font-weight:800;line-height:18px;white-space:nowrap}
+.sw-role.on{background:var(--rc);border-color:var(--rc);border-left:5px solid var(--rc)}
+.sw-role.on b{color:#fff}.sw-role.on .sw-swatch{background:#fff}
+.sw-role.on .sw-me{color:var(--rc)}
+.sw-cell{background:#fff;background:color-mix(in srgb,var(--rc-bg) 42%,#fff);
+  border-left:3px solid var(--rc)}
+.sw-cell:hover{background:var(--rc-bg);border-color:var(--rc)}
+.sw-act:before{background:var(--rc)}
+.sw-cell.cur-row{background:var(--rc-bg);border-color:var(--rc);border-left-width:5px}
+.sw-cell.cur-col{background:#fff;background:color-mix(in srgb,var(--rc-bg) 42%,#fff);
+  border-color:#8fae8a;box-shadow:inset 0 0 0 1px #8fae8a}
+.sw-cell.cur-col.cur-row{background:var(--rc-bg);border-color:var(--rc);
+  box-shadow:inset 0 0 0 1px var(--rc)}
+.sw-legend-roles{display:inline-flex;flex-wrap:wrap;gap:6px 14px;vertical-align:middle;margin-left:4px}
+.sw-legend-roles span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-weight:600}
+.sw-legend-roles i{width:11px;height:11px;border-radius:3px;background:var(--rc);display:inline-block}
 </style>
 </head>
 <body>
@@ -730,10 +772,10 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
    口径冲突、风险台账作为第五步的门槛支撑页紧跟其后。
    低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
- [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"],["video","产品档案","产品是什么、指标带什么条件"]]],
- [2,"补资料",[["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
+ [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
+ [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
  [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
- [4,"五步法研判",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","第一步 · 24 个必答问题"],["chainmap","② 产业链地图","第二步 · 谁向谁收钱，一图看清"],["f2","② 钱在哪","第二步 · 产业链与议价权底表"],["translator","③ 翻译器","第三步 · 四问对齐 + 16 条红线"],["f3","③ 术语解码","第三步 · 黑话翻译成人话"],["f4","④ 核对证据","第四步 · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","第五步 · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","第五步支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","第五步支撑 · 分级风险与处置"]]],
+ [4,"五步法研判",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
  [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
  [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
  [0,"更多",[["division","双方分工","谁负责什么"],["extindex","外部索引","公开信息登记回链"],["links","外链中心","官方站点直达"]]]];
@@ -754,16 +796,12 @@ function stepHint(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===5)return g===5?"可进入估值测算":"门槛未关先不谈";
  if(step===6)return "结论 · 导出 · 留痕";
  return "";}
-function pathBar(){const here=PATH.find(p=>p.key===cur),curStep=here?here.step:0;
- return `<nav class="pathbar" aria-label="尽调主路径">
- <div class="pb-steps">${GROUPS.filter(g=>g[0]>0).map(([step,name,pages])=>{const done=stepDone(step),on=step===curStep;
-  return `<button class="pstep ${done?"done":""} ${on?"on":""}" onclick="go('${pages[0][0]}')" aria-label="第 ${step} 步 ${name}${done?"，已达标":""}${on?"，当前步":""}">
-  <span class="pc">${done&&!on?"✓":step}</span><span class="pn">${name}</span></button>`;}).join("")}</div></nav>`;}
-function stepNav(){const i=PATH.findIndex(p=>p.key===cur);
+function stepNav(){if(cur==="overview")return "";
+ const i=PATH.findIndex(p=>p.key===cur);
  if(i<0)return `<div class="stepnav"><span class="sn-where">更多 · 低频工具</span>
   <span class="sn-btns"><button class="textbtn" onclick="go('overview')">← 回工作台</button></span></div>`;
  const p=PATH[i],prev=PATH[i-1],next=PATH[i+1];
- return `<div class="stepnav"><span class="sn-where">第 ${p.step} 步 · ${p.stepName}</span>
+ return `<div class="stepnav"><span class="sn-where">${p.stepName}</span>
  <span class="sn-btns">${prev?`<button class="textbtn" onclick="go('${prev.key}')">← ${prev.label}</button>`:""}
  ${next?`<button class="btn sm pri" onclick="go('${next.key}')">下一步 · ${next.label} →</button>`
        :`<button class="btn sm pri" onclick="go('overview')">走完主路径 · 回工作台 ✓</button>`}</span></div>`;}
@@ -779,28 +817,28 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.fil
  riskWait=risks.filter(r=>r.owner==="合作企业 · 无锡鼎君"&&r.st!=="已关闭").length;
  const INV="我司 · 深农投资部",PROJ="项目方 · 两所团队",DING="合作企业 · 无锡鼎君",ADV="外部研究 / 顾问";
  const roles=[
-  {name:INV,short:"深农投资部",desc:"我司 · 主导研判",cells:[
+  {name:INV,short:"深农投资部",desc:"我司 · 主导研判",cls:"role-0",cells:[
    {acts:["看齐备度与门槛","定今天先做什么"],count:"齐备度 "+s.pct+"%",tone:s.pct>=80?"g":"a",page:"overview"},
    {acts:["定清单与编号口径","盯缺件、维护资料库"],count:"缺件 "+s.gap+" 条",tone:s.gap?"a":"g",page:"list1",pre:"listFilter='待补';",ho:1},
    {acts:["审核校验、退回补充","催办逾期缺件"],count:"待审 "+auditQ.length+" · 逾期 "+over,tone:over?"r":"a",page:"audit",ho:3},
    {acts:["提 24 问、核对证据","统一口径、处置风险","判门槛过没过"],count:"门槛 "+g+"/5",tone:g===5?"g":"a",page:"f5b",ho:5},
    {acts:["门槛全关后测算回报","定分期出资触发条件"],count:a.payback?"回收期 "+a.payback.toFixed(2)+" 年":"五年内未回收",tone:g===5?"g":"",page:"calc",ho:6},
    {acts:["出立项建议书","导出、移交、留痕"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion",ho:6}]},
-  {name:PROJ,short:"项目方 · 两所团队",desc:"信息所 + 南京农机化所",cells:[
+  {name:PROJ,short:"项目方 · 两所团队",desc:"信息所 + 南京农机化所",cls:"role-1",cells:[
    {acts:["看本方缺件与截止日"],count:"待办 "+roleTodos(PROJ).length+" 项",tone:"a",page:"todo"},
    {acts:["按编号补交资料","回复 40 问书面说明"],count:"本方缺件 "+gapOf(PROJ)+" · 未回复 "+unrep,tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["响应需求、补交澄清","参加访谈与考察"],count:"待补交 "+reqWait(PROJ)+" · 未闭环 "+reqOpen(PROJ),tone:reqWait(PROJ)?"r":"a",page:"reqs",ho:4},
    {acts:["答 24 问、补最小证据","书面澄清口径冲突"],count:"24 问已答 "+qOk+"/24",tone:qOk===24?"g":"a",page:"f1"},
    {acts:["补五年财务模型","确认销量与回款假设"],count:"假设待确认",tone:"",page:"calc"},
    {acts:["确认待决事项","落实先决条件"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
-  {name:DING,short:"合作企业 · 无锡鼎君",desc:"委托制造与总装",cells:[
+  {name:DING,short:"合作企业 · 无锡鼎君",desc:"委托制造与总装",cls:"role-2",cells:[
    {acts:["看本方待办与考察安排"],count:"待办 "+roleTodos(DING).length+" 项",tone:"a",page:"todo"},
    {acts:["交 BOM 含税报价","交产能与财务资料"],count:"本方缺件 "+gapOf(DING)+" 条",tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["响应退回、补充报价","配合工厂现场考察"],count:"未闭环 "+reqOpen(DING)+" 项",tone:"a",page:"reqs",ho:4},
    {acts:["核定目标成本达成路径","处置本方风险项"],count:"本方风险 "+riskWait+" 项",tone:"a",page:"risks"},
    {acts:["锁定报价口径","确认降本承诺"],count:"报价口径确认",tone:"",page:"calc"},
    {acts:["确认供货与质保条款"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
-  {name:ADV,short:"外部研究 / 顾问",desc:"独立核查与参照",cells:[
+  {name:ADV,short:"外部研究 / 顾问",desc:"独立核查与参照",cls:"role-3",cells:[
    {acts:["看核查任务清单"],count:"待办 "+roleTodos(ADV).length+" 项",tone:"a",page:"todo"},
    {acts:["登记公开信息、回链出处"],count:"待核实 "+extWait+" 条",tone:extWait?"a":"g",page:"extindex"},
    {acts:["核查补贴资格","参加园区对接访谈"],count:"未闭环 "+reqOpen(ADV)+" 项",tone:"a",page:"reqs"},
@@ -811,20 +849,21 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.fil
  const head=`<div class="sw-corner">角色 ↓ ／ 顺序 →</div>`+steps.map(([step,name,pages])=>{
   const done=stepDone(step),curCol=step===stage;
   return `<button class="sw-head ${done?"done":""} ${curCol?"cur":""}" onclick="go('${pages[0][0]}')"
-   aria-label="第 ${step} 步 ${name}${done?"，已达标":""}${curCol?"，项目当前步":""}，点击直达">
-   <span class="sw-step"><span class="sw-num">${done&&!curCol?"✓":step}</span>${name}${curCol?'<span class="sw-now">当前步</span>':""}</span>
+   aria-label="${name}${done?"，已达标":""}${curCol?"，当前阶段":""}，点击直达">
+   <span class="sw-step">${done&&!curCol?'<span class="sw-num">✓</span>':""}${name}${curCol?'<span class="sw-now">当前阶段</span>':""}</span>
    </button>`;}).join("");
- const body=roles.map(r=>`<div class="sw-role ${r.name===role?"on":""}"><b>${r.short}</b><span>${r.name===role?"当前角色 · ":""}${r.desc}</span></div>`
+ const body=roles.map(r=>`<div class="sw-role ${r.cls} ${r.name===role?"on":""}"><b><span class="sw-swatch" aria-hidden="true"></span>${r.short}${r.name===role?'<span class="sw-me">我</span>':""}</b><span>${r.desc}</span></div>`
   +r.cells.map((c,i)=>{const step=i+1;
-   return `<button class="sw-cell ${step===stage?"cur-col":""} ${r.name===role?"cur-row":""}"
+   return `<button class="sw-cell ${r.cls} ${step===stage?"cur-col":""} ${r.name===role?"cur-row":""}"
     onclick="${c.pre||""}go('${c.page}')"
-    aria-label="${r.name}，第 ${step} 步 ${steps[i][1]}：${c.acts.join("、")}，点击直达对应页面">
+    aria-label="${r.name}，${steps[i][1]}：${c.acts.join("、")}，点击直达对应页面">
     ${c.ho?`<span class="sw-ho" title="交接顺序 ${c.ho}">${"①②③④⑤⑥"[c.ho-1]}</span>`:""}
     ${c.acts.map(x=>`<span class="sw-act">${x}</span>`).join("")}
     </button>`;}).join("")).join("");
  return `<section class="swim-card" aria-label="角色泳道图：谁在什么时候做什么">
  <h2>谁在什么时候做什么</h2>
- <p class="swim-legend">横看顺序、竖看角色，<b>点任意格子直达对应页面</b>。高亮列是当前步，深绿行是当前角色。</p>
+ <p class="swim-legend">横看顺序、竖看角色，<b>点任意格子直达对应页面</b>。四种颜色区分四个角色，带「我」的是当前角色，高亮列是当前阶段。
+ <span class="sw-legend-roles">${roles.map(r=>`<span class="${r.cls}"><i aria-hidden="true"></i>${r.short}</span>`).join("")}</span></p>
  <div class="swim-scroll"><div class="swim">${head}${body}</div></div>
  <div class="sw-chain"><span class="sw-chain-t">交接顺序</span>
  <span class="ho-chip"><i>①</i>投资部定清单、发需求</span><span class="arr">→</span>
@@ -850,17 +889,17 @@ function syncNav(){const gi=GROUPS.findIndex(g=>g[2].some(p=>p[0]===cur));
  GROUPS.forEach((_,i)=>collapsed[i]=i!==gi);}
 function renderNav(){if(!navInit){syncNav();navInit=true;}
  $("#sidebar").innerHTML=GROUPS.map(([step,g,pages],gi)=>{const isCur=pages.some(p=>p[0]===cur),done=step>0&&stepDone(step);
-  return `<div class="grp ${isCur?"cur":""} ${done?"done":""}"><button onclick="toggleGrp(${gi})" aria-expanded="${!collapsed[gi]}"><span class="gname"><span class="stepdot">${step>0?(done&&!isCur?"✓":step):"…"}</span>${step>0?"第 "+step+" 步 · ":""}${g}</span><span>${collapsed[gi]?"▸":"▾"}</span></button>
+  return `<div class="grp ${isCur?"cur":""} ${done?"done":""}"><button onclick="toggleGrp(${gi})" aria-expanded="${!collapsed[gi]}"><span class="gname">${g}${done&&!isCur?'<span class="grp-done">✓</span>':""}</span><span>${collapsed[gi]?"▸":"▾"}</span></button>
  ${collapsed[gi]?"":pages.map(p=>{const b=badgeVal(p);return `<button class="navitem ${cur===p[0]?"on":""}" ${cur===p[0]?'aria-current="page"':""} onclick="go('${p[0]}')"><span>${p[1]}<span class="navdesc">${p[2]||""}</span></span>${b?`<span class="badge" title="待处理 ${b} 项">${b}</span>`:""}</button>`;}).join("")}</div>`;}).join("")
  +`<div class="notice blue small" style="margin:12px 4px">三条纪律：数字照抄不重算 · 没写就写「未载明」 · 门槛没关不谈估值</div>`;
- $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${step>0?"第 "+step+" 步 · ":""}${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
+ $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
 function go(p,anchor){if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
 const PAGE_META={
- overview:{purpose:"一屏看清：到哪一步了、我接下来做什么、关键结论是什么。"},
+ overview:{purpose:"先处理待办，再看进度和各角色分工。"},
  video:{purpose:"先看懂产品是什么、指标成立要带什么条件。",act:`<button class="btn pri" onclick="go('translator')">看四问翻译</button>`},
  list1:{purpose:"把立项必需的资料逐项补齐，补一项、齐备度涨一点。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
  list2:{purpose:"补齐战略、产品、商业化、投资四模块的资料。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
@@ -874,7 +913,7 @@ const PAGE_META={
  todo:{purpose:"只看我这个角色现在要处理的事，点开就办。",act:`<button class="btn pri" onclick="go('overview')">回工作台</button>`},
  audit:{purpose:"对方交来的资料逐项校验，通过就回写清单。"},
  dun:{purpose:"缺什么、谁负责、逾期几天，一键生成催办单。"},
- f5:{purpose:"五步把陌生项目拆成可验证的问题和结论。",act:`<button class="btn pri" onclick="go('f1')">从第一步开始</button>`},
+ f5:{purpose:"五步把陌生项目拆成可验证的问题和结论。",act:`<button class="btn pri" onclick="go('f1')">从①要问什么开始</button>`},
  f1:{purpose:"24 个必答问题，没答的标成开放风险。",act:`<button class="btn pri" onclick="f1Filter='未答';render()">只看未答</button>`},
  f2:{purpose:"钱沿哪条线流、谁有议价权、卡点在哪。"},
  f3:{purpose:"把术语和漂亮话翻译成人话，限定语不丢。",act:`<button class="btn pri" onclick="go('conflicts')">去核对口径</button>`},
@@ -918,7 +957,7 @@ function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请�
  log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
 let _sr=[];
 function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
- GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:(step>0?"第 "+step+" 步 · ":"")+g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
+ GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
  items.filter(i=>i.id.toLowerCase().includes(q)||i.name.includes(q)).slice(0,6).forEach(i=>out.push({label:i.id+" "+i.name,sub:"资料清单 "+i.list+" · "+i.status+" · "+i.pri+" 类",fn:()=>go(i.list==="V1.0"?"list1":"list2","item-"+i.id)}));
  qState.filter(x=>x.id.toLowerCase()===q||x.q.includes(q)).slice(0,4).forEach(x=>out.push({label:x.id+" "+x.q,sub:"必答问题 · "+x.st,fn:()=>go("f1","q-"+x.id)}));
  TERMS.filter(t=>t[0].includes(q)).slice(0,4).forEach(t=>out.push({label:t[0],sub:"术语解码："+t[1],fn:()=>{go("f3");setTimeout(()=>{const el=$("#termSearch");if(el){el.value=t[0];filterTerms();}},60);}}));
@@ -956,36 +995,31 @@ function roleTodos(r){r=r||role;const mine={
 const PAGES={};
 PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
  need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk),todos=roleTodos(),a=calcA(),
- over=duns.filter(d=>d.over>0).length;
- return head("今天先做什么",currentProject.id==="p-main"?"视觉跟随智能转运车尽调 · 深农投资部主导，项目方为农科院信息所、南京农机化所及创新团队，合作企业为无锡鼎君。把资料补齐、把问题问清、把结论算明。":esc(currentProject.name)+"尽调 · 项目方："+esc(currentProject.party)+"，负责人："+esc(currentProject.owner)+"。把资料补齐、把问题问清、把结论算明。")
- +pathBar()
- +`<div class="quickactions">
- <button class="qa pri" onclick="listFilter='待补';go('list1')"><b>补资料</b><span>把缺件逐项补齐</span></button>
- <button class="qa" onclick="go('audit')"><b>审核资料</b><span>通过即回写清单</span></button>
- <button class="qa" onclick="go('dun')"><b>催办缺件</b><span>一键生成催办单</span></button>
- <button class="qa" onclick="go('exports')"><b>导出成果</b><span>点一下就下载</span></button></div>
- <div class="workbench">
- <section class="wb-card"><h2>现在到哪一步</h2><p class="wb-sub">A 类齐备度到 80% 才能出立项建议书。</p>
- <div class="wb-big" title="A 类齐备度 = 已满足 A 类项 ÷ A 类总项">${s.pct}% <small>${s.aOk}/${s.aTotal} 项已满足</small></div>
- <div class="bar gate-bar ${s.pct>=80?"":"warn"}" style="margin-top:30px" role="progressbar" aria-label="A 类齐备度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i><span class="gate" style="left:80%"><em>闸门 80%</em></span></div>
- <p class="mut small" style="margin:12px 0 0">${s.pct>=80?"已过 80% 闸门":"距 80% 闸门还差 "+need+" 项"}</p>
- <div class="row"><button class="btn pri" onclick="listFilter='待补';go('list1')">去补缺件</button></div></section>
- <section class="wb-card"><h2>我接下来要做什么</h2><p class="wb-sub">当前角色：${role}（顶栏可切换）</p>
- ${todos.length?todos.slice(0,3).map(t=>`<div class="todo-row"><span>${esc(t[0])}</span><button class="btn sm pri" onclick="go('${t[1]}')">${t[2]}</button></div>`).join("")
- :`<div class="empty"><p>当前角色暂无待办。</p><button class="btn sm pri" onclick="go('list1')">去看资料清单</button></div>`}
- <div class="row"><button class="btn" onclick="go('todo')">查看全部待办</button></div></section>
- <section class="wb-card"><h2>关键结论</h2><p class="wb-sub">先看结论，再决定要不要深挖。</p>
- <div class="concl-row"><span><b>Go/No-Go 门槛 ${g}/5</b><span class="small">${g===5?"五项全关，可进入估值谈判":"门槛没关，不谈估值"}</span></span><button class="btn sm" onclick="go('f5b')">去看门槛</button></div>
- <div class="concl-row"><span><b>钱沉淀在视觉资产＋渠道组织</b><span class="small">不在整车制造；制造环节议价权 0/3</span></span><button class="btn sm" onclick="go('chainmap')">看产业链图</button></div>
- <div class="concl-row"><span><b>股权回收期 ${a.payback?a.payback.toFixed(2)+" 年":"五年内未回收"}</b><span class="small">${calc.scenario}情景测算（假设口径）；单机回本 1.61 年带条件</span></span><button class="btn sm" onclick="go('calc')">去算回报</button></div>
- </section></div><details class="fold"><summary>谁在什么时候做什么（角色泳道图）</summary><div class="in">`+swimlane()+`</div></details>`+`
- <p class="redline-line">红线提醒：11 台是样机不是订单 · 4.25 万元是目标成本不是已实现成本 · 9.5 万元是参考价不是正式报价。</p>
- <details class="fold"><summary>看各章进度（V1.0 十章）</summary><div class="in"><div class="grid3">${CH.map(c=>{const arr=items.filter(i=>i.grp===c[0]);const ok=arr.filter(i=>OK.has(i.status)).length;
-   const p=arr.length?Math.round(ok/arr.length*100):0;
-   return `<div class="card chap"><div class="chap-head"><b>${c[0]}</b><span class="bar-pct">${p}%</span></div><div class="bar sm ${p===0?"empty":""}" role="progressbar" aria-label="${c[0]}进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><div class="bar-foot"><span>已满足 ${ok}/${arr.length}</span><span>${ok>=arr.length?"已齐备":"待补 "+(arr.length-ok)+" 项"}</span></div></div>`;}).join("")}</div></div></details>
- <details class="fold"><summary>项目方回馈材料（9 份）与系统定位</summary><div class="in">
- ${LIBRARY.map(f=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>${f}</span><button class="btn sm" onclick="go('library')">在资料库中查看</button></div>`).join("")}
- <p class="mut small" style="margin-top:12px">三层定位：资料容器（121 项按编号补交/回填）→ 决策链（要问什么 → 钱在哪 → 读得懂 → 只搬砖 → 攻击自己）→ 可审计交接（每句回指出处，过程留痕、可导出）。演示数据与真实研判口径分别标注；清单条目名称中文档未全列者为演示条目，数字与口径照抄文档。</p></div></details>`;};
+ top=todos.slice(0,3),topPages=new Set(top.map(t=>t[1])),
+ /* 快捷动作与待办前三去重：待办已有的入口不再重复出现 */
+ shortcuts=[
+  {page:"list1",t:"补资料",d:"把缺件逐项补齐",pri:true,fn:"listFilter='待补';go('list1')"},
+  {page:"exports",t:"导出成果",d:"点一下就下载",pri:false,fn:"go('exports')"}
+ ].filter(x=>!topPages.has(x.page));
+ return head("工作台",currentProject.id==="p-main"?"视觉跟随智能转运车尽调 · 深农投资部主导，项目方为农科院信息所、南京农机化所及创新团队，合作企业为无锡鼎君。":esc(currentProject.name)+"尽调 · 项目方："+esc(currentProject.party)+"，负责人："+esc(currentProject.owner)+"。")
+ +`<div class="home-today">
+ <section class="wb-card"><h2>今天先做什么</h2><p class="wb-sub">当前角色：${role}（顶栏可切换）</p>
+ ${top.length?top.map(t=>`<div class="todo-row"><span>${esc(t[0])}</span><button class="btn sm pri" onclick="go('${t[1]}')">${t[2]}</button></div>`).join("")
+ :`<div class="empty"><p>当前角色暂无待办。</p></div>`}
+ <div class="row" style="margin-bottom:0"><button class="textbtn" onclick="go('todo')">查看全部待办 →</button></div></section>
+ ${shortcuts.length?`<section class="wb-card home-short"><h2>快捷动作</h2>
+ ${shortcuts.map(x=>`<button class="qa ${x.pri?"pri":""}" onclick="${x.fn}"><b>${x.t}</b><span>${x.d}</span></button>`).join("")}
+ </section>`:""}
+ </div>
+ <section class="home-progress" aria-label="进度">
+ <span class="hp-label">进度</span>
+ <span>齐备度 <b>${s.pct}%</b><small>${s.pct>=80?"已过 80% 闸门":"距 80% 闸门还差 "+need+" 项"}</small></span>
+ <span class="hp-sep" aria-hidden="true"></span>
+ <span>Go/No-Go 门槛 <b>${g}/5</b><small>${g===5?"五项全关，可进入估值谈判":"未全关，不谈估值"}</small></span>
+ <span class="hp-sep" aria-hidden="true"></span>
+ <span>股权回收期 <b>${a.payback?a.payback.toFixed(2)+" 年":"五年内未回收"}</b><small>${calc.scenario}情景 · 假设口径</small></span>
+ </section>`
+ +swimlane();};
 PAGES.video=()=>head("产品介绍 · 视频与产品档案","翻译器成片规格：3 分 03 秒（182.5 秒）、37 句旁白、5 张章节卡、深海军蓝 HUD；每一句回指原始出处，无锚点不进片。视频位待指定视频文件（已知限制 P0）。")
  +`<div class="panel"><h3 style="margin-top:0">视频源设置</h3><div class="row"><input id="vsrc" type="text" placeholder="粘贴 mp4 地址后应用" style="flex:1;min-width:220px" value="${esc(videoSrc)}"><button class="btn pri" onclick="applyVideo()">应用视频源</button><button class="btn" onclick="go('translator')">看翻译器脚本与红线</button></div>
  ${videoSrc?`<video controls style="width:100%;max-height:420px;background:#173d28;border-radius:10px" src="${esc(videoSrc)}"></video>`:`<div style="background:#173d28;color:#cfe3d2;border-radius:10px;padding:44px 18px;text-align:center">产品介绍视频位<br><span class="small">待项目方提供视频文件后应用 · 挂接条目 1-1 / 2-2 / 2-5</span></div>`}</div>
@@ -1529,7 +1563,7 @@ function projListHTML(){const q=projQuery.trim().toLowerCase();
   <button class="btn pri" onclick="projQuery='';projStageFilter='0';render()">清除搜索与筛选</button></div>`;
  return `<div class="proj-grid">${list.map(p=>{const s=statsFor(p.state),g=gatesFor(p.state);
   return `<section class="proj-card ${p.id===activeId?"active":""}">
-   <div class="row" style="margin:0"><span class="chip grey">第 ${p.stage} 步 · ${STAGE_NAMES[p.stage]}</span>${p.demo?'<span class="chip gold">演示</span>':""}${p.id===activeId?'<span class="chip">当前项目</span>':""}</div>
+   <div class="row" style="margin:0"><span class="chip grey">当前阶段：${STAGE_NAMES[p.stage]}</span>${p.demo?'<span class="chip gold">演示</span>':""}${p.id===activeId?'<span class="chip">当前项目</span>':""}</div>
    <h2>${esc(p.name)}</h2>
    <div><div class="gate-head"><span class="small mut">A 类齐备度</span>
    <span class="bar-pct ${s.pct>=80?"":"warn"}" style="font-size:28px">${s.pct}%</span></div>
@@ -1542,14 +1576,14 @@ function projListHTML(){const q=projQuery.trim().toLowerCase();
 function renderProjListBody(){const el=$("#projListBody");if(el)el.innerHTML=projListHTML();}
 PAGES.projects=()=>{
  return `<div class="pagehead"><div class="pagehead-main"><h1>项目列表</h1>
- <p class="purpose"><span>先选项目，再走 6 步主路径；各项目数据互不串扰。</span></p></div>
+ <p class="purpose"><span>先选项目，再按主路径推进；各项目数据互不串扰。</span></p></div>
  <div class="page-actions"><button class="btn pri" onclick="openNewProject()">＋ 新建项目</button></div></div>
  <div class="proj-toolbar">
   <input id="projSearch" type="text" placeholder="搜索项目名 / 项目方 / 负责人" value="${esc(projQuery)}" aria-label="搜索项目"
    oninput="projQuery=this.value;renderProjListBody()">
   <label class="small mut">阶段 <select id="projStage" aria-label="按阶段筛选" onchange="projStageFilter=this.value;renderProjListBody()">
    <option value="0" ${projStageFilter==="0"?"selected":""}>全部阶段</option>
-   ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>第 ${n} 步 · ${STAGE_NAMES[n]}</option>`).join("")}
+   ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>${STAGE_NAMES[n]}</option>`).join("")}
   </select></label></div>
  <div id="projListBody">${projListHTML()}</div>
  <details class="fold"><summary>演示版说明与重置</summary><div class="in">
