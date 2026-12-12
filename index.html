@@ -705,6 +705,96 @@ aside{width:274px;flex-basis:274px;padding:18px 14px 28px;
 .qa .qa-tx{text-align:center}
 .navitem{padding:7px 12px}
 .grp{margin-bottom:10px}
+
+/* ===== 五步法总览（首页第三块，与菜单总览页共用同一组件） ===== */
+.five{margin:22px 0 6px}
+.five-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.five-head h2{margin:0;font-family:var(--serif);font-size:21px}
+.five-head p{margin:3px 0 0;color:var(--mut);font-size:13.5px;max-width:720px}
+.five-now{flex:0 0 auto;background:var(--sky);border:1px solid #cfdec6;color:var(--blue2);
+ border-radius:99px;padding:5px 14px;font-size:12.5px;font-weight:650}
+.five-grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.five-grid:before{content:"";position:absolute;left:10%;right:10%;top:21px;height:2px;
+ background:linear-gradient(90deg,#cfdec6,#e4e9d6);border-radius:2px}
+.five-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+ padding:16px 15px 14px;box-shadow:var(--shadow-card);cursor:pointer;display:flex;flex-direction:column;
+ transition:border-color .16s,box-shadow .16s,transform .16s}
+.five-card:hover{border-color:#a9bfa4;transform:translateY(-2px);box-shadow:var(--shadow)}
+.five-card.cur{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,83,45,.14),var(--shadow-card);
+ background:linear-gradient(180deg,#f2f7ec,#fff 58%)}
+.five-card.done{background:#fcfdf9}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.fc-num{position:relative;z-index:1;width:31px;height:31px;border-radius:50%;flex:0 0 auto;
+ display:flex;align-items:center;justify-content:center;background:#f4f5ec;border:1.5px solid #dfe1d0;
+ color:#5c6353;font-family:var(--serif);font-weight:700;font-size:15px}
+.five-card.cur .fc-num{background:var(--blue);border-color:var(--blue);color:#fff;
+ box-shadow:0 5px 12px -5px rgba(20,83,45,.6)}
+.five-card.done .fc-num{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.fc-state{font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px;line-height:19px;white-space:nowrap;
+ background:#f6f7f1;color:var(--mut);border:1px solid #e4e3d4}
+.five-card.cur .fc-state{background:var(--blue);border-color:var(--blue);color:#fff}
+.five-card.done .fc-state{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.five-card h3{margin:0 0 5px;font-size:16.5px;line-height:1.4}
+.fc-q{margin:0;color:var(--mut);font-size:12.5px;line-height:1.65;flex:1}
+.fc-metric{margin-top:13px;padding-top:11px;border-top:1px solid #f0eee1}
+.fc-metric b{display:block;font-size:13.5px;color:var(--blue2);line-height:1.5}
+.fc-metric span{display:block;font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:1px}
+.fc-bar{height:5px;background:#eff0e6;border-radius:99px;margin-top:8px;overflow:hidden}
+.fc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1d6b3f,#14532d)}
+.five-card.cur .fc-bar i{background:linear-gradient(90deg,#c39a2e,#a67c1f)}
+.fc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}
+.fc-go{appearance:none;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--blue);
+ font-weight:700;font-size:13px;white-space:nowrap}
+.fc-go:hover{text-decoration:underline;text-underline-offset:3px}
+.fc-sub{appearance:none;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--faint);
+ font-size:11.5px;white-space:nowrap}
+.fc-sub:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.five-foot{margin:12px 2px 0;color:var(--mut);font-size:13px;line-height:1.7}
+.five-foot b{color:var(--blue2)}
+@media(max-width:1080px){.five-grid{grid-template-columns:repeat(3,1fr)}.five-grid:before{display:none}}
+@media(max-width:680px){.five-grid{grid-template-columns:1fr;gap:10px}
+ .five-card{padding:14px 16px}.fc-q{font-size:13px}.five-head h2{font-size:19px}}
+
+/* ===== 投资测算：全展开 + 小图带标注 ===== */
+.calc-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.calc-kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-card)}
+.calc-kpi .ck-label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+.calc-kpi .ck-val{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.25;color:var(--blue2);margin:3px 0 2px}
+.calc-kpi .ck-val small{font-size:14px;color:var(--mut);font-family:inherit;font-weight:500}
+.calc-kpi .ck-sub{font-size:12px;color:var(--faint);line-height:1.55}
+.calc-sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+ margin:16px 0;box-shadow:var(--shadow-card)}
+.calc-sec>h2{margin:0;font-size:17px}
+.calc-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.calc-sec-head h2{margin:0;font-size:17px}
+.calc-result{flex:0 0 auto;background:var(--sky);border:1px solid #cfdec6;color:var(--blue2);
+ border-radius:99px;padding:3px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.chart-concl{margin:7px 0 4px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.chart-concl b{color:var(--blue2)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin:9px 0 2px;font-size:12px;color:var(--mut)}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:14px;height:4px;border-radius:2px;background:var(--lc,#14532d);display:inline-block}
+.chart-legend i.dash{background:repeating-linear-gradient(90deg,var(--lc,#7a7f70) 0 4px,transparent 4px 7px);height:2px}
+svg.chart{border:0;padding:0;background:transparent;border-radius:0}
+.calc-a-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.75fr);gap:20px;align-items:start;margin-top:6px}
+.calc-facts{margin:0;padding:0;list-style:none}
+.calc-facts li{padding:9px 0;border-bottom:1px solid #f0eee1;font-size:13px;color:var(--mut);line-height:1.6}
+.calc-facts li:last-child{border-bottom:0}
+.calc-facts b{display:block;font-size:15px;color:var(--ink)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.chart-grid .calc-sec{margin:0}
+.b3-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:20px;align-items:start;margin-top:6px}
+.b3-grid .tbl{margin:6px 0 0}
+.calc-note{color:var(--mut);font-size:12.5px;line-height:1.75;margin:10px 0 0}
+.calc-sec .tbl{margin:14px 0 0}
+tr.payback-row td{background:#f2f7ec}
+.cum-neg{color:var(--red)} .cum-pos{color:var(--green)}
+@media(max-width:900px){
+ .calc-kpis{grid-template-columns:1fr 1fr}
+ .calc-a-grid,.chart-grid,.b3-grid{grid-template-columns:1fr}
+ .calc-sec{padding:17px 16px}
+ .calc-kpi{padding:14px 15px}.calc-kpi .ck-val{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -962,6 +1052,66 @@ function stepNav(){if(cur==="overview")return "";
  <span class="sn-btns">${prev?`<button class="textbtn" onclick="go('${prev.key}')">← ${prev.label}</button>`:""}
  ${next?`<button class="btn sm pri" onclick="go('${next.key}')">下一步 · ${next.label} →</button>`
        :`<button class="btn sm pri" onclick="go('overview')">走完主路径 · 回工作台 ✓</button>`}</span></div>`;}
+/* 五步法总览：首页第三块与菜单「五步法总览」页共用同一组件，进度实时取当前项目数据。
+   当前推进 = 第一个未完成步；每步完成口径写在卡面指标里，不另造数字。 */
+function fiveStepOverview(standalone){
+ const qOk=qState.filter(q=>q.st==="已答").length,qPart=qState.filter(q=>q.st==="部分已答").length,
+  qNo=qState.length-qOk-qPart,
+  confOk=conflicts.filter(c=>c.st==="已澄清").length,confOpen=conflicts.length-confOk,
+  seen3=["translator","f3"].filter(k=>visited.has(k)).length,
+  crossOk=cross.filter(c=>c.st==="已自洽澄清").length,
+  crossBad=cross.filter(c=>c.st==="明确不一致").length,
+  crossMiss=cross.filter(c=>c.st==="缺失空白").length,
+  g=gates.filter(x=>x.on).length,
+  pct=(n,d)=>d?Math.round(n/d*100):0;
+ const steps=[
+  {n:1,t:"要问什么",q:"这项目到底要回答哪些问题，证据在哪？",page:"f1",go:"进入提问清单",
+   metric:"已答 "+qOk+"/"+qState.length+" 问",sub:"部分已答 "+qPart+" · 未答 "+qNo,
+   pct:pct(qOk,qState.length),done:qState.length>0&&qOk===qState.length,
+   next:"还剩 "+(qPart+qNo)+" 问未答清，先把最小证据补齐，拿不到的标开放风险带进第五步。"},
+  {n:2,t:"钱在哪",q:"谁向谁收钱，钱沉淀在哪，谁有议价权？",page:"chainmap",go:"进入产业链地图",
+   subPage:"f2",subLabel:"钱在哪底表",
+   metric:conflicts.length?"口径已澄清 "+confOk+"/"+conflicts.length+" 组":"尚未登记口径冲突",
+   sub:"钱沉淀候选：视觉资产＋渠道组织",
+   pct:pct(confOk,conflicts.length),done:conflicts.length>0&&confOk===conflicts.length,
+   next:"还有 "+confOpen+" 组钱的口径未澄清，数字统一了再往下判。"},
+  {n:3,t:"解码层",q:"漂亮话翻译成人话，限定语丢没丢？",page:"translator",go:"进入翻译器",
+   subPage:"f3",subLabel:"术语解码",
+   metric:TERMS.length+" 个术语 · "+REDLINES.length+" 条红线",
+   sub:"已查看 "+seen3+"/2 页（翻译器 / 术语解码）",
+   pct:pct(seen3,2),done:seen3===2,
+   next:"先看翻译器四问对齐判断，再用术语表逐条核对限定语。"},
+  {n:4,t:"核对证据",q:"数字对不对得上，没写的有没有写「未载明」？",page:"f4",go:"进入核对证据",
+   metric:"交叉核对已自洽 "+crossOk+"/"+cross.length+" 条",
+   sub:"明确不一致 "+crossBad+" · 缺失空白 "+crossMiss,
+   pct:pct(crossOk,cross.length),done:cross.length>0&&crossOk===cross.length,
+   next:"还有 "+(cross.length-crossOk)+" 条交叉核对未自洽，不一致的转口径冲突台统一。"},
+  {n:5,t:"反方与门槛",q:"先攻击自己：什么证据能推翻这个项目？",page:"f5b",go:"进入反方与门槛",
+   subPage:"risks",subLabel:"风险台账",
+   metric:"门槛 "+g+"/5 已关",sub:g===5?"五条全关，可进入估值谈判":oppose.length+" 条反方质疑 · 未全关不谈估值",
+   pct:pct(g,5),done:g===5,
+   next:"门槛还差 "+(5-g)+" 条，全关之前不谈估值、不提作价区间。"}];
+ const curStep=steps.find(s=>!s.done)||null;
+ const cards=steps.map(s=>{
+  const isCur=curStep&&s.n===curStep.n;
+  return `<article class="five-card ${s.done?"done":""} ${isCur?"cur":""}" onclick="go('${s.page}')"
+   aria-label="五步法第 ${s.n} 步 ${s.t}：${s.metric}${s.done?"，已完成":isCur?"，当前推进":""}，点击直达">
+   <div class="fc-top"><span class="fc-num" aria-hidden="true">${s.done?"✓":s.n}</span>
+   <span class="fc-state">${s.done?"已完成":isCur?"当前推进":"待推进"}</span></div>
+   <h3>${s.t}</h3><p class="fc-q">${s.q}</p>
+   <div class="fc-metric"><b>${s.metric}</b><span>${s.sub}</span>
+   <div class="fc-bar" role="progressbar" aria-label="${s.t}进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i></div></div>
+   <div class="fc-foot"><button class="fc-go" onclick="event.stopPropagation();go('${s.page}')">${s.go} →</button>
+   ${s.subPage?`<button class="fc-sub" onclick="event.stopPropagation();go('${s.subPage}')">${s.subLabel}</button>`:""}</div>
+  </article>`;}).join("");
+ return `<section class="five" id="fiveOverview" aria-label="五步法总览">
+ ${standalone?"":`<div class="five-head"><div><h2>五步法总览</h2>
+  <p>五步把陌生项目拆成可验证的问题和结论，点任意一步直达该步页面。</p></div>
+  <span class="five-now">${curStep?"当前推进 · 第 "+curStep.n+" 步 "+curStep.t:"五步已走完 · 门槛全关"}</span></div>`}
+ <div class="five-grid">${cards}</div>
+ <p class="five-foot">${curStep?`<b>下一步先做第 ${curStep.n} 步「${curStep.t}」：</b>${curStep.next}`
+  :`<b>五步已走完、门槛全关</b>，可以进入投资测算与估值谈判。<button class="textbtn" onclick="go('calc')">去投资测算 →</button>`}</p>
+ </section>`;}
 function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.filter(d=>d.over>0).length,
  stage=(currentProject&&currentProject.stage)||2,a=calcA(),
  gapOf=o=>items.filter(i=>i.owner===o&&!OK.has(i.status)).length,
@@ -1117,7 +1267,7 @@ function go(p,anchor){if(p!==cur)history.push(cur);cur=p;visited.add(p);document
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
 const PAGE_META={
- overview:{purpose:"先处理待办，再看进度和各角色分工。"},
+ overview:{purpose:"先处理待办，再看五步法研判走到哪一步。"},
  video:{purpose:"先看懂产品是什么、指标成立要带什么条件。",act:`<button class="btn pri" onclick="go('translator')">看四问翻译</button>`},
  list1:{purpose:"把立项必需的资料逐项补齐，补一项、齐备度涨一点。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
  list2:{purpose:"补齐战略、产品、商业化、投资四模块的资料。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
@@ -1200,7 +1350,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview")render();});
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview"||cur==="division")render();});
 window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
 /* ============ 页面渲染 ============ */
 let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
@@ -1251,13 +1401,13 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
   <span class="todo-meta"><span class="pri-tag ${i===0?"hot":""}">${i===0?"第一优先":i===1?"今日处理":"随后处理"}</span>
   <span>直达「${pageLabel(t[1])}」</span></span></span>
   <button class="btn sm pri" onclick="go('${t[1]}')">${t[2]} →</button></div>`).join("")
- :`<div class="empty"><p>当前角色暂无待办，可以切换角色或去看泳道分工。</p></div>`}
+ :`<div class="empty"><p>当前角色暂无待办，可以切换角色或往下看五步法总览。</p></div>`}
  <div class="row" style="margin-bottom:0"><button class="textbtn" onclick="go('todo')">查看全部待办 →</button></div></section>
  ${shortcuts.length?`<section class="wb-card home-short"><h2>快捷动作</h2>
  ${shortcuts.map(x=>`<button class="qa ${x.pri?"pri":""}" onclick="${x.fn}">${qaIcon(x.page)}<span class="qa-tx"><b>${x.t}</b><span>${x.d}</span></span></button>`).join("")}
  </section>`:""}
  </div>`
- +swimlane();};
+ +fiveStepOverview();};
 PAGES.video=()=>head("产品介绍 · 视频与产品档案","翻译器成片规格：3 分 03 秒（182.5 秒）、37 句旁白、5 张章节卡、深海军蓝 HUD；每一句回指原始出处，无锚点不进片。视频位待指定视频文件（已知限制 P0）。")
  +`<div class="panel"><h3 style="margin-top:0">视频源设置</h3><div class="row"><input id="vsrc" type="text" placeholder="粘贴 mp4 地址后应用" style="flex:1;min-width:220px" value="${esc(videoSrc)}"><button class="btn pri" onclick="applyVideo()">应用视频源</button><button class="btn" onclick="go('translator')">看翻译器脚本与红线</button></div>
  ${videoSrc?`<video controls style="width:100%;max-height:420px;background:#173d28;border-radius:10px" src="${esc(videoSrc)}"></video>`:`<div style="background:#173d28;color:#cfe3d2;border-radius:10px;padding:44px 18px;text-align:center">产品介绍视频位<br><span class="small">待项目方提供视频文件后应用 · 挂接条目 1-1 / 2-2 / 2-5</span></div>`}</div>
@@ -1282,10 +1432,11 @@ function renderListBody(){const el=$("#listBody");if(!el)return;
  else{const arr=filteredItems("V2.0").filter(i=>i.id.startsWith(modTab+"-"));
   el.innerHTML=`<p class="mut small">本模块已满足 ${arr.filter(i=>OK.has(i.status)).length}/${arr.length} 项。</p>
   <div class="tbl"><table><tr><th>资料</th><th>提供情况</th><th>操作</th></tr>${arr.map(itemRow).join("")}</table></div>`;}}
-PAGES.division=()=>head("双方工作分工与公开研究索引","我司自研部分与项目方独有资料分栏；公开信息由我司检索并交叉核实（公开代取）。")
+PAGES.division=()=>head("双方工作分工与公开研究索引","我司自研部分与项目方独有资料分栏；下方泳道看四个角色谁在什么时候做什么。")
  +`<div class="grid2"><div class="panel"><h3 style="margin-top:0">我司 · 深农投资部自研</h3>${["产业链与议价权分析","市场与竞品公开研究","政策与补贴核查","客户访谈与试点组织","财务模型复核","口径冲突与风险台账","立项建议书","成果移交与留痕"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div>
  <div class="panel"><h3 style="margin-top:0">项目方 / 合作企业独有资料</h3>${["技术权属与可交付清单","500 kg 独立验证记录","BOM 含税报价（鼎君）","产能与工时核定（鼎君）","五年财务模型","客户订单与回款证明","定型与统一测试计划","补贴资格证明"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div></div>
- <div class="row"><button class="btn" onclick="go('extindex')">外部索引登记</button><button class="btn" onclick="go('library')">资料库文件夹</button><button class="btn" onclick="go('links')">外链中心</button></div>`;
+ <div class="row"><button class="btn" onclick="go('extindex')">外部索引登记</button><button class="btn" onclick="go('library')">资料库文件夹</button><button class="btn" onclick="go('links')">外链中心</button></div>`
+ +swimlane();
 PAGES.visits=()=>head("访谈与现场考察","5 张事项卡、3 条排期日志；结论回填自动回写相关清单条目的提供情况（访谈替代）。",
  `<button class="btn pri" onclick="addVisit()">新增访谈事项</button>`)
  +visits.map((v,i)=>`<div class="panel"><div class="row" style="justify-content:space-between;margin:0"><b>${esc(v.t)}</b><span class="chip ${v.st==="已完成"?"g":"a"}">${v.st}</span></div>
@@ -1369,17 +1520,12 @@ function genDun(){buildDuns();duns.forEach(d=>{if(!reqs.some(r=>r.item.includes(
  reqs.push({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item:d.id+" 缺件催办（"+d.count+" 条）",owner:d.owner,status:"待补交",round:1,due:d.due,tl:[["今日 "+role+" 批量生成","按缺件清单催办，条目："+d.items.slice(0,10).join("、")]]});});
  log("批量生成催办","催办单 "+duns.length+" 张","已回写协同需求");toast("催办单已生成并回写协同需求");render();}
 PAGES.f5=()=>head("五步法投资梳理 · 总览","不是让 AI 写一份行业报告，而是把陌生行业拆成可验证的问题、可定位的事实、可证伪的结论。底稿为可研报告完整版（2026 年 12 月版），梳理日期 2026-12-10。")
- +`<div class="grid3">${[["① 定「要问什么」","提问清单 24 问、尽调清单 10 类资料包","一问对一证据；拿不到证据标开放风险","f1"],
- ["② 定「钱在哪」","产业链地图、钱流、利润池、议价权三问","三问全优才标「钱沉淀」；技术壁垒≠议价权","f2"],
- ["③ 装「解码层」","40 个术语、4 段逐句翻译","只解码不评价；免责句单独拎出；货值≠收入","f3"],
- ["④ 灌原料、只搬砖","5 批 67 条抽取、18 条交叉核对","数字照抄不重算；未写写「未载明」","f4"],
- ["⑤ 掉头攻击自己","16 条反方质疑、承认三点、5 条门槛","门槛未关不谈估值","f5b"],
- ["上游 · 翻译器","四问重写、三源材料池、16 条红线","每句回指原始出处，无锚点不进片","translator"]]
- .map(s=>`<div class="card"><b>${s[0]}</b><p>${s[1]}</p><p class="mut small">硬纪律：${s[2]}</p><button class="btn sm pri" onclick="go('${s[3]}')">进入</button></div>`).join("")}</div>
+ +fiveStepOverview(true)
+ +`<div class="notice blue"><b>五步硬纪律</b>　一问对一证据，拿不到标开放风险 · 三问全优才标「钱沉淀」，技术壁垒≠议价权 · 只解码不评价，货值≠收入 · 数字照抄不重算，未写写「未载明」 · 门槛未关不谈估值</div>
  <details class="fold"><summary>五步 ↔ 既有功能页映射（双向可跳）</summary><div class="in"><div class="tbl"><table><tr><th>步骤</th><th>映射页面</th></tr>
  ${[["① 提问","研判清单 V1.0 · 补充问题 V2.0 · 书面说明 · 协同需求"],["② 钱在哪","产业链地图（独立）· 外链中心 · 口径冲突"],["③ 解码","产品视频位 · 口径冲突核对"],["④ 搬砖","资料库 · 审核校验 · 风险台账"],["⑤ 攻击自己","研判结论 · 研究交付 · 导出中心 · 投资测算"]]
  .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details>
- <div class="row"><button class="btn" onclick="go('chainmap')">打开独立产业链地图 →</button><button class="btn" onclick="go('calc')">投资测算 · 双层模型</button></div>`;
+ <div class="row"><button class="btn" onclick="go('overview','fiveOverview')">回工作台看五步法总览</button><button class="btn" onclick="go('chainmap')">打开独立产业链地图 →</button><button class="btn" onclick="go('calc')">投资测算 · 双层模型</button></div>`;
 PAGES.f1=()=>head("① 提问清单与尽调清单","24 问 + 10 类资料包。一问对一证据；问不出证据的问题删掉，拿不到证据的标为开放风险带进第五步。")
  +`<div class="concl-line">结论先行：24 问里没答清的，就是后面要补的证据；拿不到证据标开放风险，不删。</div>`
  +`<div class="row">${["全部","已答","部分已答","未答"].map(f=>`<button class="btn sm ${f1Filter===f?"pri":""}" onclick="f1Filter='${f}';render()">${f} ${f==="全部"?24:qState.filter(q=>q.st===f).length}</button>`).join("")}
@@ -1609,77 +1755,181 @@ function setScenario(name){calc.scenario=name;
  if(name==="审慎")Object.assign(calc,{I0:1000,P:8.0,fee:32});
  if(name==="乐观")Object.assign(calc,{I0:400,P:9.5,fee:18});
  log("测算情景切换","投资测算",name);render();}
-function chartA(a){const W=720,H=340,L=52,R=56,T=18,B=38,iw=W-L-R,ih=H-T-B;
- const maxV=Math.max(...a.rows.map(r=>Math.max(r.rev,r.total)))*1.12;
- const cumMin=Math.min(-calc.I0,...a.rows.map(r=>r.cum)),cumMax=Math.max(80,...a.rows.map(r=>r.cum));
- const y=v=>T+ih-(v/maxV)*ih, yc=v=>T+ih-((v-cumMin)/(cumMax-cumMin))*ih;
- const gw=iw/5,bw=gw/4.6;let s="";
- a.rows.forEach((r,i)=>{const x=L+gw*i+gw*0.14;
-  [["#14532d",r.rev],["#c07a35",r.total],["#177a46",r.net]].forEach((b,k)=>{
-   s+=`<rect x="${x+bw*k}" y="${y(Math.max(b[1],0))}" width="${bw-2}" height="${Math.max(ih-(y(Math.max(b[1],0))-T),0)}" fill="${b[0]}" rx="2"><title>第${r.y}年 ${b[1].toFixed(1)} 万元</title></rect>`;});
-  s+=`<text x="${L+gw*i+gw/2}" y="${H-14}" text-anchor="middle" font-size="12" fill="#7a7f70">第${r.y}年 ${r.Q}台</text>`;});
- const pts=a.rows.map((r,i)=>`${L+gw*i+gw/2},${yc(r.cum)}`).join(" ");
- s+=`<line x1="${L}" x2="${W-R}" y1="${yc(0)}" y2="${yc(0)}" stroke="#b3372c" stroke-width="1.6"/>`;
- s+=`<polyline points="${pts}" fill="none" stroke="#0e3d24" stroke-width="2.4" stroke-dasharray="6 3"/>`;
- a.rows.forEach((r,i)=>{s+=`<circle cx="${L+gw*i+gw/2}" cy="${yc(r.cum)}" r="4" fill="#0e3d24"><title>累计 ${r.cum.toFixed(1)} 万元</title></circle>`;});
- if(a.payback){const i=Math.floor(a.payback),frac=a.payback-i;
-  const x=L+gw*(i-0.5+frac)+gw/2;s+=`<circle cx="${x}" cy="${yc(0)}" r="8" fill="none" stroke="#b3372c" stroke-width="2.4"/><text x="${x}" y="${yc(0)-14}" text-anchor="middle" font-size="12" fill="#b3372c">回本 ${a.payback.toFixed(2)} 年</text>`;}
- s+=`<text x="${L}" y="14" font-size="12" fill="#7a7f70">左轴 万元：<tspan fill="#14532d">■</tspan>不含税收入 <tspan fill="#c07a35">■</tspan>总成本 <tspan fill="#177a46">■</tspan>税后净利</text><text x="${W-R}" y="14" text-anchor="end" font-size="12" fill="#0e3d24">右轴：累计净现金流</text>`;
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="股权五年收入成本利润与累计现金流图">${s}</svg>`;}
-function lineChart(series,xMax,yMax,xLabel,marks){const W=720,H=300,L=52,R=20,T=18,B=38,iw=W-L-R,ih=H-T-B;
- const X=v=>L+v/xMax*iw,Y=v=>T+ih-v/yMax*ih;let s="";
- s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ih}" stroke="#e3e2d4"/><line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" stroke="#e3e2d4"/>`;
- series.forEach(sr=>{const pts=sr.pts.map(p=>X(p[0])+","+Y(p[1])).join(" ");
-  s+=`<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="2.4" ${sr.dash?'stroke-dasharray="6 3"':""}/>`;
-  const last=sr.pts[sr.pts.length-1];s+=`<text x="${Math.min(X(last[0])+6,W-150)}" y="${Y(last[1])-4}" font-size="12" fill="${sr.color}">${sr.name}</text>`;});
- (marks||[]).forEach(m=>{s+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${T+ih}" stroke="#b3372c" stroke-dasharray="4 3"/><text x="${X(m.x)+5}" y="${T+14}" font-size="12" fill="#b3372c">${m.label}</text>`;});
- s+=`<text x="${W-R}" y="${H-10}" text-anchor="end" font-size="12" fill="#7a7f70">${xLabel}</text>`;
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;}
+/* 小图坐标轴：网格 + 刻度 + 单位，标注直接写在图上（替代大图 + 图外猜数） */
+function chartAxes(W,H,L,R,T,B,xMin,xMax,yMin,yMax,xTicks,yTicks,yUnit){
+const iw=W-L-R,ih=H-T-B,X=v=>L+(v-xMin)/(xMax-xMin)*iw,Y=v=>T+ih-(v-yMin)/(yMax-yMin)*ih;
+let s=`<text x="${L}" y="${T-8}" font-size="11" fill="#7a7f70">${yUnit}</text>`;
+yTicks.forEach(t=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t.v)}" y2="${Y(t.v)}" stroke="${t.v===0?"#c9c8b2":"#eeece0"}" stroke-width="${t.v===0?1.4:1}"/>`
++`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" font-size="11" fill="#7a7f70">${t.label}</text>`;});
+xTicks.forEach(t=>{s+=`<text x="${X(t.v)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#7a7f70">${t.label}</text>`;});
+return{X,Y,svg:s,iw,ih};}
+const tickVals=(min,max,n,dec,suffix)=>Array.from({length:n+1},(_,i)=>{
+const v=min+(max-min)*i/n;return{v,label:v.toFixed(dec)+(i===n&&suffix?suffix:"")};});
+function chartA(a){const W=560,H=240,L=46,R=46,T=28,B=36,iw=W-L-R,ih=H-T-B;
+const tickStep=Math.ceil(Math.max(...a.rows.map(r=>Math.max(r.rev,r.total)))*1.14/2/100)*100,maxV=tickStep*2;
+const cumMin=Math.min(-calc.I0,...a.rows.map(r=>r.cum)),cumMax=Math.max(80,...a.rows.map(r=>r.cum));
+const ax=chartAxes(W,H,L,R,T,B,0,5,0,maxV,[],[0,tickStep,maxV].map(v=>({v,label:String(v)})),"万元 / 年（柱）");
+const y=ax.Y,yc=v=>T+ih-((v-cumMin)/(cumMax-cumMin))*ih;
+const gw=iw/5,bw=gw/4.4;let s=ax.svg;
+const peakRev=a.rows.reduce((m,r)=>r.rev>m.rev?r:m,a.rows[0]);
+a.rows.forEach((r,i)=>{const x=L+gw*i+gw*0.13;
+[["#14532d",r.rev],["#c07a35",r.total],["#4c9a6c",r.net]].forEach((b,k)=>{
+const v=Math.max(b[1],0);
+s+=`<rect x="${x+bw*k}" y="${y(v)}" width="${bw-2}" height="${Math.max(T+ih-y(v),0)}" fill="${b[0]}" rx="2"><title>第${r.y}年 ${b[1].toFixed(1)} 万元</title></rect>`;});
+if(r.net>0)s+=`<text x="${x+bw*2+bw/2-1}" y="${y(r.net)-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#177a46">${r.net.toFixed(0)}</text>`;
+if(r===peakRev)s+=`<text x="${x+bw/2}" y="${y(r.rev)+30}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${r.rev.toFixed(0)}</text>`;
+s+=`<text x="${L+gw*i+gw/2}" y="${H-12}" text-anchor="middle" font-size="11.5" fill="#7a7f70">第${r.y}年·${r.Q}台</text>`;});
+s+=`<line x1="${L}" x2="${W-R}" y1="${yc(0)}" y2="${yc(0)}" stroke="#b3372c" stroke-width="1.5"/>`
++`<text x="${W-R+5}" y="${yc(0)+4}" font-size="11" fill="#b3372c">0</text>`
+;
+const pts=a.rows.map((r,i)=>`${L+gw*i+gw/2},${yc(r.cum)}`).join(" ");
+s+=`<polyline points="${pts}" fill="none" stroke="#0e3d24" stroke-width="2.4" stroke-dasharray="6 3"/>`;
+a.rows.forEach((r,i)=>{const cx=L+gw*i+gw/2,cy=yc(r.cum);
+s+=`<circle cx="${cx}" cy="${cy}" r="3.6" fill="#0e3d24"><title>第${r.y}年累计 ${r.cum.toFixed(1)} 万元</title></circle>`
++`<text x="${cx}" y="${r.cum>=0?cy-9:cy+17}" text-anchor="middle" font-size="11" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:3px" fill="${r.cum>=0?"#177a46":"#b3372c"}">${r.cum>=0?"+":""}${r.cum.toFixed(0)}</text>`;});
+if(a.payback){const x=L+gw*(a.payback-0.5);
+s+=`<circle cx="${x}" cy="${yc(0)}" r="7" fill="none" stroke="#b3372c" stroke-width="2.4"/>`
++`<text x="${x-12}" y="${yc(0)-13}" text-anchor="end" font-size="12" font-weight="700" fill="#b3372c">回本 ${a.payback.toFixed(2)} 年</text>`;}
+return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="股权五年收入成本利润柱与累计现金流虚线，回收期${a.payback?a.payback.toFixed(2)+"年":"五年内未回收"}">${s}</svg>`;}
+/* 单线/多线小图：系列名与关键值直接标在端点和交点上 */
+function smallLine(o){const W=440,H=218,L=44,R=18,T=26,B=34;
+const ax=chartAxes(W,H,L,R,T,B,o.xMin,o.xMax,o.yMin,o.yMax,o.xTicks,o.yTicks,o.yUnit);
+let s=ax.svg;
+(o.marks||[]).forEach(m=>{if(m.vline!==false)s+=`<line x1="${ax.X(m.x)}" x2="${ax.X(m.x)}" y1="${T}" y2="${H-B}" stroke="#b3372c" stroke-width="1.2" stroke-dasharray="4 3"/>`;});
+o.series.forEach(sr=>{const pts=sr.pts.map(p=>ax.X(p[0])+","+ax.Y(p[1])).join(" ");
+s+=`<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="2.4" ${sr.dash?'stroke-dasharray="6 3"':""}/>`;
+if(sr.endLabel){const last=sr.pts[sr.pts.length-1];
+s+=`<text x="${ax.X(last[0])-3}" y="${ax.Y(last[1])+(sr.endDy==null?-7:sr.endDy)}" text-anchor="end" font-size="11.5" font-weight="700" fill="${sr.color}">${sr.endLabel}</text>`;}
+if(sr.startLabel){const first=sr.pts[0];
+s+=`<text x="${ax.X(first[0])+5}" y="${ax.Y(first[1])+(sr.startDy==null?-7:sr.startDy)}" font-size="11.5" font-weight="700" fill="${sr.color}">${sr.startLabel}</text>`;}});
+(o.marks||[]).forEach(m=>{
+s+=`<circle cx="${ax.X(m.x)}" cy="${ax.Y(m.y)}" r="4.4" fill="#fff" stroke="#b3372c" stroke-width="2.2"/>`
++`<text x="${ax.X(m.x)+(m.dx||0)}" y="${ax.Y(m.y)+(m.dy==null?-11:m.dy)}" text-anchor="${m.anchor||"middle"}" font-size="11.5" font-weight="700" fill="#b3372c">${m.label}</text>`;});
+return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||"测算图表"}">${s}</svg>`;}
 function calcBody(){const a=calcA();
- const b1=calc.b1Price/(calc.b1Save*calc.b1coef);
- const F=108*300,be95=F/calc.b2Fee,be65=be95*0.815,netB2=(calc.b2Days*calc.b2Fee-F)/10000;
- const qs=[1,50,100,200,600];
- const b1Series=[["基准 80% 兑现率",1,"#14532d"],["兑现率 60%",0.72,"#c07a35"],["仅净减 1 人",0.19,"#b3372c"]]
-  .map(s=>({name:s[0],color:s[2],pts:[[0,0],[8,calc.b1Save*s[1]*8]]}));
- return `<div class="panel" style="text-align:left"><div class="mut small">A 静态股权回收期（${calc.scenario}情景）</div>
- <div class="hero-num">${a.payback?a.payback.toFixed(2)+" 年":">5 年"}</div>
- <p class="mut" style="margin:8px 0 0">五年税后净利 ${a.totalNet.toFixed(0)} 万元 · 单机自购回本 ${b1.toFixed(2)} 年 · 有效日保本 ${Math.round(be95)} 日 · C(${calc.b3Q}) 单台成本 ${costQ(calc.b3Q).toFixed(2)} 万元</p></div>
- <h2>A 层 · 股权五年模型</h2>${chartA(a)}
- <div class="tbl"><table><tr><th>年</th><th>销量</th><th>C(Q) 万/台</th><th>不含税收入</th><th>制造成本</th><th>期间费用</th><th>税后净利</th><th>累计净现金流</th></tr>
- ${a.rows.map(r=>`<tr><td>第 ${r.y} 年</td><td>${r.Q} 台</td><td>${r.C.toFixed(2)}</td><td>${r.rev.toFixed(1)}</td><td>${r.mc.toFixed(1)}</td><td>${r.fee.toFixed(1)}</td><td>${r.net.toFixed(1)}</td><td><b>${r.cum.toFixed(1)}</b></td></tr>`).join("")}</table></div>
- <p class="mut small">公式：C(Q)=6.2×Q^(−α)，α=ln(6.2/4.25)/ln(100)≈${ALPHA.toFixed(4)}；不含税收入=含税收入/(1+增值税率)；税后净利=(不含税收入−制造成本−期间费用)×(1−所得税率)；累计净现金流=Σ税后净利−I₀。不含折旧加回、营运资金与残值，为简化静态口径。销量路径 100/110/120/130/140 台合计 600 台，对齐报告「五年 600 台 / 5700 万元装备销售」，逐年拆分为【假设】。</p>
- <details class="fold"><summary>B1 · 单机客户自购回本</summary><div class="in">
- <div class="row">${[["基准（80% 兑现）",1],["兑现率 60%",0.72],["仅净减 1 人",0.19]].map(s=>`<button class="btn sm ${calc.b1coef===s[1]?"pri":""}" onclick="calc.b1coef=${s[1]};log('B1 情景切换','投资测算','${s[0]}');renderCalcBody()">${s[0]}</button>`).join("")}</div>
- ${lineChart(b1Series.concat([{name:"购机价 "+calc.b1Price+" 万",color:"#7a7f70",dash:true,pts:[[0,calc.b1Price],[8,calc.b1Price]]}]),8,Math.max(calc.b1Save*8,calc.b1Price*1.4),"年（累计节工收益，万元）",[{x:Math.min(b1,8),label:"回本 "+b1.toFixed(2)+" 年"}])}
- <p class="mut small">默认 9.5 ÷ 5.89 = 1.61 年，与报告表 3-9 重点场景 1.61–1.78 年一致；5.89 万元已含 80% 现金兑现率与年运行预算 5000 元假设，不再重复扣减。60% 兑现率报告区间 2.21–2.45 年，仅净减 1 人 6.84–10.00 年；情景系数按报告区间中值反推，属自建换算。</p>
- </div></details><details class="fold"><summary>B2 · 单机按有效作业日盈亏平衡</summary><div class="in">
- ${lineChart([{name:"年净现金（万元）",color:"#14532d",pts:[[0,-F/10000],[160,(160*calc.b2Fee-F)/10000]]},
- {name:"保本线",color:"#7a7f70",dash:true,pts:[[0,0],[160,0]]}],160,Math.max(2,(160*calc.b2Fee-F)/10000*1.15),"有效作业日",[{x:be95,label:"保本 "+Math.round(be95)+" 日"}])}
- <p class="mut small">报告表 6-4：9.5 万元方案按 120 个有效日保本 108 日、年经济收益 0.31 万元；保本日价 274.3 / 222.4 元；建议日收费 280–320 元。当前 ${calc.b2Days} 日 × ${calc.b2Fee} 元的自建模型年净现金约 ${netB2.toFixed(2)} 万元，与报告 0.31 万元口径不同，不并入报告数字。</p>
- </div></details><details class="fold"><summary>B3 · 规模降本曲线 C(Q)</summary><div class="in">
- ${lineChart([{name:"C(Q) 万元/台",color:"#14532d",pts:Array.from({length:31},(_,i)=>{const q=1+i*20;return[q,costQ(q)];})}],600,6.8,"年批量 Q（台）",[{x:100,label:"C(100)=4.25 万"}])}
- <div class="tbl"><table><tr><th>年批量 Q</th><th>C(Q) 万元/台</th><th>较 6.20 万降幅</th><th>口径</th></tr>
- ${qs.map(q=>`<tr><td>${q} 台</td><td>${costQ(q).toFixed(2)}</td><td>${((1-costQ(q)/6.2)*100).toFixed(1)}%</td><td>${q===1?"报告锚点":q===100?"报告目标成本锚点":q===200?"报告 200 台/年规划":q===600?"报告五年 600 台":"自建外推"}</td></tr>`).join("")}</table></div>
- <p class="mut small">曲线为两点拟合的幂律外推，非报告数据；4.25 万元是目标成本而非已实现成本，对应 Q15 仍为未答。</p></div></details>`;}
+const b1=calc.b1Price/(calc.b1Save*calc.b1coef);
+const F=108*300,be=F/calc.b2Fee,netB2=(calc.b2Days*calc.b2Fee-F)/10000;
+const qs=[1,50,100,200,600];
+const scen=[["基准（80% 兑现）",1,"#14532d"],["兑现率 60%",0.72,"#c07a35"],["仅净减 1 人",0.19,"#b3372c"]]
+.map(s=>({name:s[0],coef:s[1],color:s[2],pay:calc.b1Price/(calc.b1Save*s[1]),end:calc.b1Save*s[1]*8}));
+const peak=a.rows.reduce((m,r)=>r.net>m.net?r:m,a.rows[0]);
+const lastRow=a.rows[a.rows.length-1];
+const b1YMax=Math.max(calc.b1Save*8,calc.b1Price*1.5)*1.1;
+const b2YMin=-F/10000*1.12,b2YMax=Math.max(1.8,(160*calc.b2Fee-F)/10000*1.25);
+const cTarget=costQ(calc.b3Q);
+return `<div class="calc-kpis" aria-label="测算关键结果">
+<div class="calc-kpi"><span class="ck-label">A · 股权回收期</span>
+<div class="ck-val">${a.payback?a.payback.toFixed(2):"&gt;5"}<small> 年</small></div>
+<div class="ck-sub">${calc.scenario}情景 · 首期投入 ${calc.I0} 万元</div></div>
+<div class="calc-kpi"><span class="ck-label">B1 · 单机自购回本</span>
+<div class="ck-val">${b1.toFixed(2)}<small> 年</small></div>
+<div class="ck-sub">购机价 ${calc.b1Price} 万 ÷ 年净节工 ${(calc.b1Save*calc.b1coef).toFixed(2)} 万</div></div>
+<div class="calc-kpi"><span class="ck-label">B2 · 有效日保本</span>
+<div class="ck-val">${Math.round(be)}<small> 日</small></div>
+<div class="ck-sub">日收费 ${calc.b2Fee} 元 · 当前 ${calc.b2Days} 日年净现金 ${netB2>=0?"+":""}${netB2.toFixed(2)} 万</div></div>
+<div class="calc-kpi"><span class="ck-label">B3 · C(${calc.b3Q}) 单台成本</span>
+<div class="ck-val">${cTarget.toFixed(2)}<small> 万元</small></div>
+<div class="ck-sub">较单台 6.20 万降 ${((1-cTarget/6.2)*100).toFixed(1)}% · 目标成本口径</div></div>
+</div>
+<section class="calc-sec" aria-label="A 层股权五年模型">
+<div class="calc-sec-head"><h2>A 层 · 股权五年模型</h2>
+<span class="calc-result">回收期 ${a.payback?a.payback.toFixed(2)+" 年":"五年内未回收"}</span></div>
+<p class="chart-concl">${a.payback
+?`累计现金流在<b>第 ${Math.ceil(a.payback)} 年转正</b>，静态回收期 <b>${a.payback.toFixed(2)} 年</b>；税后净利逐年爬升，第 ${peak.y} 年达峰值 ${peak.net.toFixed(0)} 万元。`
+:`五年累计现金流仍为 <b>${lastRow.cum.toFixed(0)} 万元</b>，本情景下五年内未回收，先调假设再谈出资节奏。`}</p>
+<div class="chart-legend"><span style="--lc:#14532d"><i></i>不含税收入</span>
+<span style="--lc:#c07a35"><i></i>总成本（制造＋期间费用）</span>
+<span style="--lc:#4c9a6c"><i></i>税后净利（柱顶标数）</span>
+<span style="--lc:#0e3d24"><i class="dash"></i>累计净现金流（点旁标数，红线为 0）</span></div>
+<div class="calc-a-grid"><div>${chartA(a)}</div>
+<ul class="calc-facts">
+<li><b>${a.totalNet.toFixed(0)} 万元</b>五年税后净利合计（未扣首期投入）</li>
+<li><b>${lastRow.cum>=0?"+":""}${lastRow.cum.toFixed(0)} 万元</b>第 5 年末累计净现金流（已扣 I₀ ${calc.I0} 万）</li>
+<li><b>${a.rows[0].C.toFixed(2)} → ${lastRow.C.toFixed(2)} 万元/台</b>单台成本随批量下降（C(Q) 曲线）</li>
+<li><b>600 台</b>五年销量路径 100/110/120/130/140 台，逐年拆分为</li>
+</ul></div>
+<div class="tbl"><table><tr><th>年</th><th>销量</th><th>C(Q) 万/台</th><th>不含税收入</th><th>制造成本</th><th>期间费用</th><th>税后净利</th><th>累计净现金流</th></tr>
+${a.rows.map(r=>`<tr class="${a.payback&&r.y===Math.ceil(a.payback)?"payback-row":""}"><td>第 ${r.y} 年${a.payback&&r.y===Math.ceil(a.payback)?" · 回本年":""}</td><td>${r.Q} 台</td><td>${r.C.toFixed(2)}</td><td>${r.rev.toFixed(1)}</td><td>${r.mc.toFixed(1)}</td><td>${r.fee.toFixed(1)}</td><td>${r.net.toFixed(1)}</td><td><b class="${r.cum>=0?"cum-pos":"cum-neg"}">${r.cum.toFixed(1)}</b></td></tr>`).join("")}</table></div>
+<p class="calc-note">公式：C(Q)=6.2×Q^(−α)，α=ln(6.2/4.25)/ln(100)≈${ALPHA.toFixed(4)}；不含税收入=含税收入/(1+增值税率)；税后净利=(不含税收入−制造成本−期间费用)×(1−所得税率)；累计净现金流=Σ税后净利−I₀。不含折旧加回、营运资金与残值，为简化静态口径。销量合计 600 台对齐报告「五年 600 台 / 5700 万元装备销售」。</p>
+</section>
+<div class="chart-grid">
+<section class="calc-sec" aria-label="B1 单机客户自购回本">
+<div class="calc-sec-head"><h2>B1 · 单机自购回本</h2><span class="calc-result">${b1.toFixed(2)} 年</span></div>
+<p class="chart-concl">基准情景 <b>${scen[0].pay.toFixed(2)} 年</b>回本；兑现率降到 60% 拉长到 ${scen[1].pay.toFixed(2)} 年；<b>仅净减 1 人要 ${scen[2].pay.toFixed(2)} 年</b>，8 年内回不了本——回本对净减人数最敏感。</p>
+<div class="row">${scen.map(s=>`<button class="btn sm ${calc.b1coef===s.coef?"pri":""}" onclick="calc.b1coef=${s.coef};log('B1 情景切换','投资测算','${s.name}');renderCalcBody()">${s.name}</button>`).join("")}</div>
+${smallLine({xMin:0,xMax:8,yMin:0,yMax:b1YMax,yUnit:"累计节工收益（万元）",
+xTicks:[0,2,4,6,8].map(v=>({v,label:v+(v===8?" 年":"")})),
+yTicks:tickVals(0,b1YMax,3,0),
+aria:"单机累计节工收益三情景与购机价交点，基准回本"+scen[0].pay.toFixed(2)+"年",
+series:scen.map(s=>({color:s.color,pts:[[0,0],[8,s.end]],
+endLabel:s.name.replace("（80% 兑现）","")+" · "+(s.pay<=8?"回本 "+s.pay.toFixed(2)+" 年":"8 年未回本"),
+endDy:s.coef===0.19?16:-7}))
+.concat([{color:"#7a7f70",dash:true,pts:[[0,calc.b1Price],[8,calc.b1Price]],
+startLabel:"购机价 "+calc.b1Price+" 万",startDy:-7}]),
+marks:[{x:Math.min(b1,8),y:calc.b1Price,label:"回本 "+b1.toFixed(2)+" 年",anchor:"start",dx:8,dy:-12}]})}
+<p class="calc-note">默认 9.5 ÷ 5.89 = 1.61 年，与报告表 3-9 重点场景 1.61–1.78 年一致；5.89 万元已含 80% 现金兑现率与年运行预算 5000 元假设，不再重复扣减。60% 兑现率报告区间 2.21–2.45 年，仅净减 1 人 6.84–10.00 年；情景系数按报告区间中值反推，属自建换算。</p>
+</section>
+<section class="calc-sec" aria-label="B2 单机按有效作业日盈亏平衡">
+<div class="calc-sec-head"><h2>B2 · 有效日盈亏平衡</h2><span class="calc-result">保本 ${Math.round(be)} 日</span></div>
+<p class="chart-concl">日收费 ${calc.b2Fee} 元时，<b>${Math.round(be)} 个有效日保本</b>；当前按 ${calc.b2Days} 日算，年净现金 <b>${netB2>=0?"+":""}${netB2.toFixed(2)} 万元</b>${netB2>=0?"，刚过保本线，利用率掉一点就转亏":"，还没过保本线"}。</p>
+${smallLine({xMin:0,xMax:160,yMin:b2YMin,yMax:b2YMax,yUnit:"年净现金（万元）",
+xTicks:[0,40,80,120,160].map(v=>({v,label:v+(v===160?" 日":"")})),
+yTicks:tickVals(b2YMin,b2YMax,3,1),
+aria:"年净现金随有效作业日变化，保本"+Math.round(be)+"日",
+series:[{color:"#14532d",pts:[[0,-F/10000],[160,(160*calc.b2Fee-F)/10000]],
+endLabel:"160 日 "+((160*calc.b2Fee-F)/10000>=0?"+":"")+((160*calc.b2Fee-F)/10000).toFixed(2)+" 万"}],
+marks:[{x:be,y:0,label:"保本 "+Math.round(be)+" 日",anchor:"end",dx:-7,dy:-11},
+{x:calc.b2Days,y:netB2,label:"当前 "+calc.b2Days+" 日 "+(netB2>=0?"+":"")+netB2.toFixed(2)+" 万",
+anchor:"start",dx:8,dy:netB2>=0?-11:18,vline:false}]})}
+<p class="calc-note">报告表 6-4：9.5 万元方案按 120 个有效日保本 108 日、年经济收益 0.31 万元；保本日价 274.3 / 222.4 元；建议日收费 280–320 元。当前 ${calc.b2Days} 日 × ${calc.b2Fee} 元的自建模型年净现金约 ${netB2.toFixed(2)} 万元，与报告 0.31 万元口径不同，不并入报告数字。</p>
+</section>
+</div>
+<section class="calc-sec" aria-label="B3 规模降本曲线">
+<div class="calc-sec-head"><h2>B3 · 规模降本曲线 C(Q)</h2>
+<span class="calc-result">C(${calc.b3Q}) = ${cTarget.toFixed(2)} 万元</span></div>
+<p class="chart-concl">降本主要发生在<b>前 100 台</b>：6.20 → 4.25 万元（降 31.5%）；再扩到 600 台只降到 ${costQ(600).toFixed(2)} 万元。4.25 万是<b>目标成本</b>，达成路径 Q15 仍未答。</p>
+<div class="b3-grid"><div>
+${smallLine({xMin:0,xMax:600,yMin:3,yMax:6.6,yUnit:"万元/台（纵轴自 3.0 起）",
+xTicks:[0,100,200,400,600].map(v=>({v,label:v+(v===600?" 台":"")})),
+yTicks:[3,4,5,6].map(v=>({v,label:v.toFixed(1)})),
+aria:"单台成本随年批量下降，100台时4.25万元",
+series:[{color:"#14532d",pts:Array.from({length:31},(_,i)=>{const q=Math.max(1,i*20);return[q,costQ(q)];}),
+startLabel:"1 台 6.20 万",startDy:-7,endLabel:"600 台 "+costQ(600).toFixed(2)+" 万",endDy:16}],
+marks:[{x:100,y:costQ(100),label:"C(100)=4.25 万",anchor:"start",dx:8,dy:-11}]
+.concat(calc.b3Q!==100?[{x:calc.b3Q,y:cTarget,label:"C("+calc.b3Q+")="+cTarget.toFixed(2)+" 万",
+anchor:calc.b3Q>420?"end":"start",dx:calc.b3Q>420?-8:8,dy:18}]:[])})}
+</div>
+<div class="tbl"><table><tr><th>年批量 Q</th><th>C(Q) 万元/台</th><th>较 6.20 万降幅</th><th>口径</th></tr>
+${qs.map(q=>`<tr class="${q===calc.b3Q?"payback-row":""}"><td>${q} 台</td><td>${costQ(q).toFixed(2)}</td><td>${((1-costQ(q)/6.2)*100).toFixed(1)}%</td><td>${q===1?"报告锚点":q===100?"报告目标成本锚点":q===200?"报告 200 台/年规划":q===600?"报告五年 600 台":"自建外推"}</td></tr>`).join("")}</table></div>
+</div>
+<p class="calc-note">曲线为两点拟合的幂律外推，非报告数据；4.25 万元是目标成本而非已实现成本，对应 Q15 仍为未答。</p>
+</section>`;}
 function renderCalcBody(){const el=$("#calcBody");if(el)el.innerHTML=calcBody();}
 PAGES.calc=()=>head("投资测算 · 双层模型","产业链地图解决「钱在哪」，本页解决「钱多久回来」。A 股权回收期与 B 单机回本口径不同，不可相加、不可互相替代；B2 问的是保本日数而非回本年数。",
- `<button class="btn pri" onclick="downloadText('投资测算底稿.md',exportCalc());log('导出测算底稿','投资测算','Markdown 已下载');toast('已下载投资测算底稿')">↓ 导出测算底稿</button><button class="btn" onclick="go('f5b')">第五步 Go/No-Go 门槛</button><button class="btn" onclick="go('chainmap')">产业链地图</button><button class="btn" onclick="go('f2')">第二步产业链</button>`)
- +`<div class="notice red"><b>【测算声明】</b>本页全部结果为参数化情景测算，不是可研报告结论，不构成估值、出资或报价依据。报告第 11 章明确「完整五年财务模型仍待补充」，并声明「不预设评估结论，亦不提出作价区间」；前期 8000 万元 A 轮融资规划不属于本阶段投入要求。凡取自报告的数字均标注出处，凡为测算假设的均标注【假设】。<b>门槛没关之前不谈估值。</b></div>
- <div class="row"><b>A 层情景：</b>${[["基准","600 万 / 8.5 万"],["审慎","1000 万 / 8.0 万"],["乐观","400 万 / 9.5 万"]]
- .map(s=>`<button class="btn sm ${calc.scenario===s[0]?"pri":""}" onclick="setScenario('${s[0]}')">${s[0]}（${s[1]}）</button>`).join("")}</div>
- <details class="fold"><summary>调整参数（10 个，实时重算）</summary><div class="in"><div class="params">
- ${PARAMS.map(p=>`<label>${p[1]}<input type="number" step="any" value="${calc[p[0]]}" aria-label="${p[1]}" oninput="calc.${p[0]}=parseFloat(this.value)||0;calc.scenario='自定义';renderCalcBody()"></label>`).join("")}
- </div><p class="mut small">含税单价取报告可成交价带 8.00–9.50 万元（9.5 万为参考价）；增值税 13% 为报告示例税率。</p></div></details>
- <div id="calcBody">${calcBody()}</div>
- <details class="fold"><summary>报告原文锚点（不可被测算覆盖）</summary><div class="in"><div class="tbl"><table><tr><th>锚点</th><th>报告数字 / 原文</th><th>出处</th></tr>
- ${[["单台成本","6.2 万 → 100 台级目标成本 4.25 万，降 31.5%","表 8-1、PDF 页 45–46；Q15 未答"],
- ["价格","9.5 万含税参考价；可成交带 8.00–9.50 万；客户 1.5 年回本上限 8.00–8.83 万","第 6 章、PDF 页 37"],
- ["制造经营空间","415.7 万元 / 49.4%，尚需覆盖渠道、研发、技术使用、质保、售后及管理","表 8-2、PDF 页 46"],
- ["五年规模","五年 600 台、5700 万元装备销售；首年 100 台；200 台/年","PDF 页 15、37、41"],
- ["客户回本","1.61–1.78 年；兑现率 60% 为 2.21–2.45 年；仅净减 1 人 6.84–10.00 年","表 3-9 / 3-10"],
- ["服务化保本","120 日 / 保本 108 日 / 年经济收益 0.31 万元；保本日价 274.3 / 222.4 元","表 6-4、PDF 页 21、39"],
- ["缺口与纪律","完整五年财务模型仍待补充；不预设评估结论、不提作价区间；8000 万 A 轮非本阶段投入要求","第 11 章、第 9 章、PDF 页 46"]]
- .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</table></div></div></details>`;
+`<button class="btn pri" onclick="downloadText('投资测算底稿.md',exportCalc());log('导出测算底稿','投资测算','Markdown 已下载');toast('已下载投资测算底稿')">↓ 导出测算底稿</button><button class="btn" onclick="go('f5b')">第五步 Go/No-Go 门槛</button><button class="btn" onclick="go('chainmap')">产业链地图</button><button class="btn" onclick="go('f2')">第二步产业链</button>`)
++`<div class="notice red"><b></b>本页全部结果为参数化情景测算，不是可研报告结论，不构成估值、出资或报价依据。报告第 11 章明确「完整五年财务模型仍待补充」，并声明「不预设评估结论，亦不提出作价区间」；前期 8000 万元 A 轮融资规划不属于本阶段投入要求。凡取自报告的数字均标注出处，凡为测算假设的均标注。<b>门槛没关之前不谈估值。</b></div>
+<section class="calc-sec" aria-label="测算参数">
+<div class="calc-sec-head"><h2>调整参数</h2><span class="calc-result">A 层情景 · ${calc.scenario}</span></div>
+<div class="row"><b>A 层情景：</b>${[["基准","600 万 / 8.5 万"],["审慎","1000 万 / 8.0 万"],["乐观","400 万 / 9.5 万"]]
+.map(s=>`<button class="btn sm ${calc.scenario===s[0]?"pri":""}" onclick="setScenario('${s[0]}')">${s[0]}（${s[1]}）</button>`).join("")}
+<span class="mut small">10 个参数改完立刻重算下方全部图表</span></div>
+<div class="params">
+${PARAMS.map(p=>`<label>${p[1]}<input type="number" step="any" value="${calc[p[0]]}" aria-label="${p[1]}" oninput="calc.${p[0]}=parseFloat(this.value)||0;calc.scenario='自定义';renderCalcBody()"></label>`).join("")}
+</div><p class="calc-note">含税单价取报告可成交价带 8.00–9.50 万元（9.5 万为参考价）；增值税 13% 为报告示例税率。</p>
+</section>
+<div id="calcBody">${calcBody()}</div>
+<section class="calc-sec" aria-label="报告原文锚点">
+<div class="calc-sec-head"><h2>报告原文锚点（不可被测算覆盖）</h2><span class="calc-result">7 条</span></div>
+<div class="tbl"><table><tr><th>锚点</th><th>报告数字 / 原文</th><th>出处</th></tr>
+${[["单台成本","6.2 万 → 100 台级目标成本 4.25 万，降 31.5%","表 8-1、PDF 页 45–46；Q15 未答"],
+["价格","9.5 万含税参考价；可成交带 8.00–9.50 万；客户 1.5 年回本上限 8.00–8.83 万","第 6 章、PDF 页 37"],
+["制造经营空间","415.7 万元 / 49.4%，尚需覆盖渠道、研发、技术使用、质保、售后及管理","表 8-2、PDF 页 46"],
+["五年规模","五年 600 台、5700 万元装备销售；首年 100 台；200 台/年","PDF 页 15、37、41"],
+["客户回本","1.61–1.78 年；兑现率 60% 为 2.21–2.45 年；仅净减 1 人 6.84–10.00 年","表 3-9 / 3-10"],
+["服务化保本","120 日 / 保本 108 日 / 年经济收益 0.31 万元；保本日价 274.3 / 222.4 元","表 6-4、PDF 页 21、39"],
+["缺口与纪律","完整五年财务模型仍待补充；不预设评估结论、不提作价区间；8000 万 A 轮非本阶段投入要求","第 11 章、第 9 章、PDF 页 46"]]
+.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</table></div>
+</section>`;
 /* ============ 渲染入口 ============ */
 function animateCounts(){const els=document.querySelectorAll(".countup");if(!els.length)return;
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
