@@ -434,14 +434,14 @@ svg.chart text{font-family:inherit}
   .stepnav .sn-btns{margin-left:0}
 }
 
-/* 角色泳道图：横轴 6 步主路径 × 纵轴 4 个角色，点格子直达 */
+/* 角色泳道图：横轴 5 段主路径 × 纵轴 4 个角色，点格子直达 */
 .swim-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0;box-shadow:var(--shadow-sm)}
 .swim-card h2{margin:0 0 4px;font-size:16px}
 .swim-legend{color:var(--mut);font-size:12.5px;margin:0 0 14px;line-height:1.7}
 .swim-legend b{color:var(--blue2)}
 .swim-scroll{overflow-x:auto;margin:0 -6px;padding:2px 6px 8px;scrollbar-width:thin;scrollbar-color:#c6c7b4 transparent}
 .swim-scroll::-webkit-scrollbar{height:6px}.swim-scroll::-webkit-scrollbar-thumb{background:#c6c7b4;border-radius:99px}
-.swim{display:grid;grid-template-columns:118px repeat(6,minmax(134px,1fr));gap:8px;min-width:958px}
+.swim{display:grid;grid-template-columns:118px repeat(5,minmax(150px,1fr));gap:8px;min-width:908px}
 .sw-corner{position:sticky;left:0;z-index:3;background:#fff;display:flex;align-items:flex-end;padding:4px 6px;
   font-size:11.5px;color:var(--faint);line-height:1.5}
 .sw-head{appearance:none;-webkit-appearance:none;text-align:left;cursor:pointer;border:1px solid var(--line);
@@ -487,7 +487,7 @@ svg.chart text{font-family:inherit}
 .sw-chain .arr{color:var(--faint)}
 @media(max-width:900px){
   .swim-card{padding:16px}
-  .swim{grid-template-columns:104px repeat(6,minmax(126px,1fr));min-width:892px}
+  .swim{grid-template-columns:104px repeat(5,minmax(142px,1fr));min-width:854px}
 }
 @media print{.swim-scroll{overflow:visible}.swim{min-width:0}}
 
@@ -1202,35 +1202,33 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
   const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
   rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
  return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
-/* ============ 导航：一条主路径 6 步 + 更多（26 页） ============
-   操作顺序：看进度 → 补资料 → 推进确认 → 五步法研判 → 算回报 → 交成果。
+/* ============ 导航：一条主路径 5 段 + 更多（24 页） ============
+   操作顺序：看进度 → 补齐资料 → 五步法研判 → 算回报 → 交成果。
+   补齐资料一组走完取证闭环：交文件（清单/资料库）、书面答（重点问题答复）、去访谈（访谈与考察），最后过审核校验。
    五步法总览在首页工作台展示，菜单组内直接从①要问什么开始（①问什么→②钱在哪→③术语解码→④核对证据→⑤反方与门槛），
    口径冲突、风险台账作为第五步的门槛支撑页紧跟其后。
    低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
- [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","材料文件柜：补交与审核"]]],
- [3,"推进确认",[["audit","审核校验","逐项校验，通过回写清单，退回落待办"],["visits","访谈与考察","约访谈、填结论补证据"]]],
- [4,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
- [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
- [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
+ [2,"补齐资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题答复","40 个问题逐条拿到书面答复"],["visits","访谈与考察","约访谈、填结论补证据"],["library","资料库","材料文件柜：补交与审核"],["audit","审核校验","逐项校验，通过回写清单，退回落待办"]]],
+ [3,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
+ [4,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
+ [5,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
  [0,"更多",[["division","双方分工","谁负责什么"],["extindex","外部索引","公开信息登记回链"],["links","外链中心","官方站点直达"]]]];
 const PATH=GROUPS.filter(g=>g[0]>0).flatMap(([step,name,pages])=>pages.map((p,i)=>({key:p[0],label:p[1],step,stepName:name,idx:i,total:pages.length})));
 function stepDone(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return [...visited].some(k=>{const p=PATH.find(x=>x.key===k);return p&&p.step>1;});
- if(step===2)return s.pct>=80;
- if(step===3)return s.pct>0&&auditQ.length===0&&gapOverCount()===0;
- if(step===4)return qState.every(q=>q.st==="已答")&&g===5;
- if(step===5)return g===5&&logs.some(l=>l[1]==="投资测算");
- if(step===6)return logs.some(l=>l[2]==="导出");
+ if(step===2)return s.pct>=80&&auditQ.length===0&&gapOverCount()===0;
+ if(step===3)return qState.every(q=>q.st==="已答")&&g===5;
+ if(step===4)return g===5&&logs.some(l=>l[1]==="投资测算");
+ if(step===5)return logs.some(l=>l[2]==="导出");
  return false;}
 function stepHint(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return "今天先做什么";
- if(step===2)return "齐备度 "+s.pct+"% · 缺件 "+s.gap;
- if(step===3)return "待审 "+auditQ.length+" · 逾期缺件 "+gapOverCount();
- if(step===4)return "24 问已答 "+qState.filter(q=>q.st==="已答").length+" · 门槛 "+g+"/5";
- if(step===5)return g===5?"可进入估值测算":"门槛未关先不谈";
- if(step===6)return "结论 · 导出 · 留痕";
+ if(step===2)return "齐备度 "+s.pct+"% · 缺件 "+s.gap+" · 待审 "+auditQ.length;
+ if(step===3)return "24 问已答 "+qState.filter(q=>q.st==="已答").length+" · 门槛 "+g+"/5";
+ if(step===4)return g===5?"可进入估值测算":"门槛未关先不谈";
+ if(step===5)return "结论 · 导出 · 留痕";
  return "";}
 function stepNav(){if(cur==="overview")return "";
  const i=PATH.findIndex(p=>p.key===cur);
@@ -1314,29 +1312,25 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=gapOverC
  const roles=[
   {name:INV,short:"深农投资部",desc:"我司 · 主导研判",cls:"role-0",cells:[
    {acts:["看齐备度与门槛","定今天先做什么"],count:"齐备度 "+s.pct+"%",tone:s.pct>=80?"g":"a",page:"overview"},
-   {acts:["定清单与编号口径","盯缺件、维护资料库"],count:"缺件 "+s.gap+" 条",tone:s.gap?"a":"g",page:"list1",pre:"listFilter='待补';",ho:1},
-   {acts:["审核校验、退回落待办","在清单里催办缺件"],count:"待审 "+auditQ.length+" · 逾期缺件 "+over,tone:over?"r":"a",page:"audit",ho:3},
+   {acts:["定清单、盯缺件、维护资料库","审核校验、退回落待办"],count:"缺件 "+s.gap+" · 待审 "+auditQ.length+" · 逾期 "+over,tone:over?"r":"a",page:"audit",ho:1},
    {acts:["提 24 问、核对证据","统一口径、处置风险","判门槛过没过"],count:"门槛 "+g+"/5",tone:g===5?"g":"a",page:"f5b",ho:5},
    {acts:["门槛全关后测算回报","定分期出资触发条件"],count:a.payback?"回收期 "+a.payback.toFixed(2)+" 年":"五年内未回收",tone:g===5?"g":"",page:"calc",ho:6},
    {acts:["出立项建议书","导出、移交、留痕"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion",ho:6}]},
   {name:PROJ,short:"项目方 · 两所团队",desc:"信息所 + 南京农机化所",cls:"role-1",cells:[
    {acts:["看本方缺件与截止日"],count:"待办 "+roleTodos(PROJ).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
-   {acts:["按编号补交资料","回复 40 问书面说明"],count:"本方缺件 "+gapOf(PROJ)+" · 未回复 "+unrep,tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
-   {acts:["看首页待办、按催办补交","参加访谈与考察"],count:"本方待办 "+todoN(PROJ)+" 项",tone:over?"r":"a",page:"list1",pre:"listFilter='待补';",ho:4},
+   {acts:["按编号补交、回复 40 问答复","看待办、参加访谈与考察"],count:"本方缺件 "+gapOf(PROJ)+" · 未回复 "+unrep,tone:over?"r":"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["答 24 问、补最小证据","书面澄清口径冲突"],count:"24 问已答 "+qOk+"/24",tone:qOk===24?"g":"a",page:"f1"},
    {acts:["补五年财务模型","确认销量与回款假设"],count:"假设待确认",tone:"",page:"calc"},
    {acts:["确认待决事项","落实先决条件"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:DING,short:"合作企业 · 无锡鼎君",desc:"委托制造与总装",cls:"role-2",cells:[
    {acts:["看本方待办与考察安排"],count:"待办 "+roleTodos(DING).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
-   {acts:["交 BOM 含税报价","交产能与财务资料"],count:"本方缺件 "+gapOf(DING)+" 条",tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
-   {acts:["看首页待办、响应退回","补充报价、配合现场考察"],count:"本方待办 "+todoN(DING)+" 项",tone:"a",page:"list1",pre:"listFilter='待补';",ho:4},
+   {acts:["交 BOM 报价、产能与财务资料","响应退回、配合现场考察"],count:"本方缺件 "+gapOf(DING)+" · 待办 "+todoN(DING),tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["核定目标成本达成路径","处置本方风险项"],count:"本方风险 "+riskWait+" 项",tone:"a",page:"risks"},
    {acts:["锁定报价口径","确认降本承诺"],count:"报价口径确认",tone:"",page:"calc"},
    {acts:["确认供货与质保条款"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:ADV,short:"外部研究 / 顾问",desc:"独立核查与参照",cls:"role-3",cells:[
    {acts:["看核查任务清单"],count:"待办 "+roleTodos(ADV).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
-   {acts:["登记公开信息、回链出处"],count:"待核实 "+extWait+" 条",tone:extWait?"a":"g",page:"extindex"},
-   {acts:["核查补贴资格","参加园区对接访谈"],count:"本方待办 "+todoN(ADV)+" 项",tone:"a",page:"list1",pre:"listFilter='待补';"},
+   {acts:["登记公开信息、核查补贴资格","参加园区对接访谈"],count:"待核实 "+extWait+" · 待办 "+todoN(ADV),tone:extWait?"a":"g",page:"extindex"},
    {acts:["独立核对口径冲突","给反方论证供参照"],count:"未澄清冲突 "+confOpen+" 组",tone:confOpen?"a":"g",page:"conflicts"},
    {acts:["提供竞品与价格带参照","参照不并入本项目测算"],count:"外部参照",tone:"",page:"links"},
    {acts:["出核查意见并留痕"],count:"交付与留痕",tone:"",page:"delivery"}]}];
@@ -1539,11 +1533,17 @@ function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
  if(q.includes("待办"))
   out.push({label:"我的待办",sub:"看进度 · 工作台「今天先做什么」，展开看全部",fn:()=>openTodos()});
  if(q.includes("协同需求")||q.includes("催办")||q.includes("缺件"))
-  out.push({label:"清单待补项（行内催办）",sub:"补资料 · 研判清单 V1.0 只看待补，点行内「催办」落责任方待办",
+  out.push({label:"清单待补项（行内催办）",sub:"补齐资料 · 研判清单 V1.0 只看待补，点行内「催办」落责任方待办",
    fn:()=>{listFilter="待补";go("list1");}});
+ if(q.includes("书面说明")||q.includes("重点问题答复"))
+  out.push({label:"重点问题答复",sub:"补齐资料 · 40 个问题逐条拿到书面答复",fn:()=>go("written")});
+ if(q.includes("推进确认")||q==="补资料")
+  out.push({label:"补齐资料",sub:"产品档案 → 清单 → 重点问题答复 → 访谈与考察 → 资料库 → 审核校验",fn:()=>go("list1")});
  if(q.length>=2&&("五步法总览".includes(q)||q.includes("五步法")))
   out.push({label:"五步法总览",sub:"看进度 · 工作台五步法区块，点卡直达每一步",fn:()=>go("overview","fiveOverview")});
- GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
+ GROUPS.forEach(([step,g,pages])=>{if(g===q&&!out.some(r=>r.label===g))
+   out.push({label:g,sub:pages.map(p=>p[1]).join(" → "),fn:()=>go(pages[0][0])});});
+ GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if((p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))&&!out.some(r=>r.label===p[1]))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
  items.filter(i=>i.id.toLowerCase().includes(q)||i.name.includes(q)).slice(0,6).forEach(i=>out.push({label:i.id+" "+i.name,sub:"资料清单 "+i.list+" · "+i.status+" · "+i.pri+" 类",fn:()=>go(i.list==="V1.0"?"list1":"list2","item-"+i.id)}));
  qState.filter(x=>x.id.toLowerCase()===q||x.q.includes(q)).slice(0,4).forEach(x=>out.push({label:x.id+" "+x.q,sub:"必答问题 · "+x.st,fn:()=>go("f1","q-"+x.id)}));
  TERMS.filter(t=>t[0].includes(q)).slice(0,4).forEach(t=>out.push({label:t[0],sub:"术语解码："+t[1],fn:()=>{go("f3");setTimeout(()=>{const el=$("#termSearch");if(el){el.value=t[0];filterTerms();}},60);}}));
@@ -1639,7 +1639,7 @@ function roleTodos(r){r=r||role;const s=stats(),overN=gapOverCount();
   {title:"处理口径冲突 "+conflicts.filter(c=>c.st!=="已澄清").length+" 组",page:"conflicts",action:"去统一"},
   {title:"维护风险台账 "+risks.length+" 项",page:"risks",action:"去处置"}],
  "项目方 · 两所团队":[
-  {title:"书面说明未回复 "+written.filter(w=>!w.reply).length+" 条",page:"written",action:"去回复"}],
+  {title:"重点问题未回复 "+written.filter(w=>!w.reply).length+" 条",page:"written",action:"去回复"}],
  "合作企业 · 无锡鼎君":[
   {title:"BOM 含税报价更新",page:"list1",anchor:"item-4-1",action:"去补交"},
   {title:"工厂考察确认",page:"visits",action:"去确认"}],
@@ -1671,8 +1671,8 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
   :"项目刚启动，<b>门槛未关</b>，先按清单把 A 类资料补起来。",
  /* 快捷动作与待办前三去重：待办已有的入口不再重复出现 */
  shortcuts=[
-  {page:"list1",t:"催办缺件",d:"直达清单待补项，行内催办",pri:true,fn:"listFilter='待补';go('list1')"},
-  {page:"exports",t:"导出成果",d:"点一下就下载",pri:false,fn:"go('exports')"}
+  {page:"list1",t:"催办缺件",d:"补齐资料 · 直达清单待补项，行内催办",pri:true,fn:"listFilter='待补';go('list1')"},
+  {page:"exports",t:"导出成果",d:"交成果 · 点一下就下载",pri:false,fn:"go('exports')"}
  ];
  return `<section class="hero" aria-label="项目状态总览">
  <div class="hero-top"><span class="hero-kicker">工 作 台 · 项 目 状 态</span>
@@ -1716,7 +1716,7 @@ function filteredItems(list){return items.filter(i=>i.list===list)
  .filter(i=>!listQ||i.id.includes(listQ)||i.name.includes(listQ))
  .filter(i=>listFilter==="全部"||(listFilter==="A 类"&&i.pri==="A")||(listFilter==="待补"&&!OK.has(i.status))||(listFilter==="替代方式"&&["书面说明替代","访谈替代","公开代取"].includes(i.status)));}
 PAGES.list1=()=>head("投资研判资料需求清单 V1.0","9 章 63 项 + 第十章 9 条重点书面问题。A = 立项建议书必需，B = 补充参考。电子版按编号命名，如「2-3 第三方检测报告.pdf」。")+gateBanner()+listTools();
-PAGES.list2=()=>head("补充问题及资料清单 V2.0","四模块 58 项：战略 S（19）、产品 P（11）、商业化 C（15）、投资 I（13）；与第十章 9 条合并构成 40 条重点问题书面说明。")
+PAGES.list2=()=>head("补充问题及资料清单 V2.0","四模块 58 项：战略 S（19）、产品 P（11）、商业化 C（15）、投资 I（13）；与第十章 9 条合并构成 40 条重点问题答复。")
  +`<div class="row">${MOD.map(m=>`<button class="btn sm ${modTab===m[0]?"pri":""}" onclick="modTab='${m[0]}';render()">${m[0]} ${m[1]}</button>`).join("")}</div>`+listTools();
 function renderListBody(){const el=$("#listBody");if(!el)return;
  if(cur==="list1"){el.innerHTML=CH.map((c,ci)=>{const arr=filteredItems("V1.0").filter(i=>i.grp===c[0]);if(!arr.length)return"";
@@ -1741,7 +1741,7 @@ function addVisit(){visits.unshift({t:"新增访谈事项（待编辑主题）",
 function fillVisit(i){const v=$("#vc-"+i).value.trim();if(!v){toast("请先填写结论");return;}
  visits[i].concl=v;visits[i].st="已完成";visitLog.unshift(["今日",visits[i].t+" 结论回填",v]);
  log("访谈结论回填",visits[i].t,v);toast("结论已回填，关联条目可按「访谈替代」判定");render();}
-PAGES.written=()=>head("重点问题书面说明工作台","40 条 = 第十章 9 条 + V2.0 四模块 31 条分析问题。第十章第 3 / 6 / 7 条回复正文仍缺（已知限制 P0）。")
+PAGES.written=()=>head("重点问题答复","40 条 = 第十章 9 条 + V2.0 四模块 31 条分析问题。第十章第 3 / 6 / 7 条回复正文仍缺（已知限制 P0）。")
  +`<div class="row">${["全部","V1.0 第十章","V2.0 分析问题","未回复"].map(f=>`<button class="btn sm ${writtenSrc===f?"pri":""}" onclick="writtenSrc='${f}';render()">${f}</button>`).join("")}
 </div>`
  +written.filter(w=>writtenSrc==="全部"||w.src===writtenSrc||(writtenSrc==="未回复"&&!w.reply)).map(w=>`
@@ -1887,7 +1887,7 @@ function libAssocHTML(it){
   ${row("清单条目",esc(it.id+" "+it.name)+"（"+it.list+" · "+it.pri+" 类 · "+esc(it.status)+"）",
     "closeLib();go('"+(it.list==="V1.0"?"list1":"list2")+"','item-"+it.id+"')")}
   ${row("来源文件夹",esc(f.source)+" · 点击看该文件夹覆盖的全部材料","libShowFolder("+libFolderIdx(it)+")")}
-  ${wid?row("重点问题",wid+" 书面说明（第十章）","closeLib();go('written')"):""}
+  ${wid?row("重点问题",wid+" 答复（第十章）","closeLib();go('written')"):""}
   ${calc?row("测算假设",esc(calc),"closeLib();go('calc')")
         :row("测算假设","无直接挂接，不进入投资测算口径",null)}
   ${row("门槛证据",g.id+" "+esc(g.t)+"（"+(g.on?"已关":"未关")+"）","closeLib();go('f5b')")}
@@ -2548,7 +2548,7 @@ function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)(
    每个项目保存一整套状态快照（清单/门槛/测算/待办/留痕等），切换时整体换入，
    页面逻辑原样复用，数据按项目隔离。 */
 const LS_KEY="jindiao-demo-projects-v1";
-const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
+const STAGE_NAMES={1:"看进度",2:"补齐资料",3:"五步法研判",4:"算回报",5:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function captureState(){return clone({items,logs,extraTodos,auditQ,visits,visitLog,written,conflicts,risks,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,libMeta,visited:[...visited]});}
 function applyState(s){todoExpanded=false;todoFilter="全部";items=s.items;logs=s.logs;
@@ -2578,7 +2578,7 @@ function nowStr(){const d=new Date();const p=n=>String(n).padStart(2,"0");
  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
 function makeSeedProjects(){
  const main={id:"p-main",name:"视觉跟随智能转运车",party:"农科院信息所、南京农机化所及创新团队 / 无锡鼎君",
-  owner:"深农投资部",stage:4,demo:false,custom:false,updatedAt:"2026-12-12 09:00",state:clone(TEMPLATE_STATE)};
+  owner:"深农投资部",stage:3,demo:false,custom:false,updatedAt:"2026-12-12 09:00",state:clone(TEMPLATE_STATE)};
  const advState=clone(TEMPLATE_STATE);setOkCounts(advState,68,34);
  advState.gates.forEach((g,i)=>g.on=i<4);
  Object.assign(advState.calc,{I0:450,P:9.0,fee:20,scenario:"自定义"});
@@ -2595,7 +2595,7 @@ function makeSeedProjects(){
  advState.logs.unshift(["2026-12-11 16:40","我司 · 深农投资部","门槛勾选","G4 客户付费试点","已关，门槛 4/5（演示）"],
   ["2026-12-11 11:20","我司 · 深农投资部","审核通过","第三方检测报告","A 类齐备度升至 86%（演示）"]);
  const adv={id:"p-demo-adv",name:"设施农业智能巡检机器人",party:"演示项目方 · 智能装备团队",
-  owner:"项目负责人（演示）",stage:5,demo:true,custom:false,updatedAt:"2026-12-11 16:40",state:advState};
+  owner:"项目负责人（演示）",stage:4,demo:true,custom:false,updatedAt:"2026-12-11 16:40",state:advState};
  const earlyState=clone(TEMPLATE_STATE);setOkCounts(earlyState,10,4);
  earlyState.gates.forEach(g=>g.on=false);
  Object.assign(earlyState.calc,{I0:800,P:8.2,fee:28,scenario:"自定义"});
@@ -2627,10 +2627,10 @@ function blankState(name){const s=clone(TEMPLATE_STATE);
  s.calc=clone(TEMPLATE_STATE.calc);s.videoSrc="";s.libMeta={};s.visited=["overview"];
  return s;}
 let projects=[],activeId="p-main",currentProject=null,projQuery="",projStageFilter="0";
-function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:2,activeId,projects}));}catch(e){}}
+function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:3,activeId,projects}));}catch(e){}}
 function persistCurrent(){if(currentProject)currentProject.state=captureState();writeStorage();}
 function deriveStage(s){const pct=statsFor(s).pct,g=gatesFor(s);
- return pct>=80&&g>=4?5:pct>=80?4:pct>=40?3:2;}
+ return pct>=80&&g>=4?4:pct>=80?3:2;}
 function touchProject(){if(!currentProject)return;currentProject.updatedAt=nowStr();
  currentProject.stage=Math.max(currentProject.stage||2,deriveStage(captureState()));}
 function loadProjects(){let loaded=null;
@@ -2638,7 +2638,10 @@ function loadProjects(){let loaded=null;
  if(loaded&&Array.isArray(loaded.projects)&&loaded.projects.length&&
     loaded.projects.every(p=>p&&p.id&&p.state&&Array.isArray(p.state.items)&&p.state.items.length===121)){
   projects=loaded.projects;activeId=loaded.activeId;
-  if(loaded.v!==2)projects.forEach(p=>{p.stage=({5:4,6:5,7:6})[p.stage]||Math.min(6,Math.max(1,p.stage||2));});}
+  /* 阶段迁移：旧六段（补资料/推进确认分列）→ 新五段（合并为补齐资料），旧数据不丢 */
+  if(loaded.v!==3)projects.forEach(p=>{let st=p.stage||2;
+   if(loaded.v!==2)st=({5:4,6:5,7:6})[st]||Math.min(6,Math.max(1,st));
+   p.stage=({1:1,2:2,3:2,4:3,5:4,6:5})[st]||2;});}
  else{projects=makeSeedProjects();activeId="p-main";}
  currentProject=projects.find(p=>p.id===activeId)||projects[0];activeId=currentProject.id;}
 function syncProjSwitch(){const sel=$("#projSel");if(!sel)return;
@@ -2683,7 +2686,7 @@ PAGES.projects=()=>{
    oninput="projQuery=this.value;renderProjListBody()">
   <label class="small mut">阶段 <select id="projStage" aria-label="按阶段筛选" onchange="projStageFilter=this.value;renderProjListBody()">
    <option value="0" ${projStageFilter==="0"?"selected":""}>全部阶段</option>
-   ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>${STAGE_NAMES[n]}</option>`).join("")}
+   ${[1,2,3,4,5].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>${STAGE_NAMES[n]}</option>`).join("")}
   </select></label></div>
  <div id="projListBody">${projListHTML()}</div>
  <details class="fold"><summary>演示版说明与重置</summary><div class="in">
