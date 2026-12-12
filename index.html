@@ -746,6 +746,12 @@ aside{width:274px;flex-basis:274px;padding:18px 14px 28px;
 .pri-tag{border-radius:99px;padding:0 9px;line-height:19px;font-size:11.5px;font-weight:700;
  background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
 .pri-tag.hot{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.todo-card.overdue{border-color:var(--red-line);background:#fff8f6}
+.todo-card.overdue .todo-dot{background:var(--red);box-shadow:0 0 0 4px var(--red-bg)}
+.todo-over{color:var(--red);font-weight:750}
+.nudge-mark{display:inline-flex;align-items:center;border-radius:99px;padding:0 9px;line-height:19px;
+ font-size:11.5px;font-weight:700;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);white-space:nowrap}
+.nudge-mark.over{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
 .qa{display:flex;gap:13px;align-items:center}
 .qa .qa-ic{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
  background:var(--sky);color:var(--blue2);border:1px solid #d5e2cb}
@@ -971,15 +977,6 @@ button.lib-assoc-row:hover{border-color:#a9bfa4;background:var(--sky-soft)}
   <main id="page" tabindex="-1"></main>
 </div>
 <button class="btn pri" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回到顶部</button>
-<div class="modal" id="reqModal" role="dialog" aria-modal="true"><div class="box">
-  <h2 style="margin-top:0">发起资料需求</h2>
-  <label>关联条目 / 事项</label><input id="reqItem" type="text">
-  <label>责任方</label><select id="reqOwner"><option>项目方 · 两所团队</option><option>合作企业 · 无锡鼎君</option><option>我司 · 深农投资部</option><option>外部研究 / 顾问</option></select>
-  <label>需求说明（写明最小证据与口径要求）</label><textarea id="reqDesc" rows="3"></textarea>
-  <label>截止日期</label><input id="reqDue" type="date" value="2026-12-26">
-  <div class="row"><button class="btn pri" onclick="submitReq()">提交需求</button><button class="btn" onclick="closeModal()">取消</button></div>
-</div></div>
-
 <div class="modal" id="newProjModal" role="dialog" aria-modal="true"><div class="box">
   <h2 style="margin-top:0">新建项目</h2>
   <p class="mut small">按尽调标准模板生成：121 项清单（V1.0 63 项 + V2.0 58 项）+ 五步法，清单状态从「待补」开始，门槛 0/5。</p>
@@ -1039,13 +1036,14 @@ let logs=[
  ["2026-12-10 14:30","项目方 · 两所团队","回馈材料","9 份回馈材料","已按两类文件夹归档"],
  ["2026-12-10 16:05","我司 · 深农投资部","口径核对","18 条交叉核对","异常转口径冲突台"],
  ["2026-12-11 10:20","合作企业 · 无锡鼎君","补交资料","4-1 BOM 清单","进入审核队列"],
- ["2026-12-11 15:44","我司 · 深农投资部","发起需求","500 kg 独立验证","待项目方响应"],
+ ["2026-12-11 15:44","我司 · 深农投资部","催办缺件","2-6 500 kg 独立验证记录","已催办，待办落项目方"],
  ["2026-12-12 09:00","我司 · 深农投资部","版本基线","V6.3","28 页巡检 0 报错"]];
 function log(action,obj,result){const d=new Date();logs.unshift([d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),$("#roleSel").value,action,obj,result]);}
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
 const chipSt=s=>OK.has(s)?'<span class="chip g">'+s+'</span>':(s==="审核中"?'<span class="chip a">'+s+'</span>':'<span class="chip r">'+s+'</span>');
-/* ---- 协同实体（条数照抄文档） ---- */
-let reqs=[
+/* ---- 历史协同记录（原协同需求 6 条 / 催办分组）：不再设中间对象，
+   统一转成责任方首页待办 + 清单行内催办标记，信息不丢（见 histToTodos） ---- */
+const HIST_REQS=[
  {id:"REQ-01",item:"2-6 500 kg 载荷独立验证记录",owner:"项目方 · 两所团队",status:"待补交",round:2,due:"2026-12-20",tl:[["12-10 我司发起","要求第三方或见证测试记录，注明载荷、路面、续航条件"],["12-11 项目方补交","提交内部测试记录（无见证）"],["12-11 我司退回","内部记录不构成独立验证，请补见证方签字或第三方报告"]]},
  {id:"REQ-02",item:"4-1 BOM 清单（含税口径）",owner:"合作企业 · 无锡鼎君",status:"审核中",round:2,due:"2026-12-18",tl:[["12-10 我司发起","BOM 须逐项注明含税/不含税与供应商报价有效期"],["12-11 鼎君补交 v2","已补含税标注，相机模块报价待更新"]]},
  {id:"REQ-03",item:"3-2 软件著作权与模型权属",owner:"项目方 · 两所团队",status:"待补交",round:1,due:"2026-12-22",tl:[["12-11 我司发起","模型、数据集、标注规范的权属链与可交付清单"]]},
@@ -1109,12 +1107,43 @@ const RISKS=[
  ["低","外部竞品（Burro 等）参照口径误用","第二步外部参照","第五章","外部研究 / 顾问"],
  ["低","视频/材料限定语在转述中丢失","16 条红线","全章","我司 · 深农投资部"]];
 let risks=RISKS.map((r,i)=>({id:"R-"+(i+1),lv:r[0],topic:r[1],basis:r[2],chap:r[3],owner:r[4],st:i<5?"处置中":(i<11?"待处置":"监测")}));
-let duns=[];
-function buildDuns(){const gaps=items.filter(i=>!OK.has(i.status));
- const by={};gaps.forEach(g=>{(by[g.owner]=by[g.owner]||[]).push(g);});
- duns=Object.entries(by).flatMap(([owner,arr],oi)=>{const chunks=[arr.slice(0,Math.ceil(arr.length/2)),arr.slice(Math.ceil(arr.length/2))];
-  return chunks.filter(c=>c.length).map((c,ci)=>({id:"DUN-"+(oi*2+ci+1),owner,count:c.length,aCount:c.filter(x=>x.pri==="A").length,due:c[0].due,over:ci===0?3:0,st:ci===0?"已逾期":"待闭环",items:c.map(x=>x.id)}));}).slice(0,8);}
-buildDuns();
+const HIST_DUNS=(()=>{const gaps=items.filter(i=>!OK.has(i.status));const by={};
+ gaps.forEach(g=>{(by[g.owner]=by[g.owner]||[]).push(g);});
+ return Object.entries(by).flatMap(([owner,arr],oi)=>{const chunks=[arr.slice(0,Math.ceil(arr.length/2)),arr.slice(Math.ceil(arr.length/2))];
+  return chunks.filter(c=>c.length).map((c,ci)=>({id:"DUN-"+(oi*2+ci+1),owner,count:c.length,aCount:c.filter(x=>x.pri==="A").length,due:c[0].due,over:ci===0?3:0,st:ci===0?"已逾期":"待闭环",items:c.map(x=>x.id)}));}).slice(0,8);})();
+/* 待办是唯一任务对象：催办 / 审核退回 / 答复不合格都直接落责任方待办。
+   extraTodos 按项目隔离保存；同 key 只更新不重复生成。 */
+let extraTodos=[];
+function overdueDays(due){if(!due)return 0;const t=new Date();t.setHours(0,0,0,0);
+ const d=new Date(due+"T00:00:00");if(isNaN(d))return 0;
+ return Math.max(0,Math.round((t-d)/864e5));}
+function upsertTodo(t){const ex=extraTodos.find(x=>x.key===t.key);
+ if(ex){Object.assign(ex,t);return ex;}extraTodos.push(t);return t;}
+function itemOver(it){return Math.max(it.overDays||0,overdueDays(it.due));}
+function gapOverCount(){return items.filter(i=>!OK.has(i.status)&&itemOver(i)>0).length;}
+/* 原协同需求 + 催办分组 → 待办 / 催办标记（种子数据与旧存档迁移共用） */
+function histToTodos(reqList,dunList,itemArr){
+ const todos=[],byId=id=>itemArr.find(i=>i.id===id);
+ (dunList||[]).forEach(d=>{
+  (d.items||[]).forEach(id=>{const it=byId(id);if(!it)return;
+   it.nudgeCount=Math.max(it.nudgeCount||0,1);it.nudgeAt=it.nudgeAt||"12-11";
+   if(d.over){it.overDays=Math.max(it.overDays||0,d.over);
+    if(!it.due||it.due>"2026-12-09")it.due="2026-12-09";}});
+  const key="dunagg:"+d.owner;let agg=todos.find(t=>t.key===key);
+  if(!agg){agg={key,kind:"dunagg",role:d.owner,title:"",page:"list1",action:"去补交",over:0,due:d.due||"",meta:"",listGap:true};todos.push(agg);}
+  agg.over=Math.max(agg.over||0,d.over||0);
+  if(d.due&&(!agg.due||d.due<agg.due))agg.due=d.due;});
+ (reqList||[]).forEach(r=>{if(!r||r.status==="已闭环")return;
+  const m=String(r.item||"").match(/^(\d+-\d+|[SPCI]-\d+)/),it=m?byId(m[1]):null;
+  if(it){it.nudgeCount=Math.max(it.nudgeCount||0,1);it.nudgeAt=it.nudgeAt||"12-11";}
+  if(r.status==="审核中")return; /* 已交材料在审核队列，不再给提交方派待办 */
+  const last=r.tl&&r.tl.length?r.tl[r.tl.length-1][1]:"";
+  todos.push({key:it?"item:"+it.id:"hist:"+r.id,kind:it?"item":"generic",refId:it?it.id:"",
+   role:r.owner,title:(it?"补交 ":"")+r.item,
+   page:it?(it.list==="V1.0"?"list1":"list2"):"list1",anchor:it?"item-"+it.id:"",
+   action:"去补交",due:(it&&it.due)||r.due||"",over:it?(it.overDays||0):0,meta:last});});
+ return todos;}
+extraTodos=histToTodos(HIST_REQS,HIST_DUNS,items);
 const CONCL_MODS=CH.slice(0,9).map(c=>c[0].replace(/^第.章 /,"")).concat(["战略模块（V2.0 S）","产品模块（V2.0 P）","商业化模块（V2.0 C）","投资模块（V2.0 I）"]);
 const PENDINGS=["权属确权路径与时间表","500 kg 独立验证方式","统一经营主体设立方案","BOM 含税报价锁定","客户付费试点名单","五年财务模型补齐","分期出资触发条件","协议先决条件条款文本"];
 const MILESTONES=[["首期","权属清单与许可框架签署后","业务先行、委托制造，不新建厂房"],["二期","500 kg 独立验证通过后","扩大试点与渠道组织"],["三期","付费订单与回款达约定口径后","评估股权投入规模"],["四期","批量成本与一致性验证后","再议估值与作价（门槛全关为前提）"]];
@@ -1181,7 +1210,7 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
  [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","材料文件柜：补交与审核"]]],
- [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
+ [3,"推进确认",[["audit","审核校验","逐项校验，通过回写清单，退回落待办"],["visits","访谈与考察","约访谈、填结论补证据"]]],
  [4,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
  [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
  [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
@@ -1190,7 +1219,7 @@ const PATH=GROUPS.filter(g=>g[0]>0).flatMap(([step,name,pages])=>pages.map((p,i)
 function stepDone(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return [...visited].some(k=>{const p=PATH.find(x=>x.key===k);return p&&p.step>1;});
  if(step===2)return s.pct>=80;
- if(step===3)return s.pct>0&&auditQ.length===0&&duns.every(d=>d.over===0)&&reqs.every(r=>r.status==="已闭环");
+ if(step===3)return s.pct>0&&auditQ.length===0&&gapOverCount()===0;
  if(step===4)return qState.every(q=>q.st==="已答")&&g===5;
  if(step===5)return g===5&&logs.some(l=>l[1]==="投资测算");
  if(step===6)return logs.some(l=>l[2]==="导出");
@@ -1198,7 +1227,7 @@ function stepDone(step){const s=stats(),g=gates.filter(x=>x.on).length;
 function stepHint(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return "今天先做什么";
  if(step===2)return "齐备度 "+s.pct+"% · 缺件 "+s.gap;
- if(step===3)return "待审 "+auditQ.length+" · 逾期 "+duns.filter(d=>d.over>0).length;
+ if(step===3)return "待审 "+auditQ.length+" · 逾期缺件 "+gapOverCount();
  if(step===4)return "24 问已答 "+qState.filter(q=>q.st==="已答").length+" · 门槛 "+g+"/5";
  if(step===5)return g===5?"可进入估值测算":"门槛未关先不谈";
  if(step===6)return "结论 · 导出 · 留痕";
@@ -1272,11 +1301,10 @@ function fiveStepOverview(standalone){
  <p class="five-foot">${curStep?`<b>下一步先做第 ${curStep.n} 步「${curStep.t}」：</b>${curStep.next}`
   :`<b>五步已走完、门槛全关</b>，可以进入投资测算与估值谈判。<button class="textbtn" onclick="go('calc')">去投资测算 →</button>`}</p>
  </section>`;}
-function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.filter(d=>d.over>0).length,
+function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=gapOverCount(),
  stage=(currentProject&&currentProject.stage)||2,a=calcA(),
  gapOf=o=>items.filter(i=>i.owner===o&&!OK.has(i.status)).length,
- reqOpen=o=>reqs.filter(r=>r.owner===o&&r.status!=="已闭环").length,
- reqWait=o=>reqs.filter(r=>r.owner===o&&r.status==="待补交").length,
+ todoN=o=>roleTodos(o).length,
  unrep=written.filter(w=>!w.reply).length,
  confOpen=conflicts.filter(c=>c.st!=="已澄清").length,
  qOk=qState.filter(q=>q.st==="已答").length,
@@ -1287,28 +1315,28 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.fil
   {name:INV,short:"深农投资部",desc:"我司 · 主导研判",cls:"role-0",cells:[
    {acts:["看齐备度与门槛","定今天先做什么"],count:"齐备度 "+s.pct+"%",tone:s.pct>=80?"g":"a",page:"overview"},
    {acts:["定清单与编号口径","盯缺件、维护资料库"],count:"缺件 "+s.gap+" 条",tone:s.gap?"a":"g",page:"list1",pre:"listFilter='待补';",ho:1},
-   {acts:["审核校验、退回补充","催办逾期缺件"],count:"待审 "+auditQ.length+" · 逾期 "+over,tone:over?"r":"a",page:"audit",ho:3},
+   {acts:["审核校验、退回落待办","在清单里催办缺件"],count:"待审 "+auditQ.length+" · 逾期缺件 "+over,tone:over?"r":"a",page:"audit",ho:3},
    {acts:["提 24 问、核对证据","统一口径、处置风险","判门槛过没过"],count:"门槛 "+g+"/5",tone:g===5?"g":"a",page:"f5b",ho:5},
    {acts:["门槛全关后测算回报","定分期出资触发条件"],count:a.payback?"回收期 "+a.payback.toFixed(2)+" 年":"五年内未回收",tone:g===5?"g":"",page:"calc",ho:6},
    {acts:["出立项建议书","导出、移交、留痕"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion",ho:6}]},
   {name:PROJ,short:"项目方 · 两所团队",desc:"信息所 + 南京农机化所",cls:"role-1",cells:[
    {acts:["看本方缺件与截止日"],count:"待办 "+roleTodos(PROJ).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["按编号补交资料","回复 40 问书面说明"],count:"本方缺件 "+gapOf(PROJ)+" · 未回复 "+unrep,tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
-   {acts:["响应需求、补交澄清","参加访谈与考察"],count:"待补交 "+reqWait(PROJ)+" · 未闭环 "+reqOpen(PROJ),tone:reqWait(PROJ)?"r":"a",page:"reqs",ho:4},
+   {acts:["看首页待办、按催办补交","参加访谈与考察"],count:"本方待办 "+todoN(PROJ)+" 项",tone:over?"r":"a",page:"list1",pre:"listFilter='待补';",ho:4},
    {acts:["答 24 问、补最小证据","书面澄清口径冲突"],count:"24 问已答 "+qOk+"/24",tone:qOk===24?"g":"a",page:"f1"},
    {acts:["补五年财务模型","确认销量与回款假设"],count:"假设待确认",tone:"",page:"calc"},
    {acts:["确认待决事项","落实先决条件"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:DING,short:"合作企业 · 无锡鼎君",desc:"委托制造与总装",cls:"role-2",cells:[
    {acts:["看本方待办与考察安排"],count:"待办 "+roleTodos(DING).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["交 BOM 含税报价","交产能与财务资料"],count:"本方缺件 "+gapOf(DING)+" 条",tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
-   {acts:["响应退回、补充报价","配合工厂现场考察"],count:"未闭环 "+reqOpen(DING)+" 项",tone:"a",page:"reqs",ho:4},
+   {acts:["看首页待办、响应退回","补充报价、配合现场考察"],count:"本方待办 "+todoN(DING)+" 项",tone:"a",page:"list1",pre:"listFilter='待补';",ho:4},
    {acts:["核定目标成本达成路径","处置本方风险项"],count:"本方风险 "+riskWait+" 项",tone:"a",page:"risks"},
    {acts:["锁定报价口径","确认降本承诺"],count:"报价口径确认",tone:"",page:"calc"},
    {acts:["确认供货与质保条款"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:ADV,short:"外部研究 / 顾问",desc:"独立核查与参照",cls:"role-3",cells:[
    {acts:["看核查任务清单"],count:"待办 "+roleTodos(ADV).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["登记公开信息、回链出处"],count:"待核实 "+extWait+" 条",tone:extWait?"a":"g",page:"extindex"},
-   {acts:["核查补贴资格","参加园区对接访谈"],count:"未闭环 "+reqOpen(ADV)+" 项",tone:"a",page:"reqs"},
+   {acts:["核查补贴资格","参加园区对接访谈"],count:"本方待办 "+todoN(ADV)+" 项",tone:"a",page:"list1",pre:"listFilter='待补';"},
    {acts:["独立核对口径冲突","给反方论证供参照"],count:"未澄清冲突 "+confOpen+" 组",tone:confOpen?"a":"g",page:"conflicts"},
    {acts:["提供竞品与价格带参照","参照不并入本项目测算"],count:"外部参照",tone:"",page:"links"},
    {acts:["出核查意见并留痕"],count:"交付与留痕",tone:"",page:"delivery"}]}];
@@ -1333,10 +1361,10 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.fil
  <span class="sw-legend-roles">${roles.map(r=>`<span class="${r.cls}"><i aria-hidden="true"></i>${r.short}</span>`).join("")}</span></p>
  <div class="swim-scroll"><div class="swim">${head}${body}</div></div>
  <div class="sw-chain"><span class="sw-chain-t">交接顺序</span>
- <span class="ho-chip"><i>①</i>投资部定清单、发需求</span><span class="arr">→</span>
+ <span class="ho-chip"><i>①</i>投资部定清单、清单里催办</span><span class="arr">→</span>
  <span class="ho-chip"><i>②</i>项目方 / 鼎君按编号补交</span><span class="arr">→</span>
  <span class="ho-chip"><i>③</i>投资部审核，通过回写清单</span><span class="arr">→</span>
- <span class="ho-chip"><i>④</i>退回 / 逾期催办回责任方再补</span><span class="arr">→</span>
+ <span class="ho-chip"><i>④</i>退回 / 催办直接落责任方待办</span><span class="arr">→</span>
  <span class="ho-chip"><i>⑤</i>五步法研判，判门槛</span><span class="arr">→</span>
  <span class="ho-chip"><i>⑥</i>门槛全关才算回报、交成果</span></div>
  </section>`;}
@@ -1346,8 +1374,6 @@ let navInit=false;
 function badgeVal(p){
  if(p[0]==="overview")return roleTodos().length||"";
  if(p[0]==="audit")return auditQ.length||"";
- if(p[0]==="dun")return duns.filter(d=>d.over>0).length||"";
- if(p[0]==="reqs")return reqs.filter(r=>r.status!=="已闭环").length||"";
  if(p[0]==="written")return written.filter(w=>!w.reply).length||"";
  if(p[0]==="conflicts")return conflicts.filter(c=>c.st!=="已澄清").length||"";
  if(p[0]==="risks")return risks.filter(r=>r.st==="待处置").length||"";
@@ -1362,10 +1388,8 @@ const ICON_PATHS={
  list2:'<path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3.6 12.4 8.4 4.2 8.4-4.2M3.6 16.4l8.4 4.2 8.4-4.2"/>',
  written:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/><path d="M8 8.5h8M8 11.8h5"/>',
  library:'<path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h7.5A1.5 1.5 0 0 1 20 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3.5 17.5z"/>',
- reqs:'<path d="M4 7h12.5M13.5 3.8 16.7 7l-3.2 3.2M20 17H7.5M10.5 13.8 7.3 17l3.2 3.2"/>',
  todo:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.4 2.6 2.6 4.8-5.4"/>',
  audit:'<path d="M12 3.2 5 5.8v5.4c0 4.6 3 7.7 7 9.6 4-1.9 7-5 7-9.6V5.8z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.6"/>',
- dun:'<path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 3H4.4z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
  visits:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.8h17M8 3v4M16 3v4M7.5 14h4M7.5 17.2h7"/>',
  f1:'<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.6v1.2"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
  chainmap:'<circle cx="5.5" cy="6" r="2.6"/><circle cx="18.5" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8 7.2 10.3 15.8M16 7.2l-2.3 8.6M8.1 6h7.8"/>',
@@ -1422,7 +1446,8 @@ function renderNav(){if(!navInit){syncNav();navInit=true;}
  $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
 function openTodos(){todoExpanded=true;go("overview","todayTodos");}
-function go(p,anchor){if(p==="todo"){openTodos();return;}closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
+function go(p,anchor){if(p==="todo"){openTodos();return;}
+ if(p==="reqs"||p==="dun"){listFilter="待补";p="list1";anchor=anchor||"";} /* 两页已去掉，旧入口直达清单待补 */closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
@@ -1437,9 +1462,7 @@ const PAGE_META={
  library:{purpose:"121 项清单材料都在这里：点开任意卡片看文件、关联与审核状态，缺的直接补交，交来的在这里审核。"},
  extindex:{purpose:"公开信息查到了登记在这里，回链到对应条目。",act:`<button class="btn pri" onclick="go('links')">去外链中心查</button>`},
  links:{purpose:"官方站点直达，查完回来登记索引。",act:`<button class="btn pri" onclick="go('extindex')">登记检索结果</button>`},
- reqs:{purpose:"需求发出去、对方补回来、退回再补，直到闭环。"},
- audit:{purpose:"对方交来的资料逐项校验，通过就回写清单。"},
- dun:{purpose:"缺什么、谁负责、逾期几天，一键生成催办单。"},
+ audit:{purpose:"对方交来的资料逐项校验，通过回写清单，退回直接落提交方待办。"},
  f1:{purpose:"24 个必答问题，没答的标成开放风险。",act:`<button class="btn pri" onclick="f1Filter='未答';render()">只看未答</button>`},
  f2:{purpose:"钱沿哪条线流、谁有议价权、卡点在哪。"},
  f3:{purpose:"把术语和漂亮话翻译成人话，限定语不丢。",act:`<button class="btn pri" onclick="go('conflicts')">去核对口径</button>`},
@@ -1468,23 +1491,56 @@ function gateBanner(){const s=stats(),need=Math.max(0,Math.ceil(s.aTotal*.8)-s.a
  <span class="sub2">${s.aOk}/${s.aTotal} 项已满足 · ${s.pct>=80?"已过 80% 闸门":"距闸门还差 "+need+" 项"}</span></div>
  <div class="bar-pct ${s.pct>=80?"":"warn"}" aria-hidden="true">${s.pct}%</div></div>
  <div class="bar gate-bar ${s.pct>=80?"":"warn"} ${s.pct===0?"empty":""}" role="progressbar" aria-label="A 类齐备度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i><span class="gate" style="left:80%"><em>闸门 80%</em></span></div></div>`;}
-function itemRow(it){return `<tr id="item-${it.id}"><td><span class="item-name">${it.id} · ${esc(it.name)}</span>
- <div class="item-meta">${it.pri} 类 · ${esc(it.owner)}${it.map?" · 对应 "+it.map:""}</div></td>
+function itemRow(it){const gap=!OK.has(it.status)&&it.status!=="审核中",over=itemOver(it);
+ return `<tr id="item-${it.id}"><td><span class="item-name">${it.id} · ${esc(it.name)}</span>
+ <div class="item-meta">${it.pri} 类 · ${esc(it.owner)}${it.map?" · 对应 "+it.map:""} · 截止 ${it.due||"—"}</div>
+ ${gap&&it.nudgeCount?`<div style="margin-top:5px"><span class="nudge-mark ${over?"over":""}">已催办 ${it.nudgeCount} 次${it.nudgeAt?" · "+esc(it.nudgeAt):""}${over?" · 逾期 "+over+" 天":""}</span></div>`
+  :gap&&over?`<div style="margin-top:5px"><span class="nudge-mark over">逾期 ${over} 天</span></div>`:""}</td>
  <td style="width:190px"><select aria-label="${it.id} 提供情况" onchange="setStatus('${it.id}',this.value)">${STATUSES.map(s=>`<option ${s===it.status?"selected":""}>${s}</option>`).join("")}</select></td>
- <td style="width:170px;white-space:nowrap"><button class="btn sm pri" title="按编号命名提交，进入审核队列" onclick="uploadItem('${it.id}')">上传</button> <button class="textbtn" onclick="openReq('${it.id} ${esc(it.name)}')">发需求</button></td></tr>`;}
-function setStatus(id,v){const it=items.find(i=>i.id===id);it.status=v;buildDuns();log("回填提供情况",id+" "+it.name,v);toast(id+" 已更新为「"+v+"」，A 类齐备度 "+stats().pct+"%");render();}
+ <td style="width:190px;white-space:nowrap"><button class="btn sm pri" title="按编号命名提交，进入审核队列" onclick="uploadItem('${it.id}')">上传</button>${gap?` <button class="btn sm" title="催责任方补交，直接落对方首页待办" onclick="nudgeItem('${it.id}')">催办</button>`:""}</td></tr>`;}
+/* 清单行内催办：行上标次数与时间，责任方首页待办生成/更新一条（同条目不重复） */
+function nudgeStamp(){const d=new Date(),q=n=>String(n).padStart(2,"0");
+ return q(d.getMonth()+1)+"-"+q(d.getDate())+" "+q(d.getHours())+":"+q(d.getMinutes());}
+function nudgeItem(id,silent){const it=items.find(i=>i.id===id);if(!it)return;
+ it.nudgeCount=(it.nudgeCount||0)+1;it.nudgeAt=nudgeStamp();
+ upsertTodo({key:"item:"+id,kind:"item",refId:id,role:it.owner,
+  title:"补交 "+id+" "+it.name+"（已催办 "+it.nudgeCount+" 次）",
+  page:it.list==="V1.0"?"list1":"list2",anchor:"item-"+id,action:"去补交",
+  due:it.due||"",over:itemOver(it),meta:"责任方 "+it.owner+" · 截止 "+(it.due||"—")});
+ if(!silent){log("催办缺件",id+" "+it.name,"已催办 "+it.nudgeCount+" 次，待办落"+it.owner);
+  toast("已催办 "+id+"（第 "+it.nudgeCount+" 次），"+it.owner+"首页待办可见");render();}}
+/* 批量催办：当前筛选下的待补项全部标记，每位责任方汇总一条待办 */
+function batchNudge(){const list=cur==="list2"?"V2.0":"V1.0";
+ let arr=filteredItems(list).filter(i=>!OK.has(i.status)&&i.status!=="审核中");
+ if(cur==="list2")arr=arr.filter(i=>i.id.startsWith(modTab+"-"));
+ if(!arr.length){toast("当前筛选下没有待补项");return;}
+ const owners={};
+ arr.forEach(it=>{it.nudgeCount=(it.nudgeCount||0)+1;it.nudgeAt=nudgeStamp();
+  (owners[it.owner]=owners[it.owner]||[]).push(it);});
+ Object.entries(owners).forEach(([owner,list2])=>{
+  upsertTodo({key:"dunagg:"+owner,kind:"dunagg",role:owner,title:"",page:"list1",listGap:true,
+   action:"去补交",due:list2.map(i=>i.due).filter(Boolean).sort()[0]||"",
+   over:Math.max(0,...list2.map(itemOver)),
+   meta:"批量催办 "+list2.length+" 条 · "+nudgeStamp()});});
+ log("批量催办缺件",arr.length+" 条","责任方 "+Object.keys(owners).join("、")+"，待办已更新");
+ toast("已批量催办 "+arr.length+" 条，责任方首页待办已更新");render();}
+/* 通用落待办（必答问题 / 反方 / 卡点 / 口径澄清等，不再发需求单） */
+function addTodoGeneric(key,title,owner,page,anchor,meta){
+ upsertTodo({key,kind:"generic",refId:"",role:owner,title,page,anchor:anchor||"",
+  action:"去处理",due:"",over:0,meta:meta||""});
+ log("落待办",title,"责任方 "+owner);
+ toast("已落到"+owner+"首页待办");renderNav();}
+function setStatus(id,v){const it=items.find(i=>i.id===id);it.status=v;log("回填提供情况",id+" "+it.name,v);toast(id+" 已更新为「"+v+"」，A 类齐备度 "+stats().pct+"%");render();}
 function uploadItem(id){const it=items.find(i=>i.id===id);it.status="审核中";
  auditQ.unshift({id:"AUD-"+String(auditQ.length+1).padStart(2,"0"),item:id,file:id+" "+it.name+".pdf",ver:"v1",from:role,checks:[1,0,0,1,1]});
  log("按编号上传",id+" "+it.name,"进入审核队列");toast("已按「"+id+" "+it.name+".pdf」命名进入审核队列");render();}
-function openReq(item,desc){$("#reqItem").value=item||"";$("#reqDesc").value=desc||"请按编号补交，金额注明含税口径，预测附假设与来源。";$("#reqModal").classList.add("open");}
-function closeModal(){$("#reqModal").classList.remove("open");}
-function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请填写关联条目");return;}
- reqs.unshift({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item,owner:$("#reqOwner").value,status:"待补交",round:1,due:$("#reqDue").value,tl:[[new Date().toISOString().slice(5,10)+" "+role+" 发起",$("#reqDesc").value]]});
- log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
 let _sr=[];
 function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
  if(q.includes("待办"))
   out.push({label:"我的待办",sub:"看进度 · 工作台「今天先做什么」，展开看全部",fn:()=>openTodos()});
+ if(q.includes("协同需求")||q.includes("催办")||q.includes("缺件"))
+  out.push({label:"清单待补项（行内催办）",sub:"补资料 · 研判清单 V1.0 只看待补，点行内「催办」落责任方待办",
+   fn:()=>{listFilter="待补";go("list1");}});
  if(q.length>=2&&("五步法总览".includes(q)||q.includes("五步法")))
   out.push({label:"五步法总览",sub:"看进度 · 工作台五步法区块，点卡直达每一步",fn:()=>go("overview","fiveOverview")});
  GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
@@ -1509,7 +1565,7 @@ $("#quickBtn").addEventListener("click",e=>{e.stopPropagation();$("#quickMenu").
 document.addEventListener("click",e=>{if(!e.target.closest(".quick"))$("#quickMenu").classList.remove("open");
  if(!e.target.closest(".searchwrap"))$("#searchResults").classList.remove("open");});
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();closeLib();}
+ if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeLib();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="overview"||cur==="division"||cur==="library")render();if(libOpenId||libUploadMode)renderLibDrawer();});
@@ -1517,18 +1573,25 @@ window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>
 /* ============ 页面渲染 ============ */
 let todoExpanded=false,todoFilter="全部";
 function todoPageLabel(k){for(const gr of GROUPS){const f=gr[2].find(p=>p[0]===k);if(f)return f[1];}return k;}
+function todoGo(t){if(t.libId){go("library");setTimeout(()=>openLib(t.libId),70);return;}
+ if(t.listGap)listFilter="待补";go(t.page,t.anchor||"");}
+let _todoShown=[];
 function todoCardHTML(t,i){const rm=ROLE_META[role]||ROLE_META["我司 · 深农投资部"];
- const pri=todoFilter==="全部"?(i===0?"第一优先":i===1?"今日处理":i===2?"随后处理":"待处理"):todoPageLabel(t[1]);
- return `<div class="todo-card ${i===0&&todoFilter==="全部"?"first":""} ${rm.cls}">
+ const pri=t.over>0?"逾期 "+t.over+" 天"
+  :todoFilter==="全部"?(i===0?"第一优先":i===1?"今日处理":i===2?"随后处理":"待处理"):todoPageLabel(t.page);
+ return `<div class="todo-card ${i===0&&todoFilter==="全部"&&!t.over?"first":""} ${t.over>0?"overdue":""} ${rm.cls}">
   <span class="todo-dot" aria-hidden="true"></span>
-  <span class="todo-main"><b>${esc(t[0])}</b>
-  <span class="todo-meta"><span class="pri-tag ${i===0&&todoFilter==="全部"?"hot":""}">${pri}</span>
-  <span>直达「${todoPageLabel(t[1])}」</span></span></span>
-  <button class="btn sm pri" onclick="go('${t[1]}')">${t[2]} →</button></div>`;}
-function todoTypes(todos){return [...new Set(todos.map(t=>todoPageLabel(t[1])))];}
-function todoFiltersHTML(todos){return ["全部",...todoTypes(todos)].map(f=>{const n=f==="全部"?todos.length:todos.filter(t=>todoPageLabel(t[1])===f).length;
+  <span class="todo-main"><b>${esc(t.title)}</b>
+  <span class="todo-meta"><span class="pri-tag ${t.over>0||(i===0&&todoFilter==="全部")?"hot":""}">${pri}</span>
+  ${t.due?`<span class="${t.over>0?"todo-over":""}">截止 ${esc(t.due)}${t.over>0?" · 已逾期 "+t.over+" 天":""}</span>`:""}
+  ${t.meta?`<span>${esc(t.meta)}</span>`:""}
+  <span>直达「${t.libId?"资料库详情":todoPageLabel(t.page)}」</span></span></span>
+  <button class="btn sm pri" onclick="todoGo(_todoShown[${i}])">${t.action} →</button></div>`;}
+function todoTypes(todos){return [...new Set(todos.map(t=>todoPageLabel(t.page)))];}
+function todoFiltersHTML(todos){return ["全部",...todoTypes(todos)].map(f=>{const n=f==="全部"?todos.length:todos.filter(t=>todoPageLabel(t.page)===f).length;
  return `<button class="btn sm ${todoFilter===f?"pri":""}" aria-pressed="${todoFilter===f}" onclick="setTodoFilter('${f}')">${f} ${n}</button>`;}).join("");}
-function todoShown(todos){return todoExpanded?(todoFilter==="全部"?todos:todos.filter(t=>todoPageLabel(t[1])===todoFilter)):todos.slice(0,3);}
+function todoShown(todos){const shown=todoExpanded?(todoFilter==="全部"?todos:todos.filter(t=>todoPageLabel(t.page)===todoFilter)):todos.slice(0,3);
+ _todoShown=shown;return shown;}
 function todoListHTML(todos){const shown=todoShown(todos);
  return shown.length?shown.map(todoCardHTML).join("")
  :`<div class="empty"><p>${todos.length?"这个类型下暂无待办，换个类型看看。":"当前角色暂无待办，可以切换角色或往下看五步法总览。"}</p></div>`;}
@@ -1538,7 +1601,7 @@ function todoSectionHTML(){const todos=roleTodos();
  <div id="todoList">${todoListHTML(todos)}</div>
  <div class="todo-extra" id="todoExtra" ${todoExpanded?"":"hidden"}>
  <details class="fold"><summary>职责矩阵（四个角色分别做什么）</summary><div class="in"><div class="tbl"><table><tr><th>角色</th><th>在系统里做什么</th></tr>
- ${[["我司 · 深农投资部","发起需求、审核校验、口径冲突与风险台账、立项建议书、成果移交"],["项目方 · 两所团队","按编号补交、书面说明、访谈与考察、澄清技术权属"],["合作企业 · 无锡鼎君","BOM / 委托制造报价 / 产能与财务资料，响应退回补充"],["外部研究 / 顾问","外部索引、公开参照、口径核对"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details></div>
+ ${[["我司 · 深农投资部","清单催办、审核校验、口径冲突与风险台账、立项建议书、成果移交"],["项目方 · 两所团队","按编号补交、书面说明、访谈与考察、澄清技术权属"],["合作企业 · 无锡鼎君","BOM / 委托制造报价 / 产能与财务资料，响应催办与退回"],["外部研究 / 顾问","外部索引、公开参照、口径核对"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details></div>
  ${todos.length?`<div class="row" style="margin-bottom:0"><button class="textbtn todo-toggle" id="todoToggle" aria-expanded="${todoExpanded}" aria-controls="todoList" onclick="toggleTodos()">${todoExpanded?"收起待办 ↑":"查看全部待办（"+todos.length+"） →"}</button></div>`:""}`;}
 function paintTodos(animate){const list=document.getElementById("todoList");if(!list)return;
  const todos=roleTodos();
@@ -1558,16 +1621,46 @@ function paintTodos(animate){const list=document.getElementById("todoList");if(!
 function toggleTodos(){todoExpanded=!todoExpanded;if(!todoExpanded)todoFilter="全部";paintTodos(true);}
 function setTodoFilter(f){todoFilter=f;paintTodos(true);}
 let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
-function roleTodos(r){r=r||role;const mine={
- "我司 · 深农投资部":[["审核待审资料 "+auditQ.length+" 项","audit","去审核"],["处理口径冲突 "+conflicts.filter(c=>c.st!=="已澄清").length+" 组","conflicts","去统一"],["催办逾期单 "+duns.filter(d=>d.over>0).length+" 张","dun","去催办"],["维护风险台账 "+risks.length+" 项","risks","去处置"]],
- "项目方 · 两所团队":reqs.filter(r=>r.owner.includes("两所")&&r.status!=="已闭环").map(r=>[r.id+" "+r.item+"（"+r.status+"）","reqs","去补交"]).concat([["书面说明未回复 "+written.filter(w=>!w.reply).length+" 条","written","去回复"]]),
- "合作企业 · 无锡鼎君":reqs.filter(r=>r.owner.includes("鼎君")&&r.status!=="已闭环").map(r=>[r.id+" "+r.item+"（"+r.status+"）","reqs","去补交"]).concat([["BOM 含税报价更新","list1","去补交"],["工厂考察确认","visits","去确认"]]),
- "外部研究 / 顾问":[["补贴资格核查（REQ-06）","reqs","去核查"],["外部索引待核实 "+extIndex.filter(e=>e.st==="待核实").length+" 条","extindex","去核实"],["竞品参照核查（不作为本项目事实）","links","去核查"]]};
- return mine[r]||[];}
+/* 待办有效性：条目已补齐/已交审、答复已提交后，对应待办自动消失 */
+function todoValid(t){
+ if(t.kind==="item"||t.kind==="auditReturn"){const it=items.find(i=>i.id===t.refId);
+  return !!it&&!OK.has(it.status)&&it.status!=="审核中";}
+ if(t.kind==="written"){const w=written.find(x=>x.id===t.refId);
+  return !!w&&(!w.reply||w.review==="不合格");}
+ if(t.kind==="dunagg")return items.some(i=>i.owner===t.role&&!OK.has(i.status)&&i.status!=="审核中");
+ return true;}
+function roleTodos(r){r=r||role;const s=stats(),overN=gapOverCount();
+ const base={
+ "我司 · 深农投资部":[
+  {title:"审核待审资料 "+auditQ.length+" 项",page:"audit",action:"去审核"},
+  {title:"清单待补 "+s.gap+" 条"+(overN?"（逾期 "+overN+" 条）":"")+"，去催办",page:"list1",
+   action:"去催办",listGap:true,over:overN?Math.max(0,...items.filter(i=>!OK.has(i.status)).map(itemOver)):0,
+   meta:"行内点催办，直接落责任方待办"},
+  {title:"处理口径冲突 "+conflicts.filter(c=>c.st!=="已澄清").length+" 组",page:"conflicts",action:"去统一"},
+  {title:"维护风险台账 "+risks.length+" 项",page:"risks",action:"去处置"}],
+ "项目方 · 两所团队":[
+  {title:"书面说明未回复 "+written.filter(w=>!w.reply).length+" 条",page:"written",action:"去回复"}],
+ "合作企业 · 无锡鼎君":[
+  {title:"BOM 含税报价更新",page:"list1",anchor:"item-4-1",action:"去补交"},
+  {title:"工厂考察确认",page:"visits",action:"去确认"}],
+ "外部研究 / 顾问":[
+  {title:"外部索引待核实 "+extIndex.filter(e=>e.st==="待核实").length+" 条",page:"extindex",action:"去核实"},
+  {title:"竞品参照核查（不作为本项目事实）",page:"links",action:"去核查"}]};
+ const extra=extraTodos.filter(t=>t.role===r&&todoValid(t)).map(t=>{
+  const c=Object.assign({},t);
+  if(c.kind==="dunagg"){const gaps=items.filter(i=>i.owner===r&&!OK.has(i.status)&&i.status!=="审核中");
+   c.title="补交本方缺件 "+gaps.length+" 条";
+   c.over=Math.max(0,...gaps.map(itemOver));
+   c.due=gaps.map(i=>i.due).filter(Boolean).sort()[0]||c.due;}
+  if(c.kind==="item"){const it=items.find(i=>i.id===c.refId);
+   if(it)c.over=Math.max(c.over||0,itemOver(it));}
+  return c;});
+ return extra.concat(base[r]||[])
+  .sort((a,b)=>((b.over||0)-(a.over||0)));} /* 逾期标红排最前 */
 const PAGES={};
 PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
  need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk),todos=roleTodos(),a=calcA(),
- top=todos.slice(0,3),topPages=new Set(top.map(t=>t[1])),
+ top=todos.slice(0,3),topPages=new Set(top.map(t=>t.page)),
  rm=ROLE_META[role]||ROLE_META["我司 · 深农投资部"],
  pageLabel=k=>{for(const gr of GROUPS){const f=gr[2].find(p=>p[0]===k);if(f)return f[1];}return "";},
  verdict=g===5&&s.pct>=80?"资料已过闸门、<b>五条门槛全关</b>，可以进入估值与分期出资谈判。"
@@ -1578,9 +1671,9 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
   :"项目刚启动，<b>门槛未关</b>，先按清单把 A 类资料补起来。",
  /* 快捷动作与待办前三去重：待办已有的入口不再重复出现 */
  shortcuts=[
-  {page:"list1",t:"补资料",d:"把缺件逐项补齐",pri:true,fn:"listFilter='待补';go('list1')"},
+  {page:"list1",t:"催办缺件",d:"直达清单待补项，行内催办",pri:true,fn:"listFilter='待补';go('list1')"},
   {page:"exports",t:"导出成果",d:"点一下就下载",pri:false,fn:"go('exports')"}
- ].filter(x=>!topPages.has(x.page));
+ ];
  return `<section class="hero" aria-label="项目状态总览">
  <div class="hero-top"><span class="hero-kicker">工 作 台 · 项 目 状 态</span>
  <span class="hero-stage"><i aria-hidden="true"></i>当前阶段 · ${STAGE_NAMES[currentProject.stage]||""}${currentProject.demo?" · 演示项目":""}</span></div>
@@ -1612,8 +1705,12 @@ PAGES.video=()=>head("产品介绍 · 视频与产品档案","翻译器成片规
  ${[["产品","视觉跟随智能转运车","不提全自动 / 无人化"],["样机","11 台","样机非订单"],["载荷","500 kg","独立验证待补（G2）"],["价格","9.5 万元含税参考价","非正式报价；可成交带 8.00–9.50 万元"],["成本","单台 6.20 万 → 100 台级目标 4.25 万","目标成本非已实现成本"],["补贴","中央财政最高 1000 元/台","150 kg 未获补贴资格"],["作业量","4710 亩次","亩次非面积"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
  <h2>公开演示视频候选</h2><div class="panel">${LINKS.filter(l=>l[0]==="演示视频").map(l=>`<a href="${l[2]}" target="_blank" rel="noopener noreferrer">${l[1]} ↗</a>`).join("")}<p class="mut small">外部参照不作为本项目事实；候选链接须经项目方确认后方可作为演示材料。</p></div>`;
 function applyVideo(){videoSrc=$("#vsrc").value.trim();log("设置视频源","产品介绍视频位",videoSrc?"已应用":"已清空");render();}
-function listTools(){return `<div class="row"><input type="text" placeholder="按编号 / 名称搜索" value="${esc(listQ)}" oninput="listQ=this.value;renderListBody()" style="min-width:200px">
+function listTools(){const list=cur==="list2"?"V2.0":"V1.0";
+ let gaps=filteredItems(list).filter(i=>!OK.has(i.status)&&i.status!=="审核中");
+ if(cur==="list2")gaps=gaps.filter(i=>i.id.startsWith(modTab+"-"));
+ return `<div class="row"><input type="text" placeholder="按编号 / 名称搜索" value="${esc(listQ)}" oninput="listQ=this.value;renderListBody()" style="min-width:200px">
  ${["全部","A 类","待补","替代方式"].map(f=>`<button class="btn sm ${listFilter===f?"pri":""}" onclick="listFilter='${f}';render()">${f}</button>`).join("")}
+ <button class="btn sm" ${gaps.length?"":"disabled"} title="当前筛选下的待补项全部催办，落责任方待办" onclick="batchNudge()">一键催全部待补（${gaps.length}）</button>
 </div><div id="listBody"></div>`;}
 function filteredItems(list){return items.filter(i=>i.list===list)
  .filter(i=>!listQ||i.id.includes(listQ)||i.name.includes(listQ))
@@ -1647,15 +1744,38 @@ function fillVisit(i){const v=$("#vc-"+i).value.trim();if(!v){toast("请先填�
 PAGES.written=()=>head("重点问题书面说明工作台","40 条 = 第十章 9 条 + V2.0 四模块 31 条分析问题。第十章第 3 / 6 / 7 条回复正文仍缺（已知限制 P0）。")
  +`<div class="row">${["全部","V1.0 第十章","V2.0 分析问题","未回复"].map(f=>`<button class="btn sm ${writtenSrc===f?"pri":""}" onclick="writtenSrc='${f}';render()">${f}</button>`).join("")}
 </div>`
- +written.filter(w=>writtenSrc==="全部"||w.src===writtenSrc||(writtenSrc==="未回复"&&!w.reply)).map((w,i)=>`
- <details class="fold"><summary>${w.id} · ${esc(w.q)} ${w.reply?'<span class="chip g">已回复</span>':'<span class="chip r">未回复</span>'}</summary>
- <div class="in">${w.reply?`<p>${esc(w.reply)}</p>`:`<div class="row"><input id="wr-${w.id}" type="text" placeholder="填写书面回复" style="flex:1;min-width:200px"><button class="btn sm pri" onclick="replyWritten('${w.id}')">提交回复</button></div>`}
- <div class="row"><button class="btn sm" onclick="openReq('${w.id} ${esc(w.q)}')">转资料需求</button><button class="btn sm" onclick="go('library')">查来源材料</button></div></div></details>`).join("");
+ +written.filter(w=>writtenSrc==="全部"||w.src===writtenSrc||(writtenSrc==="未回复"&&!w.reply)).map(w=>`
+ <details class="fold" id="w-${w.id}"><summary>${w.id} · ${esc(w.q)} ${w.review==="不合格"?'<span class="chip r">不合格 · 待重答</span>':w.review==="合格"?'<span class="chip g">已回复 · 合格</span>':w.reply?'<span class="chip g">已回复</span>':'<span class="chip r">未回复</span>'}${w.nudgeCount?` <span class="nudge-mark">已催办 ${w.nudgeCount} 次</span>`:""}</summary>
+ <div class="in">${w.reply?`<p>${esc(w.reply)}</p>`:""}
+ ${w.review==="不合格"?`<div class="notice red small"><b>审核不合格：</b>${esc(w.reviewReason||"请补充依据后重答")}</div>`:""}
+ ${(!w.reply||w.review==="不合格")?`<div class="row"><input id="wr-${w.id}" type="text" placeholder="${w.review==="不合格"?"填写重答内容":"填写书面回复"}" style="flex:1;min-width:200px"><button class="btn sm pri" onclick="replyWritten('${w.id}')">${w.review==="不合格"?"提交重答":"提交回复"}</button></div>`:""}
+ ${w.reply&&w.review!=="不合格"?`<div class="row"><input id="wrr-${w.id}" type="text" placeholder="不合格原因（退回时填）" style="flex:1;min-width:200px">
+ <button class="btn sm" onclick="reviewWritten('${w.id}',true)">标记合格</button>
+ <button class="btn sm danger" onclick="reviewWritten('${w.id}',false)">不合格退回重答</button></div>`:""}
+ <div class="row">${!w.reply?`<button class="btn sm" onclick="nudgeWritten('${w.id}')">催办回复</button>`:""}<button class="btn sm" onclick="go('library')">查来源材料</button></div></div></details>`).join("");
 function replyWritten(id){const v=$("#wr-"+id).value.trim();if(!v){toast("请填写回复");return;}
- written.find(w=>w.id===id).reply=v;log("书面说明回复",id,v);toast(id+" 回复已登记");render();}
+ const w=written.find(x=>x.id===id);w.reply=v;w.review="";w.reviewReason="";
+ log("书面说明回复",id,v);toast(id+" 回复已登记");render();}
+function nudgeWritten(id){const w=written.find(x=>x.id===id);if(!w)return;
+ w.nudgeCount=(w.nudgeCount||0)+1;
+ upsertTodo({key:"written:"+id,kind:"written",refId:id,role:"项目方 · 两所团队",
+  title:"回复重点问题 "+id+" "+w.q+"（已催办 "+w.nudgeCount+" 次）",
+  page:"written",anchor:"w-"+id,action:"去回复",due:"",over:0,meta:w.src});
+ log("催办书面说明",id+" "+w.q,"已催办 "+w.nudgeCount+" 次，待办落项目方");
+ toast("已催办 "+id+"，项目方首页待办可见");render();}
+function reviewWritten(id,pass){const w=written.find(x=>x.id===id);if(!w)return;
+ if(pass){w.review="合格";w.reviewReason="";
+  log("书面说明审核合格",id,w.q);toast(id+" 已标记合格");render();return;}
+ const reason=($("#wrr-"+id)&&$("#wrr-"+id).value.trim())||"回复未说清依据与口径，请补充后重答";
+ w.review="不合格";w.reviewReason=reason;
+ upsertTodo({key:"written:"+id,kind:"written",refId:id,role:"项目方 · 两所团队",
+  title:"重答重点问题 "+id+" "+w.q,page:"written",anchor:"w-"+id,
+  action:"去重答",due:"",over:0,meta:"退回原因："+reason});
+ log("书面说明不合格退回",id+" "+w.q,reason+"；待办落项目方");
+ toast(id+" 已退回重答，项目方首页待办可见");render();}
 /* ============ 资料库文件柜 ============
    121 项清单条目 = 121 张材料卡：文件本体信息、来源文件夹、关联关系一卡看清。
-   上传/换版/审核直接回写条目状态，齐备度与催办随之重算；文件元数据按项目隔离保存。 */
+   上传/换版/审核直接回写条目状态，齐备度随之重算；退回落提交方待办；文件元数据按项目隔离保存。 */
 let libFilter="全部",libQ="",libGrp="全部",libMeta={},libOpenId=null,libUploadMode=false;
 const libBucket=it=>OK.has(it.status)?"已提供":it.status==="审核中"?"审核中":"待补";
 const libIsInvest=()=>role==="我司 · 深农投资部";
@@ -1744,7 +1864,7 @@ function renderLibBody(){
 PAGES.library=()=>{
  const c=libCounts(),grps=[...new Set(items.map(i=>i.grp))];
  return head("资料库","121 项清单材料都在这里：点开任意卡片看文件、关联与审核状态，缺的直接补交，交来的在这里审核。",
-  `<button class="btn pri" onclick="openLibUpload()">＋ 上传材料</button><button class="btn" onclick="libFilter='待补';render()">只看待补（${c["待补"]}）</button><button class="btn" onclick="go('dun')">按缺件批量催办</button><button class="btn" onclick="go('exports')">导出目录</button>`)
+  `<button class="btn pri" onclick="openLibUpload()">＋ 上传材料</button><button class="btn" onclick="libFilter='待补';render()">只看待补（${c["待补"]}）</button><button class="btn" onclick="listFilter='待补';go('list1')">去清单催办缺件</button><button class="btn" onclick="go('exports')">导出目录</button>`)
  +`<div class="lib-tools">
    <input id="libSearch" type="text" placeholder="搜索文件名 / 编号 / 责任方，如 4-1、BOM、鼎君" value="${esc(libQ)}"
     aria-label="搜索材料" autocomplete="off" oninput="libQ=this.value;renderLibBody()">
@@ -1757,7 +1877,7 @@ PAGES.library=()=>{
     onclick="libFilter='${f}';render()">${f}<span class="lc-n">${c[f]}</span></button>`).join("")}
    <span class="mut small" style="align-self:center">点任意卡片打开详情；待补卡片可直接补交。</span></div>
   <div id="libBody"></div>
-  <p class="mut small" style="margin-top:26px">材料按 9 份回馈材料文件夹归档（投资模板 / 尽调清单两类），每张卡标注来源文件夹；情况说明中的待补事项已登记为缺件，进入催办与风险台账。</p>`;};
+  <p class="mut small" style="margin-top:26px">材料按 9 份回馈材料文件夹归档（投资模板 / 尽调清单两类），每张卡标注来源文件夹；情况说明中的待补事项已登记为缺件，在清单里行内催办、落责任方待办。</p>`;};
 function libAssocHTML(it){
  const f=libFile(it),g=libGate(it),calc=libCalcNote(it),wid=libWrittenId(it);
  const row=(tag,main,fn)=>fn
@@ -1847,11 +1967,12 @@ function renderLibDrawer(){
  ${libCanUpload()?`<div class="lib-sec"><h3>${gap?"补交":"更新版本"}</h3>${libDropHTML(it.id,f.bucket)}</div>`
   :`<div class="lib-sec"><div class="notice">当前角色为外部研究 / 顾问，只能查看与下载；补交、换版与审核请切换角色。</div></div>`}
  ${libIsInvest()&&(f.bucket==="审核中"||f.bucket==="已提供")?`<div class="lib-sec"><h3>审核操作（深农投资部）</h3>
+  <input id="libReturnReason" type="text" placeholder="退回原因（可选，不填按默认原因落待办）" aria-label="退回原因" style="width:100%;margin-bottom:10px">
   <div class="lib-actions" style="margin-top:0">
    ${f.bucket==="审核中"?`<button class="btn pri" onclick="libAudit('${it.id}',true)">通过审核</button>`:""}
    <button class="btn danger" onclick="libAudit('${it.id}',false)">退回重交</button>
   </div>
-  <p class="mut small">${f.bucket==="审核中"?"通过后条目回写「已提供 / 已核」，齐备度立即重算；退回后责任方需重新补交。":"退回后条目变为「已提供·待补」，从齐备度中扣除，责任方重新补交。"}</p></div>`
+  <p class="mut small">${f.bucket==="审核中"?"通过后条目回写「已提供 / 已核」，齐备度立即重算；退回自动落提交方待办。":"退回后条目变为「已提供·待补」，从齐备度中扣除，自动落提交方待办。"}</p></div>`
   :(!libIsInvest()&&f.bucket==="审核中"?`<div class="lib-sec"><div class="notice blue">材料已提交，等待深农投资部审核；通过后计入齐备度。</div></div>`:"")}`;}
 function openLib(id,focusUpload){
  libOpenId=id;libUploadMode=false;renderLibDrawer();
@@ -1895,22 +2016,33 @@ function libDoUpload(id,fileName,size){
   auditQ=auditQ.filter(a=>a.item!==id);
   auditQ.unshift({id:"AUD-"+String(auditQ.length+1).padStart(2,"0"),item:id,file:fileName,ver,from:role,checks:[1,0,0,1,1]});
  }
- buildDuns();
  log(was==="待补"?"补交材料":"材料换新版",id+" "+it.name,fileName+" "+ver+" · "+it.status);
  render();openLib(id);
  toast(libIsInvest()
   ?id+" 已登记为已提供 / 已核（"+ver+"），A 类齐备度 "+stats().pct+"%"
   :id+" 已提交（"+ver+"），进入审核队列，投资部通过后计入齐备度");}
+function auditReturnTodo(it,from,reason){
+ const owner=String(from||"").includes("鼎君")?"合作企业 · 无锡鼎君"
+  :String(from||"").includes("两所")?"项目方 · 两所团队"
+  :Object.keys(ROLE_META).includes(from)?from:it.owner;
+ upsertTodo({key:"audit-return:"+it.id,kind:"auditReturn",refId:it.id,role:owner,
+  title:"重交 "+it.id+" "+it.name+"（审核退回）",page:"library",libId:it.id,
+  action:"去重交",due:it.due||"",over:itemOver(it),meta:"退回原因："+reason});
+ return owner;}
 function libAudit(id,pass){
  const it=items.find(i=>i.id===id);if(!it)return;
  if(!libIsInvest()){toast("审核操作仅深农投资部可用，请切换角色");return;}
+ const prevFrom=(libMeta[id]&&libMeta[id].from)||it.owner;
  it.status=pass?"已提供 / 已核":"已提供·待补";
  auditQ=auditQ.filter(a=>a.item!==id);
- buildDuns();
- log(pass?"审核通过":"退回重交",id+" "+it.name,pass?"条目回写已提供 / 已核":"退回责任方重新补交");
+ let retOwner="";
+ if(!pass){const reason=($("#libReturnReason")&&$("#libReturnReason").value.trim())
+   ||"材料未过校验，请按编号与口径要求补充后重交";
+  retOwner=auditReturnTodo(it,prevFrom,reason);}
+ log(pass?"审核通过":"退回重交",id+" "+it.name,pass?"条目回写已提供 / 已核":"退回原因已落"+retOwner+"待办");
  render();openLib(id);
  toast(pass?id+" 审核通过，A 类齐备度 "+stats().pct+"%"
-          :id+" 已退回重交，A 类齐备度 "+stats().pct+"%");}
+          :id+" 已退回，提交方首页待办可见");}
 function libDownload(id){
  const it=items.find(i=>i.id===id);if(!it)return;
  const f=libFile(it),g=libGate(it),calc=libCalcNote(it);
@@ -1936,45 +2068,26 @@ PAGES.links=()=>head("外链中心","官方站点 / 专利 / 企业信用 / 政�
  +`<div class="grid3">${LINKS.map(l=>`<div class="card"><span class="chip">${l[0]}</span><p><a href="${l[2]}" target="_blank" rel="noopener noreferrer"><b>${l[1]} ↗</b></a></p>
  <button class="btn sm" onclick="go('extindex')">登记检索结果</button></div>`).join("")}</div>
  <p class="mut small">注：文档基线含 72 条真实外链，本页为分类入口演示；生产化时按同一编号体系补全。</p>`;
-PAGES.reqs=()=>head("多方协同 · 需求与响应","6 张需求单、多轮往返：发起 → 补交 → 退回补充 → 再补交 → 确认闭环；状态变更写入全周期留痕，与催办单互通。",
- `<button class="btn pri" onclick="openReq('')">发起新需求</button><button class="btn" onclick="go('dun')">查看催办单</button>`)
- +reqs.map((r,i)=>`<details class="fold" ${i===0?"open":""}><summary>${r.id} · ${esc(r.item)} <span class="chip ${r.status==="已闭环"?"g":r.status==="审核中"?"a":"r"}">${r.status}</span></summary>
- <div class="in"><div class="timeline">${r.tl.map(t=>`<div><b>${esc(t[0])}</b><div class="mut">${esc(t[1])}</div></div>`).join("")}</div>
- ${r.status!=="已闭环"?`<div class="row"><input id="rq-${i}" type="text" placeholder="填写补交说明 / 退回原因" style="flex:1;min-width:200px">
- <button class="btn sm pri" onclick="reqAct(${i},'补交')">持续补交</button><button class="btn sm danger" onclick="reqAct(${i},'退回')">退回补充</button><button class="btn sm" onclick="reqAct(${i},'闭环')">确认闭环</button></div>`:'<div class="notice green small">已闭环，版本链与留痕保留。</div>'}
- </div></details>`).join("");
-function reqAct(i,act){const v=$("#rq-"+i).value.trim()||(act==="闭环"?"确认资料齐备，闭环。":act==="退回"?"请按口径要求补充。":"已补交，请审核。");
- const r=reqs[i];r.tl.push(["今日 "+role+" "+act,v]);
- if(act==="退回"){r.status="待补交";r.round++;}
- if(act==="补交")r.status="审核中";
- if(act==="闭环")r.status="已闭环";
- log("需求"+act,r.id+" "+r.item,v);toast(r.id+" 已"+act);render();}
 PAGES.audit=()=>head("资料审核与校验工作台","待审队列按 5 条规则逐项校验；通过 / 退回均留痕，同条目保留版本链。",
  `<button class="btn" onclick="batchAudit()">批量校验</button><button class="btn" onclick="go('exports')">导出校验清单</button>`)
  +`<details class="fold"><summary>校验规则（5 条）</summary><div class="in">${AUDIT_RULES.map((r,i)=>`<div>${i+1}. ${r}</div>`).join("")}</div></details>`
  +(auditQ.length?auditQ.map((a,i)=>`<div class="panel"><div class="row" style="justify-content:space-between;margin:0"><b>${a.id} · ${esc(a.file)}</b><span class="mut small">${a.ver} · ${esc(a.from)}</span></div>
  <div class="row">${AUDIT_RULES.map((r,k)=>`<label class="small" style="display:inline-flex;gap:4px;align-items:center;min-height:36px"><input type="checkbox" ${a.checks[k]?"checked":""} onchange="auditQ[${i}].checks[k]=this.checked?1:0" style="width:18px;height:18px">规则${k+1}</label>`).join("")}</div>
+ <div class="row"><input id="ar-${i}" type="text" placeholder="退回原因（可选，不填按未过规则生成）" aria-label="退回原因" style="flex:1;min-width:200px"></div>
  <div class="row"><button class="btn sm pri" onclick="auditAct(${i},true)">通过（回写已提供 / 已核）</button><button class="btn sm danger" onclick="auditAct(${i},false)">退回补充</button>
  <span class="mut small">${a.checks.every(c=>c)?"5 条规则全过":"尚有规则未过，通过前请确认"}</span></div></div>`).join("")
  :'<div class="panel empty"><p>审核队列已清空，没有待审资料。</p><button class="btn pri" onclick="go(\'list1\')">去清单看还缺什么</button></div>');
 function auditAct(i,pass){const a=auditQ[i];const it=items.find(x=>x.id===a.item);
  if(it)it.status=pass?"已提供 / 已核":"已提供·待补";
- auditQ.splice(i,1);buildDuns();log(pass?"审核通过":"审核退回",a.file,pass?"条目回写已提供 / 已核":"退回补充，需求同步");
- toast(a.file+(pass?" 已通过，A 类齐备度 "+stats().pct+"%":" 已退回补充"));render();}
+ auditQ.splice(i,1);
+ let retOwner="";
+ if(!pass&&it){const failed=AUDIT_RULES.filter((r,k)=>!a.checks[k]);
+  const reason=($("#ar-"+i)&&$("#ar-"+i).value.trim())
+   ||(failed.length?"未过校验："+failed.join("；"):"请按校验规则补充后重交");
+  retOwner=auditReturnTodo(it,a.from,reason);}
+ log(pass?"审核通过":"审核退回",a.file,pass?"条目回写已提供 / 已核":"退回原因已落"+retOwner+"待办");
+ toast(a.file+(pass?" 已通过，A 类齐备度 "+stats().pct+"%":" 已退回，提交方首页待办可见"));render();}
 function batchAudit(){auditQ.forEach(a=>{a.checks=a.checks.map(()=>1);});log("批量校验","审核队列","5 条规则逐项标记");toast("已批量标记校验项，请逐项确认后通过/退回");render();}
-PAGES.dun=()=>{const s=stats();return head("催办与逾期预警","缺什么、谁负责、逾期几天，一键生成催办单。")
- +`<div class="row"><button class="btn pri" onclick="genDun()">批量生成催办</button><button class="textbtn" onclick="go('exports')">导出催办单</button></div>
- <div class="tbl"><table><tr><th>催办单</th><th>缺件</th><th>截止</th><th>操作</th></tr>
- ${duns.map(d=>`<tr><td><span class="item-name">${d.id}</span><div class="item-meta">${d.owner} · 条目 ${d.items.slice(0,6).join("、")}${d.items.length>6?" 等":""}</div></td>
- <td><b>${d.count} 条</b><div class="item-meta">其中 A 类 ${d.aCount} 条</div></td>
- <td>${d.due}${d.over?`<div><span class="chip r">逾期 ${d.over} 天</span></div>`:'<div class="item-meta">未逾期</div>'}</td>
- <td><button class="btn sm pri" onclick="genDunOne('${d.id}')">生成催办</button></td></tr>`).join("")}</table></div>`;};
-function genDunOne(id){const d=duns.find(x=>x.id===id);if(!d)return;
- if(!reqs.some(r=>r.item.includes(d.id)))reqs.unshift({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item:d.id+" 缺件催办（"+d.count+" 条）",owner:d.owner,status:"待补交",round:1,due:d.due,tl:[["今日 "+role+" 生成催办","条目："+d.items.slice(0,10).join("、")]]});
- log("生成催办",d.id,d.owner+" 缺件 "+d.count+" 条");toast(d.id+" 已生成并写入协同需求");go("reqs");}
-function genDun(){buildDuns();duns.forEach(d=>{if(!reqs.some(r=>r.item.includes(d.id)))
- reqs.push({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item:d.id+" 缺件催办（"+d.count+" 条）",owner:d.owner,status:"待补交",round:1,due:d.due,tl:[["今日 "+role+" 批量生成","按缺件清单催办，条目："+d.items.slice(0,10).join("、")]]});});
- log("批量生成催办","催办单 "+duns.length+" 张","已回写协同需求");toast("催办单已生成并回写协同需求");render();}
 PAGES.f1=()=>head("① 提问清单与尽调清单","24 问 + 10 类资料包。一问对一证据；问不出证据的问题删掉，拿不到证据的标为开放风险带进第五步。")
  +`<div class="concl-line">结论先行：24 问里没答清的，就是后面要补的证据；拿不到证据标开放风险，不删。</div>`
  +`<div class="row">${["全部","已答","部分已答","未答"].map(f=>`<button class="btn sm ${f1Filter===f?"pri":""}" onclick="f1Filter='${f}';render()">${f} ${f==="全部"?24:qState.filter(q=>q.st===f).length}</button>`).join("")}
@@ -1982,7 +2095,7 @@ PAGES.f1=()=>head("① 提问清单与尽调清单","24 问 + 10 类资料包。
  +qState.filter(q=>f1Filter==="全部"||q.st===f1Filter).map(q=>`
  <details class="fold" id="q-${q.id}"><summary>${q.id} · ${esc(q.q)} <span class="chip ${q.st==="已答"?"g":q.st==="未答"?"r":"a"}">${q.st}</span></summary>
  <div class="in"><dl class="kv"><dt>为什么现在必须问</dt><dd>${q.why}</dd><dt>材料现状</dt><dd>${q.now}</dd><dt>需补最小证据</dt><dd>${q.min}</dd></dl>
- <div class="row"><button class="btn sm pri" onclick="openReq('${q.id} ${esc(q.q)}','最小证据：${q.min}')">按最小证据发需求</button>
+ <div class="row"><button class="btn sm pri" onclick="addTodoGeneric('q:${q.id}','补最小证据 ${q.id} ${esc(q.q)}','项目方 · 两所团队','f1','q-${q.id}','最小证据：${q.min}')">催办补最小证据</button>
  <button class="btn sm" onclick="go('f4')">查抽取记录</button><button class="btn sm" onclick="markRisk('${q.id}')">标开放风险</button></div></div></details>`).join("")
  +`<h2>尽调清单 10 类资料包</h2><div class="grid3">${PACKS.map((p,i)=>`<div class="card"><b>资料包 ${i+1}</b><p>${p}</p><button class="btn sm" onclick="go('list1')">定位清单条目</button></div>`).join("")}</div>`;
 function markRisk(qid){const q=qState.find(x=>x.id===qid);
@@ -2044,7 +2157,7 @@ PAGES.f5b=()=>{const g=gates.filter(x=>x.on).length;return head("⑤ 反方质�
  <input type="checkbox" aria-label="${x.id} ${x.t}" ${x.on?"checked":""} onchange="toggleGate(${i},this.checked)" style="width:19px;height:19px">
  <span><b>${x.id}</b> ${x.t}</span>${x.on?'<span class="chip g">已关</span>':'<span class="chip r">未关</span>'}</label>`).join("")}</div>
  <h2>反方质疑（16 条）</h2>${oppose.map(o=>`<details class="fold"><summary>${o.id} · ${esc(o.t)} <span class="chip ${o.lv==="致命"?"r":o.lv==="重要"?"a":"grey"}">${o.lv}</span></summary>
- <div class="in"><p class="mut">${o.min}</p><div class="row"><button class="btn sm pri" onclick="openReq('${o.id} ${esc(o.t)}','${o.min}')">按最小证据发需求</button>
+ <div class="in"><p class="mut">${o.min}</p><div class="row"><button class="btn sm pri" onclick="addTodoGeneric('opp:${o.id}','补最小证据 ${o.id} ${esc(o.t)}','项目方 · 两所团队','f5b','','${o.min}')">催办补最小证据</button>
  <button class="btn sm" onclick="go('risks')">查风险台账</button></div></div></details>`).join("")}
  <h2>反方也承认三点</h2><div class="grid3">
  <div class="card">农业专用视觉资产（数据、人才、多季节验证）比资金更难复制。</div>
@@ -2137,7 +2250,7 @@ PAGES.chainmap=()=>{const c=CHAIN[chainSel];
  <dl class="kv"><dt>参与者</dt><dd>${c.who}</dd><dt>收什么钱</dt><dd>${c.money}</dd><dt>集中度</dt><dd>${c.conc}</dd>
  <dt>最卡脖子的单点</dt><dd>${c.stuck}</dd><dt>材料依据</dt><dd>${c.basis}</dd>
  <dt>议价权三问</dt><dd>${["0/3（压价否 / 提价否 / 会打价格战）","相对最优（护城河未经确权与第三方验证）","见第二步底表（研发定型未单列三问）","0/3（压价否 / 提价否 / 会打价格战）","相对最优（压价、提价、价格战三问均相对占优）","见第二步底表（客户为付费端，未单列三问）"][chainSel]}</dd></dl>
- <div class="row"><button class="btn sm pri" onclick="openReq('产业链卡点 · ${c.name}','卡点：${c.stuck}。请提供最小证据。')">按卡点发起资料需求</button>
+ <div class="row"><button class="btn sm pri" onclick="addTodoGeneric('chain:${c.name}','产业链卡点补证据 · ${c.name}','项目方 · 两所团队','chainmap','','卡点：${c.stuck}')">按卡点催办补证据</button>
  <button class="btn sm" onclick="go('f1')">关联必答问题（第一步）</button></div></div>
  <details class="fold"><summary>钱流主线（4 条）</summary><div class="in">${MONEY.map((m,i)=>`<p><b>钱流 ${i+1}：</b>${m}</p>`).join("")}</div></details>
  <details class="fold"><summary>卡脖子单点（6 处）</summary><div class="in">${CHAIN.map((n,i)=>`<div class="row" style="justify-content:space-between"><span><b>${n.name}</b>：${n.stuck}</span><button class="btn sm" onclick="chainSel=${i};render();window.scrollTo({top:300,behavior:'smooth'})">定位节点</button></div>`).join("")}</div></details>
@@ -2154,7 +2267,7 @@ PAGES.conflicts=()=>head("口径冲突与数据核对台","同一件事两种数
  <div class="item-meta">风险：${esc(c.risk)}<br>动作：${esc(c.act)}</div></td>
  <td>A：${esc(c.a)}<br>B：${esc(c.b)}</td>
  <td><span class="chip ${c.st==="已澄清"?"g":c.st==="待统一"?"r":"a"}">${c.st}</span></td>
- <td style="white-space:nowrap"><button class="btn sm pri" onclick="openReq('${c.id} ${esc(c.topic)} 口径澄清','${esc(c.act)}')">发起澄清</button>
+ <td style="white-space:nowrap"><button class="btn sm pri" onclick="addTodoGeneric('conf:${c.id}','口径澄清 ${c.id} ${esc(c.topic)}','项目方 · 两所团队','conflicts','','${esc(c.act)}')">催办澄清</button>
  ${c.st!=="已澄清"?`<button class="textbtn" onclick="clarify('${c.id}')">标已澄清</button>`:""}</td></tr>`).join("")}</table></div>`;
 function clarify(id){conflicts.find(c=>c.id===id).st="已澄清";log("口径澄清",id,"已澄清");toast(id+" 已标记已澄清");render();}
 PAGES.risks=()=>head("风险台账（Red Flag）","风险分级、责任到人、状态可改。")
@@ -2171,7 +2284,7 @@ PAGES.conclusion=()=>{const s=stats();return head("研判结论 · 投资立项�
  `<button class="btn pri" onclick="toast('建议书摘要已生成，见下方与导出中心')">生成建议书摘要</button><button class="btn" onclick="go('exports')">导出结论</button>`)
  +`<details class="fold" open><summary>13 个模块结论（逐模块状态）</summary><div class="in"><div class="grid2">${CONCL_MODS.map((m,i)=>{const st=i%4===0?"存疑":i%4===1?"待补":"已验证（部分）";
    return `<div class="card"><b>模块 ${i+1} · ${m}</b> <span class="chip ${st.startsWith("已")?"g":st==="存疑"?"a":"r"}">${st}</span>
-   <p class="mut small">${st==="待补"?"关键证据未齐，结论暂缓；缺件见催办单。":st==="存疑"?"存在口径冲突或开放风险，须书面澄清。":"已验证部分可引用（带限定语），未载明事项单列。"}</p></div>`;}).join("")}</div></div></details>
+   <p class="mut small">${st==="待补"?"关键证据未齐，结论暂缓；缺件见清单待补项。":st==="存疑"?"存在口径冲突或开放风险，须书面澄清。":"已验证部分可引用（带限定语），未载明事项单列。"}</p></div>`;}).join("")}</div></div></details>
  <h2>待决事项（8 项）</h2><div class="panel">${PENDINGS.map((p,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>待决 ${i+1}</b> ${p}</div>`).join("")}</div>
  <h2>分期出资条件（4 阶段）</h2><div class="tbl"><table><tr><th>阶段</th><th>触发条件</th><th>投入口径</th></tr>
  ${MILESTONES.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join("")}</table></div>
@@ -2182,7 +2295,7 @@ PAGES.delivery=()=>{const g=gates.filter(x=>x.on).length;return head("研究留�
  ${gates.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${x.id}</b> ${x.t} ${x.on?'<span class="chip g">已关</span>':'<span class="chip r">未关</span>'}</div>`).join("")}
  <p class="${g===5?"":"mut"}">${g===5?"<b>五项门槛已全部满足</b>，可进入估值谈判。":"门槛未全关：不谈估值、不提出作价区间。"} <button class="btn sm" onclick="go('f5b')">去第五步勾选</button></p></div>
  <details class="fold"><summary>版本链（V1–V6.3）</summary><div class="in"><div class="tbl"><table><tr><th>版本</th><th>主题</th><th>主要增量</th></tr>
- ${[["V1","清单内嵌","九章 54 项 + 第十章 9 条 = 63 项"],["V2","双轮清单","四模块 58 项、A 类闸门"],["V3","协同与分析","需求往返、审核、催办、冲突、风险、结论、移交、导出"],["V4","外部资源","9 份回馈归档、外链中心、视频位"],["V5","交互层","快捷导航、折叠面板、回到顶部"],["V6","方法论显式化","五步法工作区、翻译器、编号互链、门槛同步"],["V6.1–V6.2","产业链地图独立化","独立图形页、4 视图、底稿导出"],["V6.3","投资测算独立页","双层模型、4 图、10 参数、导出 9 类"]]
+ ${[["V1","清单内嵌","九章 54 项 + 第十章 9 条 = 63 项"],["V2","双轮清单","四模块 58 项、A 类闸门"],["V3","协同与分析","审核、清单催办与待办、冲突、风险、结论、移交、导出"],["V4","外部资源","9 份回馈归档、外链中心、视频位"],["V5","交互层","快捷导航、折叠面板、回到顶部"],["V6","方法论显式化","五步法工作区、翻译器、编号互链、门槛同步"],["V6.1–V6.2","产业链地图独立化","独立图形页、4 视图、底稿导出"],["V6.3","投资测算独立页","双层模型、4 图、10 参数、导出 9 类"]]
  .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div></details>
  <details class="fold" open><summary>全周期留痕（${logs.length} 条）</summary><div class="in"><div class="tbl"><table><tr><th>时间</th><th>角色</th><th>动作</th><th>对象</th><th>结果</th></tr>
  ${logs.map(l=>`<tr><td class="small">${l[0]}</td><td class="small">${l[1]}</td><td>${l[2]}</td><td class="small">${esc(l[3])}</td><td class="small">${esc(l[4])}</td></tr>`).join("")}</table></div></div></details>
@@ -2212,7 +2325,7 @@ function exportCalc(){const a=calcA();const b1=calc.b1Price/(calc.b1Save*calc.b1
 const EXPORTS=[
  ["资料包目录",()=>"# 资料包目录\n\n"+LIBRARY.map((f,i)=>(i+1)+". "+f).join("\n")+"\n\n产品介绍视频位：待指定视频文件。资料挂接 85 项。\n"],
  ["齐备度校验清单",()=>{const s=stats();return "# A 类齐备度校验清单\n\nA 类 "+s.aOk+"/"+s.aTotal+" = "+s.pct+"%（闸门 80%），待补缺件 "+s.gap+" 条。\n\n"+items.map(i=>`- [${OK.has(i.status)?"x":" "}] ${i.id} ${i.name}（${i.pri} 类，${i.status}）`).join("\n")+"\n";}],
- ["缺件催办单",()=>"# 缺件催办单\n\n"+duns.map(d=>`- ${d.id} ${d.owner}：缺件 ${d.count} 条（A 类 ${d.aCount}），截止 ${d.due}${d.over?"，逾期 "+d.over+" 天":""}；条目 ${d.items.join("、")}`).join("\n")+"\n"],
+ ["缺件与催办清单",()=>"# 缺件与催办清单\n\n"+items.filter(i=>!OK.has(i.status)).map(i=>`- ${i.id} ${i.name}（${i.pri} 类，${i.status}）：责任方 ${i.owner}，截止 ${i.due||"—"}${itemOver(i)?"，逾期 "+itemOver(i)+" 天":""}${i.nudgeCount?"，已催办 "+i.nudgeCount+" 次":""}`).join("\n")+"\n"],
  ["口径冲突核对表",()=>"# 口径冲突核对表\n\n"+conflicts.map(c=>`- ${c.id} ${c.topic}：A「${c.a}」/ B「${c.b}」；风险：${c.risk}；动作：${c.act}；状态：${c.st}`).join("\n")+"\n"],
  ["风险台账",()=>"# 风险台账\n\n"+risks.map(r=>`- ${r.id} [${r.lv}] ${r.topic}；依据：${r.basis}；责任方：${r.owner}；状态：${r.st}`).join("\n")+"\n"],
  ["研判结论摘要",()=>"# 研判结论摘要\n\n13 模块："+CONCL_MODS.join("、")+"\n待决 8 项："+PENDINGS.join("；")+"\n分期出资 4 阶段："+MILESTONES.map(m=>m[0]+"（"+m[1]+"）").join("；")+"\n门槛 "+gates.filter(g=>g.on).length+"/5，门槛未关不谈估值。\n"],
@@ -2437,9 +2550,17 @@ function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)(
 const LS_KEY="jindiao-demo-projects-v1";
 const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
-function captureState(){return clone({items,logs,reqs,auditQ,visits,visitLog,written,conflicts,risks,duns,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,libMeta,visited:[...visited]});}
-function applyState(s){todoExpanded=false;todoFilter="全部";items=s.items;logs=s.logs;reqs=s.reqs;auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
- written=s.written;conflicts=s.conflicts;risks=s.risks;duns=s.duns;extIndex=s.extIndex;qState=s.qState;
+function captureState(){return clone({items,logs,extraTodos,auditQ,visits,visitLog,written,conflicts,risks,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,libMeta,visited:[...visited]});}
+function applyState(s){todoExpanded=false;todoFilter="全部";items=s.items;logs=s.logs;
+ /* 旧存档迁移：原协同需求/催办分组转待办+催办标记，不丢信息 */
+ extraTodos=Array.isArray(s.extraTodos)?s.extraTodos:histToTodos(s.reqs||[],s.duns||[],s.items);
+ /* 逾期口径归一：已逾期条目的截止日不得晚于逾期发生日，清单与待办同口径 */
+ items.forEach(it=>{if((it.overDays||0)>0&&(!it.due||it.due>"2026-12-09"))it.due="2026-12-09";});
+ extraTodos.forEach(t=>{if(t.kind==="item"||t.kind==="auditReturn"){
+  const it=items.find(i=>i.id===t.refId);if(it)t.due=it.due||t.due;}
+  if(t.meta==="原催办分组已并入待办")t.meta="";});
+ auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
+ written=s.written;conflicts=s.conflicts;risks=s.risks;extIndex=s.extIndex;qState=s.qState;
  extracts=s.extracts;cross=s.cross;oppose=s.oppose;gates=s.gates;calc=s.calc;videoSrc=s.videoSrc||"";libMeta=s.libMeta||{};
  visited=new Set(s.visited&&s.visited.length?s.visited:["overview"]);
  f1Filter="全部";listFilter="全部";listQ="";modTab="S";writtenSrc="全部";confTab="全部";crossFilter="全部";
@@ -2448,12 +2569,7 @@ const TEMPLATE_STATE=captureState();
 function statsFor(s){const A=s.items.filter(i=>i.pri==="A"),ok=A.filter(i=>OK.has(i.status)).length;
  return{aTotal:A.length,aOk:ok,pct:A.length?Math.round(ok/A.length*100):0,gap:s.items.filter(i=>!OK.has(i.status)).length};}
 const gatesFor=s=>s.gates.filter(g=>g.on).length;
-const todoFor=s=>s.reqs.filter(r=>r.status!=="已闭环").length+s.auditQ.length+s.duns.filter(d=>d.over>0).length;
-function computeDuns(arr){const gaps=arr.filter(i=>!OK.has(i.status));const by={};
- gaps.forEach(g=>{(by[g.owner]=by[g.owner]||[]).push(g);});
- return Object.entries(by).flatMap(([owner,a],oi)=>{const chunks=[a.slice(0,Math.ceil(a.length/2)),a.slice(Math.ceil(a.length/2))];
-  return chunks.filter(c=>c.length).map((c,ci)=>({id:"DUN-"+(oi*2+ci+1),owner,count:c.length,
-   aCount:c.filter(x=>x.pri==="A").length,due:c[0].due,over:ci===0?3:0,st:ci===0?"已逾期":"待闭环",items:c.map(x=>x.id)}));}).slice(0,8);}
+const todoFor=s=>(s.extraTodos?s.extraTodos.length:(s.reqs||[]).filter(r=>r.status!=="已闭环").length)+s.auditQ.length;
 function setOkCounts(s,aTarget,bTarget){let a=0,b=0;
  const okC=["已提供 / 已核","已提供 / 已核","书面说明替代","访谈替代"],gapC=["待补","已提供·待补","审核中","待补"];
  s.items.forEach((it,i)=>{const sat=it.pri==="A"?(a++<aTarget):(b++<bTarget);
@@ -2467,7 +2583,6 @@ function makeSeedProjects(){
  advState.gates.forEach((g,i)=>g.on=i<4);
  Object.assign(advState.calc,{I0:450,P:9.0,fee:20,scenario:"自定义"});
  advState.auditQ=advState.auditQ.slice(0,2);
- advState.reqs.forEach((r,i)=>r.status=i<4?"已闭环":(i===4?"审核中":"进行中"));
  advState.conflicts.forEach((c,i)=>c.st=i<12?"已澄清":"待统一");
  advState.risks.forEach((r,i)=>r.st=i<8?"已关闭":(i<13?"监测":"处置中"));
  advState.qState.forEach((q,i)=>{q.st=i<20?"已答":(i<23?"部分已答":"未答");
@@ -2475,7 +2590,8 @@ function makeSeedProjects(){
  advState.written.forEach((w,i)=>{if(i<38&&!w.reply)w.reply="已收到书面回复（演示），待与清单条目交叉核对。";});
  advState.visits.forEach((v,i)=>{if(i<3){v.st="已完成";v.concl="结论已回填（演示），关联条目按访谈替代判定。";}});
  advState.cross.forEach((c,i)=>{if(i<15){c.st="已自洽澄清";c.note="多出处一致，可引用（带限定语）。";}});
- advState.duns=computeDuns(advState.items);advState.duns.forEach(d=>{d.over=0;d.st="待闭环";});
+ advState.extraTodos=advState.extraTodos.slice(-2);advState.extraTodos.forEach(t=>t.over=0);
+ advState.items.forEach(it=>{it.overDays=0;});
  advState.logs.unshift(["2026-12-11 16:40","我司 · 深农投资部","门槛勾选","G4 客户付费试点","已关，门槛 4/5（演示）"],
   ["2026-12-11 11:20","我司 · 深农投资部","审核通过","第三方检测报告","A 类齐备度升至 86%（演示）"]);
  const adv={id:"p-demo-adv",name:"设施农业智能巡检机器人",party:"演示项目方 · 智能装备团队",
@@ -2484,7 +2600,7 @@ function makeSeedProjects(){
  earlyState.gates.forEach(g=>g.on=false);
  Object.assign(earlyState.calc,{I0:800,P:8.2,fee:28,scenario:"自定义"});
  earlyState.auditQ=earlyState.auditQ.slice(0,1);
- earlyState.reqs=earlyState.reqs.slice(0,2);earlyState.reqs.forEach(r=>r.status="待补交");
+ earlyState.extraTodos=earlyState.extraTodos.slice(0,2);
  earlyState.conflicts.forEach(c=>c.st="待统一");
  earlyState.risks.forEach(r=>r.st="待处置");
  earlyState.qState.forEach((q,i)=>{q.st=i<2?"已答":(i<5?"部分已答":"未答");
@@ -2492,9 +2608,8 @@ function makeSeedProjects(){
  earlyState.written.forEach((w,i)=>{if(i>=4)w.reply="";});
  earlyState.visits=earlyState.visits.slice(0,2);earlyState.visits.forEach(v=>{v.st="待排期";v.concl="";});
  earlyState.extIndex=[];
- earlyState.duns=computeDuns(earlyState.items);
  earlyState.logs=[["2026-12-12 10:20","我司 · 深农投资部","新建项目","果园运输辅助平台","尽调标准模板生成（演示）"],
-  ["2026-12-12 10:24","我司 · 深农投资部","发起需求","主体与团队资料","待项目方响应（演示）"]];
+  ["2026-12-12 10:24","我司 · 深农投资部","催办缺件","主体与团队资料","待项目方响应（演示）"]];
  const early={id:"p-demo-early",name:"果园运输辅助平台",party:"演示项目方 · 农业装备团队",
   owner:"项目负责人（演示）",stage:2,demo:true,custom:false,updatedAt:"2026-12-12 10:20",state:earlyState};
  return[main,adv,early];}
@@ -2502,8 +2617,9 @@ function blankState(name){const s=clone(TEMPLATE_STATE);
  const due=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
  s.items.forEach(it=>{it.status="待补";it.due=due;});
  s.logs=[[nowStr(),role,"新建项目",name,"尽调标准模板生成：121 项清单 + 五步法"]];
- s.reqs=[];s.auditQ=[];s.visits=[];s.visitLog=[];s.extIndex=[];s.extracts=[];s.duns=[];
- s.written.forEach(w=>w.reply="");
+ s.extraTodos=[];s.auditQ=[];s.visits=[];s.visitLog=[];s.extIndex=[];s.extracts=[];
+ s.items.forEach(it=>{it.nudgeCount=0;it.nudgeAt="";it.overDays=0;});
+ s.written.forEach(w=>{w.reply="";w.review="";w.reviewReason="";w.nudgeCount=0;});
  s.conflicts=[];s.risks=[];
  s.qState.forEach(q=>{q.st="未答";q.now="尚未开始核对。";});
  s.cross.forEach(c=>{c.st="缺失空白";c.note="材料未载明，单列缺失，不推断补全。";});
