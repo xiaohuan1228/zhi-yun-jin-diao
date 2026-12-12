@@ -603,44 +603,43 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
   const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
   rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
  return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
-/* ============ 导航：一条主路径 7 步 + 更多（28 页） ============
-   操作顺序：看进度 → 补资料 → 推进确认 → 看懂项目 → 判断风险 → 算回报 → 交成果。
+/* ============ 导航：一条主路径 6 步 + 更多（28 页） ============
+   操作顺序：看进度 → 补资料 → 推进确认 → 五步法研判 → 算回报 → 交成果。
+   五步法五步完整成组（总览→①问什么→②钱在哪→③术语解码→④核对证据→⑤反方与门槛），
+   口径冲突、风险台账作为第五步的门槛支撑页紧跟其后。
    低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"],["video","产品档案","产品是什么、指标带什么条件"]]],
  [2,"补资料",[["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
  [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
- [4,"看懂项目",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","24 个必答问题"],["chainmap","产业链地图","谁向谁收钱，一图看清"],["f2","② 钱在哪","产业链与议价权底表"],["translator","翻译器","四问对齐 + 16 条红线"],["f3","③ 术语解码","黑话翻译成人话"],["f4","④ 核对证据","抽取与交叉核对"]]],
- [5,"判断风险",[["conflicts","口径冲突","同一数字两种说法，逐组统一"],["risks","风险台账","分级风险与处置"],["f5b","⑤ 反方与门槛","先攻击自己，门槛全关才谈估值"]]],
- [6,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
- [7,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
+ [4,"五步法研判",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","第一步 · 24 个必答问题"],["chainmap","② 产业链地图","第二步 · 谁向谁收钱，一图看清"],["f2","② 钱在哪","第二步 · 产业链与议价权底表"],["translator","③ 翻译器","第三步 · 四问对齐 + 16 条红线"],["f3","③ 术语解码","第三步 · 黑话翻译成人话"],["f4","④ 核对证据","第四步 · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","第五步 · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","第五步支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","第五步支撑 · 分级风险与处置"]]],
+ [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
+ [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
  [0,"更多",[["division","双方分工","谁负责什么"],["extindex","外部索引","公开信息登记回链"],["links","外链中心","官方站点直达"]]]];
 const PATH=GROUPS.filter(g=>g[0]>0).flatMap(([step,name,pages])=>pages.map((p,i)=>({key:p[0],label:p[1],step,stepName:name,idx:i,total:pages.length})));
 function stepDone(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return [...visited].some(k=>{const p=PATH.find(x=>x.key===k);return p&&p.step>1;});
  if(step===2)return s.pct>=80;
  if(step===3)return s.pct>0&&auditQ.length===0&&duns.every(d=>d.over===0)&&reqs.every(r=>r.status==="已闭环");
- if(step===4)return qState.every(q=>q.st==="已答");
- if(step===5)return g===5;
- if(step===6)return g===5&&logs.some(l=>l[1]==="投资测算");
- if(step===7)return logs.some(l=>l[2]==="导出");
+ if(step===4)return qState.every(q=>q.st==="已答")&&g===5;
+ if(step===5)return g===5&&logs.some(l=>l[1]==="投资测算");
+ if(step===6)return logs.some(l=>l[2]==="导出");
  return false;}
 function stepHint(step){const s=stats(),g=gates.filter(x=>x.on).length;
  if(step===1)return "今天先做什么";
  if(step===2)return "齐备度 "+s.pct+"% · 缺件 "+s.gap;
  if(step===3)return "待审 "+auditQ.length+" · 逾期 "+duns.filter(d=>d.over>0).length;
- if(step===4)return "24 问 · 已答 "+qState.filter(q=>q.st==="已答").length;
- if(step===5)return "门槛 "+g+"/5";
- if(step===6)return g===5?"可进入估值测算":"门槛未关先不谈";
- if(step===7)return "结论 · 导出 · 留痕";
+ if(step===4)return "24 问已答 "+qState.filter(q=>q.st==="已答").length+" · 门槛 "+g+"/5";
+ if(step===5)return g===5?"可进入估值测算":"门槛未关先不谈";
+ if(step===6)return "结论 · 导出 · 留痕";
  return "";}
 function pathBar(){const here=PATH.find(p=>p.key===cur),curStep=here?here.step:0;
- return `<nav class="pathbar" aria-label="尽调主路径"><p class="pb-title"><b>一条路径走完尽调</b>：从看进度到交成果共 7 步，点任意一步直达；打勾表示这一步已达标。</p>
+ return `<nav class="pathbar" aria-label="尽调主路径"><p class="pb-title"><b>一条路径走完尽调</b>：从看进度到交成果共 6 步，点任意一步直达；打勾表示这一步已达标。</p>
  <div class="pb-steps">${GROUPS.filter(g=>g[0]>0).map(([step,name,pages])=>{const done=stepDone(step),on=step===curStep;
   return `<button class="pstep ${done?"done":""} ${on?"on":""}" onclick="go('${pages[0][0]}')" aria-label="第 ${step} 步 ${name}${done?"，已达标":""}${on?"，当前步":""}">
   <span class="pc">${done&&!on?"✓":step}</span><span class="pn">${name}</span><span class="ph">${stepHint(step)}</span></button>`;}).join("")}</div></nav>`;}
 function stepNav(){const i=PATH.findIndex(p=>p.key===cur);
- if(i<0)return `<div class="stepnav"><span class="sn-where"><b>更多</b> · 低频工具，不在 7 步主路径上</span>
+ if(i<0)return `<div class="stepnav"><span class="sn-where"><b>更多</b> · 低频工具，不在 6 步主路径上</span>
   <span class="sn-btns"><button class="btn sm" onclick="go('overview')">← 回工作台（第 1 步）</button></span></div>`;
  const p=PATH[i],prev=PATH[i-1],next=PATH[i+1];
  return `<div class="stepnav"><span class="sn-where">主路径 <b>第 ${p.step} 步 · ${p.stepName}</b>（本步第 ${p.idx+1}/${p.total} 页）</span>
@@ -1232,7 +1231,7 @@ function render(){$("#page").innerHTML=(PAGES[cur]||PAGES.overview)();
    每个项目保存一整套状态快照（清单/门槛/测算/待办/留痕等），切换时整体换入，
    28 页逻辑原样复用，数据按项目隔离。 */
 const LS_KEY="jindiao-demo-projects-v1";
-const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"看懂项目",5:"判断风险",6:"算回报",7:"交成果"};
+const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function captureState(){return clone({items,logs,reqs,auditQ,visits,visitLog,written,conflicts,risks,duns,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,visited:[...visited]});}
 function applyState(s){items=s.items;logs=s.logs;reqs=s.reqs;auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
@@ -1259,7 +1258,7 @@ function nowStr(){const d=new Date();const p=n=>String(n).padStart(2,"0");
  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
 function makeSeedProjects(){
  const main={id:"p-main",name:"视觉跟随智能转运车",party:"农科院信息所、南京农机化所及创新团队 / 无锡鼎君",
-  owner:"深农投资部",stage:5,demo:false,custom:false,updatedAt:"2026-12-12 09:00",state:clone(TEMPLATE_STATE)};
+  owner:"深农投资部",stage:4,demo:false,custom:false,updatedAt:"2026-12-12 09:00",state:clone(TEMPLATE_STATE)};
  const advState=clone(TEMPLATE_STATE);setOkCounts(advState,68,34);
  advState.gates.forEach((g,i)=>g.on=i<4);
  Object.assign(advState.calc,{I0:450,P:9.0,fee:20,scenario:"自定义"});
@@ -1276,7 +1275,7 @@ function makeSeedProjects(){
  advState.logs.unshift(["2026-12-11 16:40","我司 · 深农投资部","门槛勾选","G4 客户付费试点","已关，门槛 4/5（演示）"],
   ["2026-12-11 11:20","我司 · 深农投资部","审核通过","第三方检测报告","A 类齐备度升至 86%（演示）"]);
  const adv={id:"p-demo-adv",name:"设施农业智能巡检机器人",party:"演示项目方 · 智能装备团队",
-  owner:"项目负责人（演示）",stage:6,demo:true,custom:false,updatedAt:"2026-12-11 16:40",state:advState};
+  owner:"项目负责人（演示）",stage:5,demo:true,custom:false,updatedAt:"2026-12-11 16:40",state:advState};
  const earlyState=clone(TEMPLATE_STATE);setOkCounts(earlyState,10,4);
  earlyState.gates.forEach(g=>g.on=false);
  Object.assign(earlyState.calc,{I0:800,P:8.2,fee:28,scenario:"自定义"});
@@ -1308,17 +1307,18 @@ function blankState(name){const s=clone(TEMPLATE_STATE);
  s.calc=clone(TEMPLATE_STATE.calc);s.videoSrc="";s.visited=["overview"];
  return s;}
 let projects=[],activeId="p-main",currentProject=null,projQuery="",projStageFilter="0";
-function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({activeId,projects}));}catch(e){}}
+function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:2,activeId,projects}));}catch(e){}}
 function persistCurrent(){if(currentProject)currentProject.state=captureState();writeStorage();}
 function deriveStage(s){const pct=statsFor(s).pct,g=gatesFor(s);
- return pct>=80&&g>=4?6:pct>=80?5:pct>=40?3:2;}
+ return pct>=80&&g>=4?5:pct>=80?4:pct>=40?3:2;}
 function touchProject(){if(!currentProject)return;currentProject.updatedAt=nowStr();
  currentProject.stage=Math.max(currentProject.stage||2,deriveStage(captureState()));}
 function loadProjects(){let loaded=null;
  try{loaded=JSON.parse(localStorage.getItem(LS_KEY)||"null");}catch(e){}
  if(loaded&&Array.isArray(loaded.projects)&&loaded.projects.length&&
     loaded.projects.every(p=>p&&p.id&&p.state&&Array.isArray(p.state.items)&&p.state.items.length===121)){
-  projects=loaded.projects;activeId=loaded.activeId;}
+  projects=loaded.projects;activeId=loaded.activeId;
+  if(loaded.v!==2)projects.forEach(p=>{p.stage=({5:4,6:5,7:6})[p.stage]||Math.min(6,Math.max(1,p.stage||2));});}
  else{projects=makeSeedProjects();activeId="p-main";}
  currentProject=projects.find(p=>p.id===activeId)||projects[0];activeId=currentProject.id;}
 function syncProjSwitch(){const sel=$("#projSel");if(!sel)return;
@@ -1363,7 +1363,7 @@ PAGES.projects=()=>{const avg=Math.round(projects.reduce((a,p)=>a+statsFor(p.sta
  const todo=projects.reduce((a,p)=>a+todoFor(p.state),0),
        passed=projects.filter(p=>statsFor(p.state).pct>=80).length;
  return `<div class="pagehead"><div class="pagehead-main"><h1>项目列表</h1>
- <p class="purpose"><span class="purpose-tag">这页解决什么</span><span>先选项目，再走 7 步主路径；每个项目的清单、门槛、测算和待办互不串扰。</span></p></div>
+ <p class="purpose"><span class="purpose-tag">这页解决什么</span><span>先选项目，再走 6 步主路径；每个项目的清单、门槛、测算和待办互不串扰。</span></p></div>
  <div class="page-actions"><button class="btn pri" onclick="openNewProject()">＋ 新建项目</button>
  <button class="btn" onclick="resetDemo()">重置演示数据</button></div></div>
  <div class="notice blue small"><b>演示版说明：</b>多项目数据保存在本浏览器 localStorage，刷新不丢；换设备、换浏览器或清缓存不会同步。正式多人协同版需账号与云端数据库，界面可原样升级。</div>
@@ -1377,7 +1377,7 @@ PAGES.projects=()=>{const avg=Math.round(projects.reduce((a,p)=>a+statsFor(p.sta
    oninput="projQuery=this.value;renderProjListBody()">
   <label class="small mut">阶段 <select id="projStage" aria-label="按阶段筛选" onchange="projStageFilter=this.value;renderProjListBody()">
    <option value="0" ${projStageFilter==="0"?"selected":""}>全部阶段</option>
-   ${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>第 ${n} 步 · ${STAGE_NAMES[n]}</option>`).join("")}
+   ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${projStageFilter===String(n)?"selected":""}>第 ${n} 步 · ${STAGE_NAMES[n]}</option>`).join("")}
   </select></label>
   <button class="btn pri" onclick="openNewProject()">＋ 新建项目</button></div>
  <div id="projListBody">${projListHTML()}</div>`;};
