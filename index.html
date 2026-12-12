@@ -208,32 +208,101 @@ pre.md{white-space:pre-wrap;word-break:break-word;background:#fcfdf9;border:1px 
 .quickmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 12px;
   border-radius:99px;cursor:pointer;color:var(--ink2);font-size:13.5px}
 .quickmenu button:hover{background:var(--sky-soft);color:var(--blue2)}
+/* ===== 产业链地图：形象链路图（图标节点 + 三流向箭头 + 金框组合） ===== */
 .mapwrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:18px;
-  background-color:#fcfcfa;background-image:radial-gradient(#e6e8da 1.1px,transparent 1.1px);
-  background-size:22px 22px;box-shadow:var(--shadow-sm)}
-.mapinner{transform-origin:top left;min-width:760px}
-.band{border-radius:12px;padding:10px 15px;margin:10px 0;font-size:13px}
-.band.gold{background:var(--gold-bg);border:1px dashed var(--gold-line);color:#6d540d}
-.band.grey{background:#f6f7f1;border:1px dashed #c2c3ab;color:var(--ink2)}
-.lanes{display:grid;grid-template-columns:34px 1fr 46px 1.35fr 46px .8fr;gap:9px;align-items:stretch}
-.lane-t{writing-mode:vertical-rl;text-align:center;font-weight:700;color:var(--faint);
-  letter-spacing:3px;padding:8px 0;font-size:12px}
-.lane{display:flex;flex-direction:column;gap:12px}
-.node{background:#fff;border:1.5px solid #dfe1d0;border-radius:var(--r);padding:15px 16px;cursor:pointer;
+  background-color:#fcfcfa;
+  background-image:radial-gradient(#e7e9db 1.1px,transparent 1.1px),
+   repeating-linear-gradient(115deg,transparent 0 46px,rgba(23,122,70,.028) 46px 47px);
+  background-size:22px 22px,auto;box-shadow:var(--shadow-sm);
+  -webkit-overflow-scrolling:touch}
+.mapinner{transform-origin:top left;min-width:840px}
+.band{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:13px}
+.band.gold{background:linear-gradient(90deg,#fdf6dd,#faf3dc);border:1.5px dashed var(--gold-line);color:#6d540d}
+.band.grey{background:#f6f7f1;border:1.5px dashed #c2c3ab;color:var(--ink2)}
+.band-ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#fff}
+.band.gold .band-ic{color:var(--gold);border:1px solid var(--gold-line)}
+.band.grey .band-ic{color:var(--mut);border:1px solid #d8d9c6}
+.band-ic svg{width:22px;height:22px}
+.band-main{flex:1;min-width:0}
+.band-steps{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;vertical-align:middle;margin:2px 0}
+.band-steps .stp{background:#fff;border:1px solid var(--gold-line);border-radius:99px;padding:2px 11px;font-weight:650;color:#7a5c0c;white-space:nowrap}
+.band-steps .stp.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.band-steps .stp-arr{color:var(--gold);font-weight:700}
+.sub-bar{display:flex;align-items:center;gap:9px;margin-top:7px}
+.sub-track{flex:1;height:9px;border-radius:99px;background:#e8e9da;overflow:hidden;position:relative}
+.sub-track i{display:block;height:100%;min-width:4px;border-radius:99px;background:var(--mut)}
+.sub-lab{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.lanes{display:grid;grid-template-columns:1.02fr 76px 1.4fr 76px .94fr;gap:8px;align-items:stretch;margin-top:4px}
+.lane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lane-head{display:flex;align-items:center;gap:7px;font-weight:750;font-size:13px;color:var(--ink2);padding:2px 2px 0}
+.lane-head i{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.lane-head small{font-weight:500;color:var(--faint);font-size:11.5px}
+.node{background:#fff;border:1.5px solid #dfe1d0;border-radius:18px;padding:15px 16px;cursor:pointer;
   text-align:left;width:100%;position:relative;flex:1;box-shadow:var(--shadow-sm);
-  transition:border-color .15s,box-shadow .15s,transform .15s,opacity .15s}
-.node:hover{border-color:var(--green);transform:translateY(-1px);box-shadow:var(--shadow)}
-.node.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,83,45,.16),var(--shadow)}
-.node.goldbox{border-color:var(--gold-line);background:#fdf9ec;box-shadow:0 0 0 2px #efe0ae,var(--shadow-sm)}
-.node.goldbox.sel{box-shadow:0 0 0 3px rgba(150,112,15,.22),var(--shadow)}
-.node.dim{opacity:.36;filter:grayscale(.35)}
-.node .tt{font-weight:700;color:var(--ink);padding-right:18px;font-size:14px}
-.dot{position:absolute;top:13px;right:13px;width:10px;height:10px;border-radius:50%;
-  background:var(--red);box-shadow:0 0 0 3px var(--red-bg)}
-.flowcol{display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;
-  color:var(--blue);font-size:11.5px;font-weight:600}
-.flowcol .arr{font-size:19px;line-height:1}
-.flowcol .money{color:var(--gold)}
+  transition:border-color .2s,box-shadow .2s,transform .2s,opacity .35s,filter .35s}
+.node:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.node.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,83,45,.18),var(--shadow)}
+.node.goldbox{border:2px solid #d9b84a;background:linear-gradient(160deg,#fffdf2,#fdf6dd);
+  box-shadow:0 0 0 3px rgba(224,203,142,.45),0 10px 26px -12px rgba(150,112,15,.45)}
+.node.goldbox.sel{box-shadow:0 0 0 3px rgba(150,112,15,.35),0 12px 28px -12px rgba(150,112,15,.5)}
+.node.dim{opacity:.34;filter:grayscale(.4)}
+.nd-top{display:flex;gap:11px;align-items:flex-start}
+.nd-ic{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:var(--sky);color:var(--blue);border:1px solid #d7e4cd}
+.nd-ic svg{width:24px;height:24px}
+.node.goldbox .nd-ic{width:48px;height:48px;background:#fff7dc;color:#8a6414;border-color:var(--gold-line)}
+.node.goldbox .nd-ic svg{width:27px;height:27px}
+.nd-head{flex:1;min-width:0}
+.nd-tt{font-weight:750;color:var(--ink);font-size:15.5px;line-height:1.35;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.node.goldbox .nd-tt{font-size:16.5px}
+.nd-phrase{font-family:var(--serif);font-size:13px;color:var(--blue2);margin-top:2px}
+.node.goldbox .nd-phrase{color:#8a6414;font-weight:700}
+.nd-who{font-size:12px;color:var(--mut);line-height:1.6;margin-top:9px}
+.nd-money{display:flex;gap:6px;align-items:flex-start;margin-top:9px;font-size:12.5px;line-height:1.55;
+  background:#fdfaf0;border:1px solid #f0e6c4;border-radius:10px;padding:6px 10px;color:#6d540d;
+  transition:background .3s,box-shadow .3s}
+.nd-money b{flex:0 0 auto;color:var(--gold)}
+.nd-risk{position:absolute;top:-10px;right:12px;display:inline-flex;gap:4px;align-items:center;
+  background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:99px;
+  padding:2px 10px;box-shadow:0 4px 10px -4px rgba(179,55,44,.65);transition:transform .3s,opacity .3s}
+.nd-stuck{display:none;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--red);
+  background:var(--red-bg);border:1px solid var(--red-line);border-radius:10px;padding:7px 10px}
+.node.sel .nd-stuck{display:block}
+.flowcol{display:flex;flex-direction:column;justify-content:center;gap:20px;text-align:center;padding-top:26px}
+.flow{transition:opacity .35s}
+.flow svg{display:block;margin:0 auto;width:68px;height:16px;overflow:visible}
+.flow .fl-lab{font-size:11px;font-weight:650;line-height:1.45;margin-top:3px}
+.flow .fl-amt{font-size:11px;line-height:1.45;color:var(--mut)}
+.fl-goods{color:var(--green)} .fl-money{color:var(--gold)} .fl-data{color:#5b7a8c}
+.flow path.ln{fill:none;stroke:currentColor;stroke-linecap:round}
+.fl-goods path.ln{stroke-width:2.6;stroke-dasharray:7 5;animation:flowdash 1.1s linear infinite}
+.fl-money path.ln{stroke-width:4.4;stroke-dasharray:9 5;animation:flowdash .9s linear infinite reverse}
+.fl-data path.ln{stroke-width:1.8;stroke-dasharray:2.5 4;animation:flowdash 1.4s linear infinite reverse}
+.flow path.hd{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flowdash{to{stroke-dashoffset:-14}}
+.combo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 4px;
+  border:1.5px dashed #d9b84a;background:rgba(253,246,221,.75);border-radius:14px;padding:10px 14px;
+  font-size:13px;color:#6d540d;transition:box-shadow .3s,background .3s}
+.combo-bar .cb-chip{background:#fff;border:1.5px solid #d9b84a;border-radius:99px;padding:3px 13px;font-weight:750;color:#7a5c0c}
+.combo-bar .cb-op{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--gold)}
+/* 视图切换：高亮对应元素，其余变淡 */
+.mapwrap[data-view="钱流视图"] .fl-goods,.mapwrap[data-view="钱流视图"] .fl-data{opacity:.28}
+.mapwrap[data-view="钱流视图"] .fl-money path.ln{stroke-width:6}
+.mapwrap[data-view="钱流视图"] .nd-money{background:#fbf0cd;box-shadow:0 0 0 2px rgba(224,203,142,.8)}
+.mapwrap[data-view="钱流视图"] .nd-risk{opacity:.35}
+.mapwrap[data-view="卡脖子视图"] .flow{opacity:.3}
+.mapwrap[data-view="卡脖子视图"] .nd-stuck{display:block}
+.mapwrap[data-view="卡脖子视图"] .nd-risk{transform:scale(1.12);animation:riskpulse 1.6s ease-in-out infinite}
+.mapwrap[data-view="卡脖子视图"] .nd-money{opacity:.55}
+@keyframes riskpulse{0%,100%{box-shadow:0 4px 10px -4px rgba(179,55,44,.65)}50%{box-shadow:0 0 0 6px rgba(179,55,44,.18)}}
+.mapwrap[data-view="钱沉淀组合"] .combo-bar{background:#fdf6dd;box-shadow:0 0 0 3px rgba(224,203,142,.6)}
+.mapwrap[data-view="钱沉淀组合"] .node.goldbox{box-shadow:0 0 0 4px rgba(217,184,74,.55),0 14px 32px -12px rgba(150,112,15,.55)}
+.mapwrap[data-view="钱沉淀组合"] .flow{opacity:.45}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 2px 0;font-size:12px;color:var(--mut)}
+.map-legend .lg{display:inline-flex;gap:6px;align-items:center}
+.map-legend svg{width:40px;height:12px;overflow:visible}
+.map-legend .lg-gold{width:22px;height:14px;border:2px solid #d9b84a;border-radius:5px;background:#fdf6dd}
+.map-legend .lg-risk{background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px}
 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px}
 .params label{font-size:12.5px;color:var(--mut);display:block;font-weight:550}
 .params input{width:100%;margin-top:4px}
@@ -706,7 +775,7 @@ aside{width:274px;flex-basis:274px;padding:18px 14px 28px;
 .navitem{padding:7px 12px}
 .grp{margin-bottom:10px}
 
-/* ===== 五步法总览（首页第三块，与菜单总览页共用同一组件） ===== */
+/* ===== 五步法总览（首页第三块） ===== */
 .five{margin:22px 0 6px}
 .five-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .five-head h2{margin:0;font-family:var(--serif);font-size:21px}
@@ -1013,16 +1082,16 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
   const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
   rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
  return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
-/* ============ 导航：一条主路径 6 步 + 更多（28 页） ============
+/* ============ 导航：一条主路径 6 步 + 更多（27 页） ============
    操作顺序：看进度 → 补资料 → 推进确认 → 五步法研判 → 算回报 → 交成果。
-   五步法五步完整成组（总览→①问什么→②钱在哪→③术语解码→④核对证据→⑤反方与门槛），
+   五步法总览在首页工作台展示，菜单组内直接从①要问什么开始（①问什么→②钱在哪→③术语解码→④核对证据→⑤反方与门槛），
    口径冲突、风险台账作为第五步的门槛支撑页紧跟其后。
    低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
  [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
  [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
- [4,"五步法研判",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
+ [4,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
  [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
  [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
  [0,"更多",[["division","双方分工","谁负责什么"],["extindex","外部索引","公开信息登记回链"],["links","外链中心","官方站点直达"]]]];
@@ -1052,7 +1121,7 @@ function stepNav(){if(cur==="overview")return "";
  <span class="sn-btns">${prev?`<button class="textbtn" onclick="go('${prev.key}')">← ${prev.label}</button>`:""}
  ${next?`<button class="btn sm pri" onclick="go('${next.key}')">下一步 · ${next.label} →</button>`
        :`<button class="btn sm pri" onclick="go('overview')">走完主路径 · 回工作台 ✓</button>`}</span></div>`;}
-/* 五步法总览：首页第三块与菜单「五步法总览」页共用同一组件，进度实时取当前项目数据。
+/* 五步法总览：首页工作台第三块（菜单不设总览项，搜索「五步法总览」直达此处），进度实时取当前项目数据。
    当前推进 = 第一个未完成步；每步完成口径写在卡面指标里，不另造数字。 */
 function fiveStepOverview(standalone){
  const qOk=qState.filter(q=>q.st==="已答").length,qPart=qState.filter(q=>q.st==="部分已答").length,
@@ -1207,7 +1276,6 @@ const ICON_PATHS={
  audit:'<path d="M12 3.2 5 5.8v5.4c0 4.6 3 7.7 7 9.6 4-1.9 7-5 7-9.6V5.8z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.6"/>',
  dun:'<path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 3H4.4z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
  visits:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.8h17M8 3v4M16 3v4M7.5 14h4M7.5 17.2h7"/>',
- f5:'<circle cx="12" cy="12" r="8.8"/><path d="m15.5 8.5-1.8 5.2-5.2 1.8 1.8-5.2z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>',
  f1:'<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.6v1.2"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
  chainmap:'<circle cx="5.5" cy="6" r="2.6"/><circle cx="18.5" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8 7.2 10.3 15.8M16 7.2l-2.3 8.6M8.1 6h7.8"/>',
  f2:'<circle cx="9" cy="9" r="5.8"/><path d="M9 6v6M7.2 7.6h2.6a1.5 1.5 0 0 1 0 3H7.4a1.5 1.5 0 0 0 0 3h2.8M14.8 5.6a5.8 5.8 0 1 1-4.6 9.6"/>',
@@ -1281,7 +1349,6 @@ const PAGE_META={
  todo:{purpose:"只看我这个角色现在要处理的事，点开就办。",act:`<button class="btn pri" onclick="go('overview')">回工作台</button>`},
  audit:{purpose:"对方交来的资料逐项校验，通过就回写清单。"},
  dun:{purpose:"缺什么、谁负责、逾期几天，一键生成催办单。"},
- f5:{purpose:"五步把陌生项目拆成可验证的问题和结论。",act:`<button class="btn pri" onclick="go('f1')">从①要问什么开始</button>`},
  f1:{purpose:"24 个必答问题，没答的标成开放风险。",act:`<button class="btn pri" onclick="f1Filter='未答';render()">只看未答</button>`},
  f2:{purpose:"钱沿哪条线流、谁有议价权、卡点在哪。"},
  f3:{purpose:"把术语和漂亮话翻译成人话，限定语不丢。",act:`<button class="btn pri" onclick="go('conflicts')">去核对口径</button>`},
@@ -1325,6 +1392,8 @@ function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请�
  log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
 let _sr=[];
 function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
+ if(q.length>=2&&("五步法总览".includes(q)||q.includes("五步法")))
+  out.push({label:"五步法总览",sub:"看进度 · 工作台五步法区块，点卡直达每一步",fn:()=>go("overview","fiveOverview")});
  GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
  items.filter(i=>i.id.toLowerCase().includes(q)||i.name.includes(q)).slice(0,6).forEach(i=>out.push({label:i.id+" "+i.name,sub:"资料清单 "+i.list+" · "+i.status+" · "+i.pri+" 类",fn:()=>go(i.list==="V1.0"?"list1":"list2","item-"+i.id)}));
  qState.filter(x=>x.id.toLowerCase()===q||x.q.includes(q)).slice(0,4).forEach(x=>out.push({label:x.id+" "+x.q,sub:"必答问题 · "+x.st,fn:()=>go("f1","q-"+x.id)}));
@@ -1519,13 +1588,6 @@ function genDunOne(id){const d=duns.find(x=>x.id===id);if(!d)return;
 function genDun(){buildDuns();duns.forEach(d=>{if(!reqs.some(r=>r.item.includes(d.id)))
  reqs.push({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item:d.id+" 缺件催办（"+d.count+" 条）",owner:d.owner,status:"待补交",round:1,due:d.due,tl:[["今日 "+role+" 批量生成","按缺件清单催办，条目："+d.items.slice(0,10).join("、")]]});});
  log("批量生成催办","催办单 "+duns.length+" 张","已回写协同需求");toast("催办单已生成并回写协同需求");render();}
-PAGES.f5=()=>head("五步法投资梳理 · 总览","不是让 AI 写一份行业报告，而是把陌生行业拆成可验证的问题、可定位的事实、可证伪的结论。底稿为可研报告完整版（2026 年 12 月版），梳理日期 2026-12-10。")
- +fiveStepOverview(true)
- +`<div class="notice blue"><b>五步硬纪律</b>　一问对一证据，拿不到标开放风险 · 三问全优才标「钱沉淀」，技术壁垒≠议价权 · 只解码不评价，货值≠收入 · 数字照抄不重算，未写写「未载明」 · 门槛未关不谈估值</div>
- <details class="fold"><summary>五步 ↔ 既有功能页映射（双向可跳）</summary><div class="in"><div class="tbl"><table><tr><th>步骤</th><th>映射页面</th></tr>
- ${[["① 提问","研判清单 V1.0 · 补充问题 V2.0 · 书面说明 · 协同需求"],["② 钱在哪","产业链地图（独立）· 外链中心 · 口径冲突"],["③ 解码","产品视频位 · 口径冲突核对"],["④ 搬砖","资料库 · 审核校验 · 风险台账"],["⑤ 攻击自己","研判结论 · 研究交付 · 导出中心 · 投资测算"]]
- .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details>
- <div class="row"><button class="btn" onclick="go('overview','fiveOverview')">回工作台看五步法总览</button><button class="btn" onclick="go('chainmap')">打开独立产业链地图 →</button><button class="btn" onclick="go('calc')">投资测算 · 双层模型</button></div>`;
 PAGES.f1=()=>head("① 提问清单与尽调清单","24 问 + 10 类资料包。一问对一证据；问不出证据的问题删掉，拿不到证据的标为开放风险带进第五步。")
  +`<div class="concl-line">结论先行：24 问里没答清的，就是后面要补的证据；拿不到证据标开放风险，不删。</div>`
  +`<div class="row">${["全部","已答","部分已答","未答"].map(f=>`<button class="btn sm ${f1Filter===f?"pri":""}" onclick="f1Filter='${f}';render()">${f} ${f==="全部"?24:qState.filter(q=>q.st===f).length}</button>`).join("")}
@@ -1619,39 +1681,75 @@ PAGES.translator=()=>head("投资部「翻译器」· 四问与锚点护栏","�
  <details class="fold"><summary>全片红线 16 条（逐条回指系统页面）</summary><div class="in"><div class="tbl"><table><tr><th>#</th><th>红线</th><th>回指</th></tr>
  ${REDLINES.map((r,i)=>`<tr><td>${i+1}</td><td>${r}</td><td><button class="btn sm" onclick="go('${i%3===0?"conflicts":i%3===1?"f3":"video"}')">回指页面</button></td></tr>`).join("")}</table></div></div></details>
  <div class="notice blue">制作备注：脚本段落 12、章节卡 5、红线 16、制作备注 5；时间码索引与锚点表随导出固化。</div>`;
+/* 产业链地图形象层：图标 / 人话 / 卡点短语（口径与 CHAIN 底表一致，不另造数字） */
+const CHAIN_META=[
+ {ic:'<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/>',
+  phrase:"卖铲子的 · 谁都能供，可替换",risk:"小批量议价弱",grow:.88},
+ {ic:'<path d="M2.8 12S6 5.5 12 5.5 21.2 12 21.2 12 18 18.5 12 18.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2M5.6 4.6l1.2 1.6M18.4 4.6l-1.2 1.6"/>',
+  phrase:"车的眼睛和经验 · 难复制",risk:"权属未确权",grow:1.28},
+ {ic:'<path d="M9.5 3.5h5M10.8 3.5v5.2L5.4 18a2 2 0 0 0 1.8 3h9.6a2 2 0 0 0 1.8-3L13.2 8.7V3.5"/><path d="M7.6 14.5h8.8"/>',
+  phrase:"把样机变成能卖的产品",risk:"定型验证未完",grow:.92},
+ {ic:'<path d="M3.5 20.5v-9l5.5 3.4v-3.4l5.5 3.4V8h6v12.5z"/><path d="M3.5 20.5h17M7 17h.01M11 17h.01M15.5 17h.01M17.5 11.5h.01"/>',
+  phrase:"代工总装 · 赚加工费，薄利",risk:"目标成本未落地",grow:.92},
+ {ic:'<circle cx="12" cy="5" r="2.6"/><circle cx="4.8" cy="18.5" r="2.6"/><circle cx="19.2" cy="18.5" r="2.6"/><path d="M10.6 7.2 6.2 16.2M13.4 7.2l4.4 9M7.4 18.5h9.2"/>',
+  phrase:"把车卖到田里 · 深农的位置",risk:"订单转化待证",grow:1.22},
+ {ic:'<circle cx="17.5" cy="5.5" r="2.6"/><path d="M17.5 1v1.2M21.8 5.5h-1.2M20.5 2.5l-.9.9"/><path d="M2.5 21c3-5.5 6-8.5 9-8.5S17.5 15.5 21.5 21"/><path d="M2.5 16.5c3-3.4 6-5 9-5s6 1.6 10 5"/>',
+  phrase:"最终付钱的人 · 极分散、价格敏感",risk:"有效日与净减人数",grow:1.1}];
+const flowArrow=(dir)=>dir>0
+ ?`<svg viewBox="0 0 68 16" aria-hidden="true"><path class="ln" d="M3 8h56"/><path class="hd" d="m52 2.5 8 5.5-8 5.5"/></svg>`
+ :`<svg viewBox="0 0 68 16" aria-hidden="true"><path class="ln" d="M65 8H9"/><path class="hd" d="m16 2.5-8 5.5 8 5.5"/></svg>`;
+const flowCol=(goods,goodsAmt,money,moneyAmt,data)=>`<div class="flowcol">
+ <div class="flow fl-goods">${flowArrow(1)}<div class="fl-lab">${goods}</div><div class="fl-amt">${goodsAmt}</div></div>
+ <div class="flow fl-money">${flowArrow(-1)}<div class="fl-lab">${money}</div><div class="fl-amt">${moneyAmt}</div></div>
+ <div class="flow fl-data">${flowArrow(-1)}<div class="fl-lab">${data}</div></div></div>`;
 PAGES.chainmap=()=>{const c=CHAIN[chainSel];
- const node=(i)=>{const n=CHAIN[i];let cls="node"+(n.gold?" goldbox":"")+(chainSel===i?" sel":"");
+ const node=(i)=>{const n=CHAIN[i],m=CHAIN_META[i];
+  let cls="node"+(n.gold?" goldbox":"")+(chainSel===i?" sel":"");
   if(chainView==="钱沉淀组合"&&!n.gold)cls+=" dim";
-  return `<button class="${cls}" onclick="chainSel=${i};render()"><span class="dot" title="最卡脖子的单点"></span>
-  <div class="tt">${n.name}${n.gold?' <span class="chip gold">钱沉淀候选组合</span>':""}</div>
-  <div class="small mut">${n.who}</div><div class="small"><b>收什么钱：</b>${n.money}</div>
-  ${chainView==="卡脖子视图"?`<div class="small" style="color:var(--red)"><b>卡点：</b>${n.stuck}</div>`:""}
-  ${chainView==="钱流视图"?`<div class="small" style="color:var(--gold)"><b>钱流：</b>${n.money}</div>`:""}</button>`;};
- return head("产业链地图 · 独立图形化视图","谁向谁收钱、钱沿哪条线流动、哪一层断了就交不了货、钱最终可能沉淀在哪个组合。数据与第二步底表同源，不另造口径。",
- `<button class="btn pri" onclick="downloadText('产业链地图底稿.md',exportChain());log('导出地图底稿','产业链地图','Markdown 已下载');toast('已下载产业链地图底稿')">↓ 导出地图底稿</button><button class="btn" onclick="go('f2','chain-row-${chainSel}')">在底表中定位此层</button><button class="btn" onclick="go('links')">外链核查政策 / 竞品</button><button class="btn" onclick="go('f5')">回五步法总览</button><button class="btn danger" onclick="go('f5b')">门槛未关不谈估值 →</button>`)
- +`<div class="concl-line">结论先行：金框组合（视觉资产＋渠道组织）是钱沉淀候选，红点是卡脖子单点。</div>`
- +`<div class="row">${["结构总览","钱流视图","卡脖子视图","钱沉淀组合"].map(v=>`<button class="btn sm ${chainView===v?"pri":""}" onclick="chainView='${v}';log('切换地图视图','产业链地图','${v}');render()">${v}</button>`).join("")}
- <span style="flex:1"></span><button class="btn sm" onclick="chainZoom=Math.max(70,chainZoom-10);render()">－ 缩小</button>
+  return `<button class="${cls}" style="flex-grow:${m.grow}" onclick="chainSel=${i};render()"
+   aria-label="${n.name}：${m.phrase}。卡脖子单点：${n.stuck}。点击看层详情" title="卡脖子单点：${n.stuck}">
+  <span class="nd-risk" aria-hidden="true">⚠ ${m.risk}</span>
+  <span class="nd-top"><span class="nd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${m.ic}</svg></span>
+  <span class="nd-head"><span class="nd-tt">${n.name}${n.gold?'<span class="chip gold">★ 钱沉淀组合</span>':""}</span>
+  <span class="nd-phrase" style="display:block">${m.phrase}</span></span></span>
+  <span class="nd-who" style="display:block">${n.who}</span>
+  <span class="nd-money"><b>¥ 收钱</b><span>${n.money}</span></span>
+  <span class="nd-stuck"><b>卡脖子：</b>${n.stuck}</span></button>`;};
+ return head("产业链地图 · 谁向谁收钱","货从左往右走、钱从右往左流、数据回流喂模型。金框是钱可能沉淀的组合，红标是每一层最卡脖子的单点。数据与第二步底表同源，不另造口径。",
+ `<button class="btn pri" onclick="downloadText('产业链地图底稿.md',exportChain());log('导出地图底稿','产业链地图','Markdown 已下载');toast('已下载产业链地图底稿')">↓ 导出地图底稿</button><button class="btn" onclick="go('f2','chain-row-${chainSel}')">在底表中定位此层</button><button class="btn" onclick="go('links')">外链核查政策 / 竞品</button><button class="btn" onclick="go('overview','fiveOverview')">回首页五步法总览</button><button class="btn danger" onclick="go('f5b')">门槛未关不谈估值 →</button>`)
+ +`<div class="concl-line">结论先行：钱最可能沉淀在 <b>技术与数据 ＋ 渠道与运营</b> 这个金框组合，不在整车制造；最卡脖子的是<b>技术权属确权</b>与<b>产品定型验证</b>——这两处断了，后面都交不了货。</div>`
+ +`<div class="row" role="group" aria-label="地图视图切换">${["结构总览","钱流视图","卡脖子视图","钱沉淀组合"].map(v=>`<button class="btn sm ${chainView===v?"pri":""}" aria-pressed="${chainView===v}" onclick="chainView='${v}';log('切换地图视图','产业链地图','${v}');render()">${v}</button>`).join("")}
+ <span style="flex:1"></span><button class="btn sm" onclick="chainZoom=Math.max(70,chainZoom-10);render()" aria-label="缩小地图">－ 缩小</button>
  <span class="b">${chainZoom}%</span><button class="btn sm" onclick="chainZoom=100;render()">还原</button>
- <button class="btn sm" onclick="chainZoom=Math.min(130,chainZoom+10);render()">＋ 放大</button>
+ <button class="btn sm" onclick="chainZoom=Math.min(130,chainZoom+10);render()" aria-label="放大地图">＋ 放大</button>
  <button class="btn sm" onclick="chainSel=1;chainView='钱沉淀组合';render()">定位「钱沉淀」组合</button></div>
- <div class="mapwrap"><div class="mapinner" style="transform:scale(${chainZoom/100});width:${10000/chainZoom}%">
- <div class="band gold"><b>技术方并行钱流</b>（金色虚线）：① 有偿技术开发费 120 万元（已实现）→ ② 技术许可费 / 销售分成 → ③ 远期知识产权作价入股 · 与整机钱流并行，不等于整机销售收入</div>
+ <div class="mapwrap" data-view="${chainView}"><div class="mapinner" style="transform:scale(${chainZoom/100});width:${10000/chainZoom}%">
+ <div class="band gold"><span class="band-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5 3.8 8.3a2.1 2.1 0 0 1 3-3L12 10.5l5.2-5.2a2.1 2.1 0 0 1 3 3L16 12.5"/><path d="m8 12.5 2.8 2.8a2.4 2.4 0 0 0 3.4 0l1.8-1.8M5.5 15l3 3a2.4 2.4 0 0 0 3.4 0l.6-.6"/></svg></span>
+ <div class="band-main"><b>技术方并行钱流</b>（与整机钱流并行，不等于整机销售收入）<br>
+ <span class="band-steps"><span class="stp done">① 技术开发费 120 万元 · 已实现</span><span class="stp-arr">→</span><span class="stp">② 许可费 / 销售分成</span><span class="stp-arr">→</span><span class="stp">③ 知识产权作价入股 · 远期</span></span></div></div>
  <div class="lanes">
-  <div class="lane-t">上游 UPSTREAM</div><div class="lane">${node(0)}${node(1)}</div>
-  <div class="flowcol"><div><div class="arr">→</div>交付 / 供给流</div><div class="money"><div class="arr">←</div>钱流（货款）</div></div>
-  <div class="lane">${node(2)}${node(3)}${node(4)}</div>
-  <div class="flowcol"><div><div class="arr">→</div>交付 / 服务流</div><div class="money"><div class="arr">←</div>购机款 / 租赁费 / 服务费</div></div>
-  <div class="lane">${node(5)}</div>
+  <div class="lane"><div class="lane-head"><i style="background:#8aa87e"></i>上游 <small>供给 · 零件与模型</small></div>${node(0)}${node(1)}</div>
+  ${flowCol("零件 / 模型交付","相机 · 算力 · 底盘 · 模型","货款 / 许可费","目标成本 4.25 万/台口径","场景数据回流")}
+  <div class="lane"><div class="lane-head"><i style="background:#14532d"></i>中游 <small>做出来 · 卖出去</small></div>${node(2)}${node(3)}${node(4)}</div>
+  ${flowCol("整机 / 服务交付","参考价 9.5 万元/台","购机款 / 租赁 / 服务费","客户的钱从这里进来","作业数据回流")}
+  <div class="lane"><div class="lane-head"><i style="background:#c08a3e"></i>下游 <small>付钱 · 在田里用</small></div>${node(5)}</div>
  </div>
- <div class="small" style="text-align:center;color:var(--gold);margin:6px 0">┄ 农业专用视觉模型与场景数据 ＋ 渠道与客户组织（深农位置）：组合才是钱沉淀处 ┄</div>
- <div class="band grey"><b>政府端补贴</b>：中央财政最高 1000 元/台，按 9.5 万元参考价仅占 1.05%，几乎不改变钱流；150 kg 未获补贴资格。</div>
+ <div class="combo-bar"><span>钱沉淀组合</span><span class="cb-chip">农业专用视觉模型与场景数据</span><span class="cb-op">＋</span><span class="cb-chip">渠道与客户组织（深农位置）</span><span class="cb-op">＝</span><span><b>组合才是钱沉淀处</b>，单押任何一环都不成立</span></div>
+ <div class="band grey"><span class="band-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5.5 9.5V19M9.8 9.5V19M14.2 9.5V19M18.5 9.5V19M3.5 19.5h17"/></svg></span>
+ <div class="band-main"><b>政府端补贴</b>：中央财政最高 1000 元/台，几乎不改变钱流；150 kg 未获补贴资格。
+ <div class="sub-bar"><span class="sub-lab">补贴 1000 元</span><span class="sub-track" role="img" aria-label="补贴 1000 元占 9.5 万元参考价的 1.05%"><i style="width:1.05%"></i></span><span class="sub-lab">占参考价 9.5 万元的 <b>1.05%</b></span></div></div></div>
  </div></div>
- <p class="small mut">图例：<span style="color:var(--red)">●</span> 卡脖子单点 · 金框＝钱沉淀候选 · 点节点看详情。</p>
+ <div class="map-legend" aria-label="图例">
+  <span class="lg"><span class="lg-gold" aria-hidden="true"></span>金框＝钱沉淀候选组合</span>
+  <span class="lg"><span class="lg-risk">⚠ 卡点</span>每层最卡脖子的单点，点节点展开</span>
+  <span class="lg fl-goods">${flowArrow(1)}<span style="color:var(--mut)">货物流（左→右）</span></span>
+  <span class="lg fl-money">${flowArrow(-1)}<span style="color:var(--mut)">钱流（右→左，越粗量级越大）</span></span>
+  <span class="lg fl-data">${flowArrow(-1)}<span style="color:var(--mut)">数据回流</span></span>
+  <span class="lg">点任意节点看下方层详情 · 手机上可左右滑动看全图</span></div>
  <div class="panel"><h3 style="margin-top:0">层详情 · ${c.lane.split(" ")[0]}·${c.name}</h3>
  <dl class="kv"><dt>参与者</dt><dd>${c.who}</dd><dt>收什么钱</dt><dd>${c.money}</dd><dt>集中度</dt><dd>${c.conc}</dd>
  <dt>最卡脖子的单点</dt><dd>${c.stuck}</dd><dt>材料依据</dt><dd>${c.basis}</dd>
- <dt>议价权三问</dt><dd>${(BARGAIN.find(b=>c.name.includes(b[0].slice(0,4))||b[0].includes(c.name.slice(0,4)))||["—","见第二步底表","","",""])[4]||"见第二步底表"}</dd></dl>
+ <dt>议价权三问</dt><dd>${["0/3（压价否 / 提价否 / 会打价格战）","相对最优（护城河未经确权与第三方验证）","见第二步底表（研发定型未单列三问）","0/3（压价否 / 提价否 / 会打价格战）","相对最优（压价、提价、价格战三问均相对占优）","见第二步底表（客户为付费端，未单列三问）"][chainSel]}</dd></dl>
  <div class="row"><button class="btn sm pri" onclick="openReq('产业链卡点 · ${c.name}','卡点：${c.stuck}。请提供最小证据。')">按卡点发起资料需求</button>
  <button class="btn sm" onclick="go('f1')">关联必答问题（第一步）</button></div></div>
  <details class="fold"><summary>钱流主线（4 条）</summary><div class="in">${MONEY.map((m,i)=>`<p><b>钱流 ${i+1}：</b>${m}</p>`).join("")}</div></details>
@@ -1947,7 +2045,7 @@ function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)(
 
 /* ============ 多项目层（演示版：localStorage 本地保存） ============
    每个项目保存一整套状态快照（清单/门槛/测算/待办/留痕等），切换时整体换入，
-   28 页逻辑原样复用，数据按项目隔离。 */
+   27 页逻辑原样复用，数据按项目隔离。 */
 const LS_KEY="jindiao-demo-projects-v1";
 const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
