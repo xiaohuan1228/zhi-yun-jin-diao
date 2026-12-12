@@ -325,6 +325,45 @@ svg.chart text{font-family:inherit}
   .qa{padding:15px}.qa b{font-size:15.5px}
 }
 
+/* 主路径：侧栏步骤点 / 首页路径条 / 上下步衔接 */
+.grp>button .gname{display:inline-flex;align-items:center;gap:8px}
+.stepdot{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
+  background:#e7ead9;color:#5c6353;font-size:11px;font-weight:700;letter-spacing:0;flex:0 0 auto}
+.grp.cur>button{color:var(--blue2)}
+.grp.cur .stepdot{background:var(--blue);color:#fff}
+.grp.done .stepdot{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.pathbar{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);
+  padding:16px 14px 12px;margin:14px 0 4px}
+.pathbar .pb-title{font-size:12.5px;color:var(--mut);margin:0 4px 12px}
+.pathbar .pb-title b{color:var(--ink2)}
+.pb-steps{display:flex}
+.pstep{position:relative;flex:1 1 0;min-width:0;background:none;border:0;cursor:pointer;padding:0 2px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--mut)}
+.pstep:before{content:"";position:absolute;top:15px;left:calc(-50% + 17px);right:calc(50% + 17px);
+  height:2px;background:#e3e5d3;border-radius:2px}
+.pstep:first-child:before{display:none}
+.pstep.done:before{background:#b9d6b4}
+.pstep .pc{position:relative;z-index:1;width:31px;height:31px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:#f1f2e6;border:1.5px solid #d8dac6;color:#5c6353;font-weight:700;font-size:13.5px;
+  transition:background .15s,border-color .15s,color .15s}
+.pstep:hover .pc{border-color:#a9bfa4;color:var(--blue2)}
+.pstep.done .pc{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.pstep.on .pc{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px -5px rgba(20,83,45,.55)}
+.pstep .pn{font-size:13px;font-weight:620;color:var(--ink2);white-space:nowrap}
+.pstep.on .pn{color:var(--blue2)}
+.pstep .ph{font-size:11px;color:var(--faint);line-height:1.4;text-align:center}
+.stepnav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:2px 0 16px;padding:10px 14px;background:#f2f5ec;border:1px solid #dfe4cf;border-radius:14px}
+.stepnav .sn-where{font-size:12.5px;color:var(--mut)}
+.stepnav .sn-where b{color:var(--blue2)}
+.stepnav .sn-btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+@media(max-width:900px){
+  .pb-steps{flex-wrap:wrap;row-gap:14px}
+  .pstep{flex:1 1 25%}
+  .pstep:before{display:none}
+  .pstep .ph{display:none}
+  .stepnav .sn-btns{margin-left:0}
+}
 @media print{aside,.topbar,#topBtn{display:none}main{max-width:none}body{background:#fff}}
 </style>
 </head>
@@ -528,35 +567,72 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
   const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
   rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
  return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
-/* ============ 导航（7 组 28 页） ============ */
+/* ============ 导航：一条主路径 7 步 + 更多（28 页） ============
+   操作顺序：看进度 → 补资料 → 推进确认 → 看懂项目 → 判断风险 → 算回报 → 交成果。
+   低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
- ["先看这里",[["overview","工作台","", "今天先做什么，一屏看清"],["video","产品档案","", "产品是什么、指标带什么条件"]]],
- ["补资料",[["list1","资料清单 V1.0",63,"九章资料，逐项补齐"],["list2","补充问题 V2.0",58,"四模块补充资料"],["division","双方分工","", "谁负责什么"],["visits","访谈与考察",5,"约访谈、填结论"],["written","书面说明",40,"40 个重点问题逐条回复"],["library","资料库",9,"9 份回馈材料"],["extindex","外部索引","", "公开信息登记回链"],["links","外链中心",12,"官方站点直达"]]],
- ["一起推进",[["reqs","需求与响应",6,"发需求、补交、退回、闭环"],["todo","我的待办","", "按我的角色看要处理什么"],["audit","审核资料",6,"逐项校验，通过或退回"],["dun","催办缺件",8,"一键生成催办单"]]],
- ["看懂项目",[["f5","五步法总览","", "五步看懂一个陌生项目"],["f1","① 要问什么",24,"24 个必答问题"],["f2","② 钱在哪",6,"产业链与议价权底表"],["f3","③ 术语解码",40,"黑话翻译成人话"],["f4","④ 核对证据",18,"抽取与交叉核对"],["f5b","⑤ 反方与门槛",5,"先攻击自己，再谈估值"],["translator","翻译器","", "四问对齐 + 16 条红线"],["chainmap","产业链地图","", "谁向谁收钱，一图看清"]]],
- ["判断风险",[["conflicts","口径冲突",15,"同一数字两种说法，逐组统一"],["risks","风险台账",16,"分级风险与处置"],["conclusion","研判结论",13,"立项建议书与待决事项"]]],
- ["交成果",[["delivery","交付与留痕","", "移交、版本、操作记录"],["exports","导出成果",9,"9 类成果一键下载"]]],
- ["算回报",[["calc","投资测算","", "多久回本，参数可调"]]]];
-let cur="overview",history=[],collapsed={},role="我司 · 深农投资部";
+ [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"],["video","产品档案","产品是什么、指标带什么条件"]]],
+ [2,"补资料",[["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
+ [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
+ [4,"看懂项目",[["f5","五步法总览","五步看懂一个陌生项目"],["f1","① 要问什么","24 个必答问题"],["chainmap","产业链地图","谁向谁收钱，一图看清"],["f2","② 钱在哪","产业链与议价权底表"],["translator","翻译器","四问对齐 + 16 条红线"],["f3","③ 术语解码","黑话翻译成人话"],["f4","④ 核对证据","抽取与交叉核对"]]],
+ [5,"判断风险",[["conflicts","口径冲突","同一数字两种说法，逐组统一"],["risks","风险台账","分级风险与处置"],["f5b","⑤ 反方与门槛","先攻击自己，门槛全关才谈估值"]]],
+ [6,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
+ [7,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
+ [0,"更多",[["division","双方分工","谁负责什么"],["extindex","外部索引","公开信息登记回链"],["links","外链中心","官方站点直达"]]]];
+const PATH=GROUPS.filter(g=>g[0]>0).flatMap(([step,name,pages])=>pages.map((p,i)=>({key:p[0],label:p[1],step,stepName:name,idx:i,total:pages.length})));
+function stepDone(step){const s=stats(),g=gates.filter(x=>x.on).length;
+ if(step===1)return [...visited].some(k=>{const p=PATH.find(x=>x.key===k);return p&&p.step>1;});
+ if(step===2)return s.pct>=80;
+ if(step===3)return auditQ.length===0&&duns.every(d=>d.over===0)&&reqs.every(r=>r.status==="已闭环");
+ if(step===4)return qState.every(q=>q.st==="已答");
+ if(step===5)return g===5;
+ if(step===6)return g===5&&logs.some(l=>l[1]==="投资测算");
+ if(step===7)return logs.some(l=>l[2]==="导出");
+ return false;}
+function stepHint(step){const s=stats(),g=gates.filter(x=>x.on).length;
+ if(step===1)return "今天先做什么";
+ if(step===2)return "齐备度 "+s.pct+"% · 缺件 "+s.gap;
+ if(step===3)return "待审 "+auditQ.length+" · 逾期 "+duns.filter(d=>d.over>0).length;
+ if(step===4)return "24 问 · 已答 "+qState.filter(q=>q.st==="已答").length;
+ if(step===5)return "门槛 "+g+"/5";
+ if(step===6)return g===5?"可进入估值测算":"门槛未关先不谈";
+ if(step===7)return "结论 · 导出 · 留痕";
+ return "";}
+function pathBar(){const here=PATH.find(p=>p.key===cur),curStep=here?here.step:0;
+ return `<nav class="pathbar" aria-label="尽调主路径"><p class="pb-title"><b>一条路径走完尽调</b>：从看进度到交成果共 7 步，点任意一步直达；打勾表示这一步已达标。</p>
+ <div class="pb-steps">${GROUPS.filter(g=>g[0]>0).map(([step,name,pages])=>{const done=stepDone(step),on=step===curStep;
+  return `<button class="pstep ${done?"done":""} ${on?"on":""}" onclick="go('${pages[0][0]}')" aria-label="第 ${step} 步 ${name}${done?"，已达标":""}${on?"，当前步":""}">
+  <span class="pc">${done&&!on?"✓":step}</span><span class="pn">${name}</span><span class="ph">${stepHint(step)}</span></button>`;}).join("")}</div></nav>`;}
+function stepNav(){const i=PATH.findIndex(p=>p.key===cur);
+ if(i<0)return `<div class="stepnav"><span class="sn-where"><b>更多</b> · 低频工具，不在 7 步主路径上</span>
+  <span class="sn-btns"><button class="btn sm" onclick="go('overview')">← 回工作台（第 1 步）</button></span></div>`;
+ const p=PATH[i],prev=PATH[i-1],next=PATH[i+1];
+ return `<div class="stepnav"><span class="sn-where">主路径 <b>第 ${p.step} 步 · ${p.stepName}</b>（本步第 ${p.idx+1}/${p.total} 页）</span>
+ <span class="sn-btns">${prev?`<button class="btn sm" onclick="go('${prev.key}')">← 上一步 · ${prev.label}</button>`:""}
+ ${next?`<button class="btn sm pri" onclick="go('${next.key}')">下一步 · ${next.label} →</button>`
+       :`<button class="btn sm pri" onclick="go('overview')">走完主路径 · 回工作台 ✓</button>`}</span></div>`;}
+let cur="overview",history=[],collapsed={},role="我司 · 深农投资部",visited=new Set(["overview"]);
 let navInit=false;
+/* 角标只留待办数：需要我处理的数量，没有就不显示 */
 function badgeVal(p){
- if(p[0]==="risks")return risks.filter(r=>r.st!=="已关闭").length;
+ if(p[0]==="todo")return roleTodos().length||"";
  if(p[0]==="audit")return auditQ.length||"";
  if(p[0]==="dun")return duns.filter(d=>d.over>0).length||"";
  if(p[0]==="reqs")return reqs.filter(r=>r.status!=="已闭环").length||"";
  if(p[0]==="written")return written.filter(w=>!w.reply).length||"";
  if(p[0]==="conflicts")return conflicts.filter(c=>c.st!=="已澄清").length||"";
- return p[2]||"";}
-function syncNav(){const gi=GROUPS.findIndex(g=>g[1].some(p=>p[0]===cur));
+ if(p[0]==="risks")return risks.filter(r=>r.st==="待处置").length||"";
+ return "";}
+function syncNav(){const gi=GROUPS.findIndex(g=>g[2].some(p=>p[0]===cur));
  GROUPS.forEach((_,i)=>collapsed[i]=i!==gi);}
 function renderNav(){if(!navInit){syncNav();navInit=true;}
- $("#sidebar").innerHTML=GROUPS.map(([g,pages],gi)=>
- `<div class="grp"><button onclick="toggleGrp(${gi})" aria-expanded="${!collapsed[gi]}">${g}<span>${collapsed[gi]?"▸":"▾"}</span></button>
- ${collapsed[gi]?"":pages.map(p=>{const b=badgeVal(p);return `<button class="navitem ${cur===p[0]?"on":""}" ${cur===p[0]?'aria-current="page"':""} onclick="go('${p[0]}')"><span>${p[1]}<span class="navdesc">${p[3]||""}</span></span>${b?`<span class="badge">${b}</span>`:""}</button>`;}).join("")}</div>`).join("")
+ $("#sidebar").innerHTML=GROUPS.map(([step,g,pages],gi)=>{const isCur=pages.some(p=>p[0]===cur),done=step>0&&stepDone(step);
+  return `<div class="grp ${isCur?"cur":""} ${done?"done":""}"><button onclick="toggleGrp(${gi})" aria-expanded="${!collapsed[gi]}"><span class="gname"><span class="stepdot">${step>0?(done&&!isCur?"✓":step):"…"}</span>${step>0?"第 "+step+" 步 · ":""}${g}</span><span>${collapsed[gi]?"▸":"▾"}</span></button>
+ ${collapsed[gi]?"":pages.map(p=>{const b=badgeVal(p);return `<button class="navitem ${cur===p[0]?"on":""}" ${cur===p[0]?'aria-current="page"':""} onclick="go('${p[0]}')"><span>${p[1]}<span class="navdesc">${p[2]||""}</span></span>${b?`<span class="badge" title="待处理 ${b} 项">${b}</span>`:""}</button>`;}).join("")}</div>`;}).join("")
  +`<div class="notice blue small" style="margin:12px 4px">三条纪律：数字照抄不重算 · 没写就写「未载明」 · 门槛没关不谈估值</div>`;
- $("#quickMenu").innerHTML=GROUPS.map(([g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
+ $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${step>0?"第 "+step+" 步 · ":""}${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
-function go(p,anchor){if(p!==cur)history.push(cur);cur=p;syncNav();renderNav();render();
+function go(p,anchor){if(p!==cur)history.push(cur);cur=p;visited.add(p);syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
@@ -597,7 +673,7 @@ function head(t,sub,actions){
  return `<div class="pagehead"><div class="pagehead-main"><h1>${t}</h1>
  <p class="purpose"><span class="purpose-tag">这页解决什么</span><span>${meta.purpose||sub}</span></p>
  ${meta.purpose&&sub?`<p class="sub">${sub}</p>`:""}</div>
- <div class="page-actions">${main}${rest.length?`<details class="more"><summary aria-label="更多操作">更多操作 ▾</summary><div class="more-menu">${rest.join("")}</div></details>`:""}</div></div>`;}
+ <div class="page-actions">${main}${rest.length?`<details class="more"><summary aria-label="更多操作">更多操作 ▾</summary><div class="more-menu">${rest.join("")}</div></details>`:""}</div></div>`+stepNav();}
 function gateBanner(){const s=stats(),g=gates.filter(x=>x.on).length,need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk);
  return `<div class="notice ${s.pct>=80?"green":"red"}">
  <div class="gate-head"><div class="gate-title"><b>A 类齐备度闸门</b>
@@ -620,7 +696,7 @@ function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请�
  log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
 let _sr=[];
 function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
- GROUPS.forEach(([g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[3]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[3]||""),fn:()=>go(p[0])});}));
+ GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:(step>0?"第 "+step+" 步 · ":"")+g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
  items.filter(i=>i.id.toLowerCase().includes(q)||i.name.includes(q)).slice(0,6).forEach(i=>out.push({label:i.id+" "+i.name,sub:"资料清单 "+i.list+" · "+i.status+" · "+i.pri+" 类",fn:()=>go(i.list==="V1.0"?"list1":"list2","item-"+i.id)}));
  qState.filter(x=>x.id.toLowerCase()===q||x.q.includes(q)).slice(0,4).forEach(x=>out.push({label:x.id+" "+x.q,sub:"必答问题 · "+x.st,fn:()=>go("f1","q-"+x.id)}));
  TERMS.filter(t=>t[0].includes(q)).slice(0,4).forEach(t=>out.push({label:t[0],sub:"术语解码："+t[1],fn:()=>{go("f3");setTimeout(()=>{const el=$("#termSearch");if(el){el.value=t[0];filterTerms();}},60);}}));
@@ -645,7 +721,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);if(cur==="todo"||cur==="overview")render();});
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview")render();});
 window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
 /* ============ 页面渲染 ============ */
 let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
@@ -660,8 +736,9 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
  need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk),todos=roleTodos(),a=calcA(),
  over=duns.filter(d=>d.over>0).length;
  return head("今天先做什么","视觉跟随智能转运车尽调 · 深农投资部主导，项目方为农科院信息所、南京农机化所及创新团队，合作企业为无锡鼎君。把资料补齐、把问题问清、把结论算明。")
+ +pathBar()
  +`<div class="quickactions">
- <button class="qa pri" onclick="go('todo')"><b>补资料 / 看待办</b><span>${role} · ${todos.length} 项待处理，缺件 ${s.gap} 条</span></button>
+ <button class="qa pri" onclick="listFilter='待补';go('list1')"><b>补资料</b><span>第 2 步 · 缺件 ${s.gap} 条，齐备度 ${s.pct}%</span></button>
  <button class="qa" onclick="go('audit')"><b>审核资料</b><span>待审 ${auditQ.length} 项，通过即回写清单</span></button>
  <button class="qa" onclick="go('dun')"><b>催办缺件</b><span>逾期 ${over} 张催办单，一键批量生成</span></button>
  <button class="qa" onclick="go('exports')"><b>导出成果</b><span>9 类成果，点一下就下载</span></button></div>
