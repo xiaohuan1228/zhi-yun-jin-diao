@@ -258,6 +258,10 @@ pre.md{white-space:pre-wrap;word-break:break-word;background:#fcfdf9;border:1px 
 .nd-phrase{font-family:var(--serif);font-size:13px;color:var(--blue2);margin-top:2px}
 .node.goldbox .nd-phrase{color:#8a6414;font-weight:700}
 .nd-who{font-size:12px;color:var(--mut);line-height:1.6;margin-top:9px}
+.nd-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.nd-tag{font-size:11.5px;line-height:1.5;background:#f4f6ec;border:1px solid #e0e4cf;color:#454d3a;border-radius:99px;padding:2px 9px}
+.node.goldbox .nd-tag{background:#fff;border-color:var(--gold-line);color:#6d540d}
+.nd-tag.todo{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber);font-weight:650}
 .nd-money{display:flex;gap:6px;align-items:flex-start;margin-top:9px;font-size:12.5px;line-height:1.55;
   background:#fdfaf0;border:1px solid #f0e6c4;border-radius:10px;padding:6px 10px;color:#6d540d;
   transition:background .3s,box-shadow .3s}
@@ -957,6 +961,73 @@ button.lib-assoc-row:hover{border-color:#a9bfa4;background:var(--sky-soft)}
  .lib-tools input[type=text]{min-width:0;flex-basis:100%}
 }
 @media print{.lib-overlay,.lib-drawer{display:none!important}}
+
+/* ===== 首屏角色选择（深绿沉浸式入口，项目选择降为次级） ===== */
+body.entry-mode{background:#0b2f1c}
+body.entry-mode .topbar,body.entry-mode aside{display:none}
+body.entry-mode main{max-width:none;margin:0;padding:0}
+.entry-wrap{position:relative;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+ padding:44px 20px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:radial-gradient(720px 480px at 18% -8%,rgba(63,133,84,.5),transparent 62%),
+  radial-gradient(640px 460px at 88% 108%,rgba(217,180,92,.14),transparent 60%),
+  linear-gradient(158deg,#1a5c34 0,#114026 48%,#0b2f1c 100%);overflow:hidden}
+.entry-wrap:before{content:"";position:absolute;left:50%;top:50%;width:880px;height:880px;max-width:170vw;
+ transform:translate(-50%,-54%);border-radius:50%;border:1px solid rgba(255,255,255,.09);
+ box-shadow:0 0 0 90px rgba(255,255,255,.028),0 0 0 190px rgba(255,255,255,.02),0 0 0 300px rgba(255,255,255,.013);
+ pointer-events:none}
+.entry-wrap:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+ background:linear-gradient(90deg,transparent,#d9b45c 38%,#d9b45c 62%,transparent)}
+.entry-inner{position:relative;width:100%;max-width:672px;text-align:center;color:#eef5ea}
+.entry-logo{width:58px;height:58px;margin:0 auto 20px;border-radius:17px;display:grid;place-items:center;
+ background:linear-gradient(150deg,#2e7d4f,#14532d);border:1px solid rgba(255,255,255,.28);
+ box-shadow:0 14px 30px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);
+ font-family:var(--serif);font-size:24px;font-weight:700;color:#fff}
+.entry-title{font-family:var(--serif);font-size:33px;line-height:1.35;color:#fff;margin:0 0 10px;letter-spacing:.01em}
+.entry-sub{margin:0;color:#c9dec0;font-size:14.5px;line-height:1.75}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 0;text-align:left}
+.role-card{appearance:none;-webkit-appearance:none;position:relative;display:flex;flex-direction:column;gap:5px;
+ background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.17);border-radius:18px;
+ padding:19px 20px 17px;cursor:pointer;color:#eef5ea;text-align:left;width:100%;
+ transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.role-card:hover,.role-card:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);
+ transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(0,0,0,.6)}
+.role-card:active{transform:translateY(0)}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.rc-ava{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+ background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);
+ font-family:var(--serif);font-size:16px;font-weight:700;color:#fff}
+.role-card.last .rc-ava{background:#d9b45c;border-color:#d9b45c;color:#3d2f05}
+.rc-todo{font-size:11.5px;font-weight:700;color:#d8e8cf;background:rgba(255,255,255,.1);
+ border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;line-height:19px;white-space:nowrap}
+.rc-todo.over{color:#ffd9d2;background:rgba(179,55,44,.32);border-color:rgba(255,180,168,.4)}
+.rc-title{display:block;font-size:16.5px;font-weight:700;line-height:1.45;color:#fff}
+.rc-duty{display:block;font-size:13px;line-height:1.6;color:#b9d2ae}
+.rc-go{display:block;margin-top:9px;font-size:12.5px;font-weight:700;color:#e7f2df;opacity:0;transform:translateX(-4px);
+ transition:opacity .16s,transform .16s}
+.role-card:hover .rc-go,.role-card:focus-visible .rc-go{opacity:1;transform:none}
+@media(hover:none){.rc-go{opacity:.85;transform:none}}
+.entry-proj{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);
+ display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:13px;color:#c9dec0}
+.entry-proj select{max-width:min(320px,72vw);background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);font-weight:650}
+.entry-proj select option{color:#23281f;background:#fff}
+.entry-link{appearance:none;background:none;border:1px solid rgba(255,255,255,.3);color:#e7f2df;border-radius:99px;
+ padding:7px 15px;cursor:pointer;font-weight:600;min-height:36px;transition:background .15s,border-color .15s}
+.entry-link:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+.entry-foot{margin:16px 0 0;font-size:12px;line-height:1.7;color:rgba(220,236,210,.62)}
+.sr-btns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.sr-btns button{border:1px solid var(--line-strong);background:#fff;border-radius:99px;padding:4px 12px;
+ font-size:12.5px;font-weight:600;color:var(--blue2);cursor:pointer;min-height:32px;transition:border-color .15s,background .15s}
+.sr-btns button:hover{border-color:#a9bfa4;background:var(--sky-soft)}
+@media(max-width:640px){
+ .entry-wrap{padding:30px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));align-items:flex-start}
+ .entry-title{font-size:26px}
+ .entry-sub{font-size:13.5px}
+ .role-grid{grid-template-columns:1fr;gap:11px;margin-top:24px}
+ .role-card{padding:16px 17px 14px}
+ .entry-proj{flex-direction:column;align-items:stretch}
+ .entry-proj label{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left}
+ .entry-proj select{max-width:none;width:100%}
+}
 </style>
 </head>
 <body>
@@ -970,6 +1041,7 @@ button.lib-assoc-row:hover{border-color:#a9bfa4;background:var(--sky-soft)}
   <label class="small mut inproject">角色 <select id="roleSel" aria-label="角色切换">
     <option>我司 · 深农投资部</option><option>项目方 · 两所团队</option><option>合作企业 · 无锡鼎君</option><option>外部研究 / 顾问</option>
   </select></label>
+  <button class="btn sm inproject" onclick="backToRoles()">回到角色选择</button>
   <button class="btn sm inproject" onclick="goBack()">← 返回上一页</button>
 </header>
 <div class="layout">
@@ -1164,13 +1236,13 @@ const Q24=["产品到底是什么、解决谁的什么问题？","500 kg 载荷�
 let qState=Q24.map((q,i)=>({id:"Q"+(i+1),q,st:i<8?"已答":(i<13?"部分已答":"未答"),why:"立项判断的必答项：一问对一证据，拿不到证据标开放风险带进第五步。",now:i<8?"材料已定位，可回指抽取表。":"现有材料未载明或口径不一致。",min:"一份可回指原文的最小证据（报告/报价/记录/书面说明）。"}));
 const PACKS=["主体与团队包","技术与验证包","知识产权包","生产与供应链包","市场与客户包","财务现状包","预测与模型包","合作与治理包","政策合规包","访谈与现场包"];
 const CHAIN=[
- {lane:"上游 UPSTREAM",name:"通用硬件",who:"RGB-D 相机、车载计算单元、履带底盘、电机/电驱、锂电池、结构件、电控及安全件",money:"向中游收零部件货款",conc:"通用件充分竞争、可替换性强",stuck:"小批量下定制底盘、相机与算力模块的议价与降本能力",basis:"表 8-1：100 台级目标成本 4.25 万元，较 6.2 万元降 31.5%",gold:false},
- {lane:"上游 UPSTREAM",name:"技术与数据",who:"农业专用视觉模型、多目标数据集、标注规范、算法与开源组件",money:"开发费 / 许可费 / 销售分成 / 作价入股",conc:"稀缺、集中在两所团队；权属以软件、模型、数据、非专利技术为主",stuck:"权属可交付性与多季节场景数据积累",basis:"表 5-3、PDF 页 25–26、34；复现情景 90/340/814 万元",gold:true},
- {lane:"中游 MIDSTREAM",name:"研发与定型",who:"信息所（视觉算法）、南京农机化所（整机结构、控制、总体方案）",money:"技术开发费（已实现 100＋20 万元）、未来技术许可费",conc:"科研主体，无统一经营主体承担定型与销售",stuck:"产品定型、统一测试、500 kg 独立验证",basis:"第 4、5、7 章表 7-1",gold:false},
- {lane:"中游 MIDSTREAM",name:"制造与集成",who:"无锡鼎君（18 名员工、10 名研发；委托制造＋总装＋软件标定＋出厂检验）",money:"向渠道 / 运营主体收供货价、加工费",conc:"轻资产、未量产验证；200 台/年按约 4 名直接生产人员测算",stuck:"4.25 万元目标成本能否落地、批量一致性",basis:"PDF 页 29、41、45–46",gold:false},
- {lane:"中游 MIDSTREAM",name:"渠道与运营",who:"深农及未来运营主体、县域授权经销（第二年拟 20 家）、区域农机社会化服务中心（8152 家）",money:"渠道销售差价、采购服务费、服务运营收益",conc:"分散；报告自认销售管理、供应链质量、售后管理是团队短板",stuck:"逐客户订单转化率、售后网络与去重口径",basis:"表 6-1、表 7-1、PDF 页 9、30、38",gold:true},
- {lane:"下游 DOWNSTREAM",name:"客户",who:"种植企业 / 合作社、家庭农场、智慧农业示范园区（财政项目）、农事服务中心、海外果园",money:"付购机款、租赁费、服务费、财政项目资金",conc:"极度分散、价格敏感、投资回收期敏感",stuck:"年有效作业约 100 日且能稳定净减 2 人及以上",basis:"表 3-6、表 3-7、PDF 页 38–39",gold:false}];
-const MONEY=["客户付购机款 / 租赁费 / 服务费 / 财政项目资金 → 渠道与运营主体","渠道与运营主体按供货价、加工费付无锡鼎君 → 制造方付零部件供应商货款","技术方并行钱流：① 有偿技术开发费 120 万元（已实现）→ ② 技术许可费 / 销售分成 → ③ 远期知识产权作价入股（与整机钱流并行，不等于整机销售收入）","政府端补贴：中央财政最高 1000 元/台，按 9.5 万元参考价仅占 1.05%，几乎不改变钱流"];
+ {lane:"上游 UPSTREAM",name:"核心零部件",who:"供应商名单待核（不编造名称）：视觉相机与传感器、算力芯片与控制器、履带底盘与电机、电池与电控、结构件与载货斗",items:["视觉相机与传感器","算力芯片与控制器","履带底盘与电机","电池与电控","结构件与载货斗","供应商待核"],money:"向整车制造收零部件货款；整机国产化率 100%（路演口径，待核）",conc:"通用件充分竞争、可替换性强；小批量下议价弱",stuck:"小批量下定制底盘、相机与算力模块的议价与降本；供应商名单与报价有效期待核",basis:"路演口径：国产化率 100%（待核）；表 8-1：C(100)=4.25 万元目标成本，较 6.2 万元降 31.5%",gold:false},
+ {lane:"上游 UPSTREAM",name:"技术与数据 · 两所",who:"中国农科院农业信息研究所：农业多目标数据集、YOLOv10 定制、手势识别＋人体检测＋关键点检测、目标锁定算法；农业农村部南京农机化研究所：整机设计、窄行车道保持、鱼尾式换行、农艺适配",items:["农科院信息所 · 多目标数据集","YOLOv10 定制","手势＋人体＋关键点检测","目标锁定算法","南京农机化所 · 整机设计","窄行车道保持 · 鱼尾式换行"],money:"技术开发费 120 万元已实现；许可费 / 销售分成 / 作价入股待确权（与整机钱流并行）",conc:"稀缺、集中在两所团队；权属以软件、模型、数据、非专利技术为主",stuck:"算法与数据权属 / 授权未确权——这一环断了，整车卖不了",basis:"路演 / 策划书口径；表 5-3、PDF 页 25–26、34",gold:true},
+ {lane:"中游 MIDSTREAM",name:"整车制造与集成",who:"无锡鼎君机械科技：履带运输机底子、整车装配集成、软件标定与出厂检验（委托制造，不新建厂房）",items:["无锡鼎君机械科技","履带运输机底子","整车装配集成","年产 200 台产线目标 · 未建成"],money:"向渠道收供货价 / 加工费；整车售价 6.5–9.5 万元/套，目标成本 C(100)=4.25 万元",conc:"轻资产委托制造、未量产验证；赚加工费，薄利",stuck:"年产 200 台产线未建成；4.25 万元目标成本未落地、批量一致性待证",basis:"路演 / 策划书口径；PDF 页 29、41、45–46（200 台/年、成本口径）",gold:false},
+ {lane:"中游 MIDSTREAM",name:"渠道与推广 · 深农",who:"深农渠道与客户组织；7 个示范基地（山东寿光设施、新疆南疆戈壁设施、重庆长寿汇鸣果园柑橘等）；农机推广部门、经销商与合作社；农机补贴目录待进入",items:["深农渠道与客户组织","7 个示范基地 · 寿光 / 南疆 / 长寿汇鸣","农机推广部门","经销商与合作社","补贴目录 · 待进入"],money:"渠道差价 / 采购服务费 / 运营收益；客户购机款 6.5–9.5 万元/套经此进来，补贴待定",conc:"深农自带场景、政企与园区资源；销售管理、售后管理是团队短板",stuck:"示范转订单未验证；农机补贴目录未进",basis:"路演 / 策划书口径（7 个示范基地）；表 6-1、表 7-1、PDF 页 9、30、38",gold:true},
+ {lane:"下游 DOWNSTREAM",name:"客户与场景",who:"设施农业园区、标准化果蔬茶园、丘陵柑橘 / 茶园、农机合作社与社会化服务主体；11 台试用",items:["设施农业园区","标准化果蔬茶园","丘陵柑橘 / 茶园","合作社与社会化服务主体","11 台试用"],money:"付购机款 6.5–9.5 万元/套（或租赁 / 服务费）；价值锚点：单台年省人力 10–15 万元、回本 5–11 个月（路演口径，待核）",conc:"极度分散、价格敏感、投资回收期敏感",stuck:"年有效作业日与净减人数待实测；示范转付费订单的最小证据未齐",basis:"路演口径（年省人力 / 回本，待核）；表 3-6、表 3-7、PDF 页 38–39；11 台为试用样机，非订单",gold:false},
+ {lane:"下游 DOWNSTREAM",name:"售后与数据回流",who:"培训操作员 / 维修员、维修备件保障；场景数据回流迭代模型，回喂「技术与数据 · 两所」节点",items:["操作员 / 维修员培训","维修备件","场景数据回流","模型迭代"],money:"售后服务费 / 备件收入（口径待核）；数据回流不直接收钱，喂模型增值",conc:"售后网络未成型；数据闭环是长期护城河的前提",stuck:"售后网络与备件体系未建；数据回流的权属与标注闭环待确权",basis:"路演 / 策划书口径（培训与数据回流）；售后与数据权属细则材料未载明，待核",gold:false}];
+const MONEY=["客户（设施园区 / 果蔬茶园 / 合作社）付购机款 6.5–9.5 万元/套，或租赁费 / 服务费 → 深农渠道与客户组织","深农按供货价、加工费付无锡鼎君机械科技 → 无锡鼎君付核心零部件供应商货款（目标成本 C(100)=4.25 万元）","技术方并行钱流：① 有偿技术开发费 120 万元（已实现）→ ② 技术许可费 / 销售分成 → ③ 远期知识产权作价入股；授权与分成待确权，与整机钱流并行，不等于整机销售收入","政府端补贴：农机补贴目录待进入、实际补贴待定；即使按中央财政最高 1000 元/台、9.5 万元参考价也仅占 1.05%，几乎不改变钱流"];
 const PROFIT=[["通用零部件","零部件货款","否","充分竞争、可替换"],["整机制造","制造环节经营空间","弱","100 台、9.5 万元含税价下 415.7 万元 / 49.4%，未扣渠道、研发、技术使用、质保、售后、管理费用"],["有偿技术开发","一次性开发费","一次性","120 万元已实现，不等于可重复销售"],["技术授权 / 软件服务","许可费＋分成","远期、未验证","「10 亿元」需 10 万台×1 万元或 5 万台×2 万元，与五年 600 台差两个数量级"],["渠道与客户组织","差价 / 采购服务费 / 运营收益","相对较优","深农自带场景、政企与园区资源，是本次合作最可能挣到的钱"],["农业专用视觉资产","许可、分成、作价","相对最优","数据、人才、多季节验证比资金更难复制，但法律确权未完成"],["服务化运营","按有效日收费","弱","9.5 万元方案 120 日保本 108 日，利用率不足即亏损"]];
 const BARGAIN=[["通用零部件","否","否","会","0/3"],["整机制造 / 集成","否","否","会","0/3"],["农业专用视觉模型与场景数据","相对能","相对能","相对不会","相对最优（护城河未经确权与第三方验证）"],["渠道与客户组织（深农位置）","相对能","相对能","相对不会","相对最优"],["服务化运营","否","否","会","弱"]];
 const TERMS="视觉跟随|以视觉识别目标并跟随作业的控制方式，不等于全自动/无人化;亩次|作业量计量（次×亩），非作业面积;货值|货物价值口径，不等于收入、不等于回款;目标成本|希望做到的成本，非已实现成本;参考价|9.5 万元含税参考价，非正式报价;可成交价带|8.00–9.50 万元;制造经营空间|不含税收入减制造成本，未扣期间费用;免责句|引用数字须连同原文限定语一起引用;开放风险|拿不到证据的问题，不删除、带进第五步;议价权三问|对上游能否压价/对下游能否提价/同行会不会打价格战;技术壁垒|技术难度，不等于议价权;利润池|利润可能沉淀的环节;卡脖子单点|该层断了就交不了货的单点;钱沉淀|三问全优才可标注;作价入股|知识产权作价取得股权;许可费|技术授权使用费;销售分成|按销量计提的技术收益;委托制造|不新建厂房、委托加工总装;BOM|物料清单，须注含税口径;有效作业日|实际可作业天数，约 100 日量级;净减人数|稳定替代的人工数;现金兑现率|节工收益的现金实现比例（80%/60% 情景）;保本日|服务化方案盈亏平衡的有效日数;日收费|按有效日收取的服务费，建议 280–320 元;静态回收期|不考虑折现的回本年数;规模降本|产量上升带来的单台成本下降 C(Q);样机|11 台为样机，非订单;典型场景入选|不等于补贴资格/产品鉴定/政府采购;补贴资格|150 kg 未获补贴资格;产品鉴定|与补贴、采购分别判断;政府采购订单|四者分别判断之一;锚点回指|每句结论回指原始出处;限定语|价格、补贴、回本等表述的条件;引用三档|可直接引用/必须带限定语/不可当事实;交叉核对|同一事项多出处比对;口径冲突|同一事项不同数字并存;未载明|材料未写即写未载明，不推断补全;只搬砖|数字照抄、不重算、不换算、不合并;先决条件|协议签署/出资前须满足的门槛;Go/No-Go|五条门槛未全关不谈估值".split(";").map(s=>s.split("|"));
@@ -1363,6 +1435,7 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=gapOverC
  <span class="ho-chip"><i>⑥</i>门槛全关才算回报、交成果</span></div>
  </section>`;}
 let cur="overview",history=[],collapsed={},role="我司 · 深农投资部",visited=new Set(["overview"]);
+let appEntered=false; /* 是否已选角色进入系统：持久化，刷新直达工作台；回角色选择页时置 false */
 let navInit=false;
 /* 角标只留待办数：需要我处理的数量，没有就不显示 */
 function badgeVal(p){
@@ -1419,7 +1492,45 @@ const ROLE_META={"我司 · 深农投资部":{ava:"深",short:"深农投资部",
  "外部研究 / 顾问":{ava:"外",short:"外部研究 / 顾问",desc:"独立核查与参照",cls:"role-3"}};
 function cycleRole(){const keys=Object.keys(ROLE_META),next=keys[(keys.indexOf(role)+1)%keys.length];
  const sel=$("#roleSel");sel.value=next;sel.dispatchEvent(new Event("change"));}
-function renderNav(){if(!navInit){syncNav();navInit=true;}
+/* ---- 角色卡文案随项目主体变化：规范角色键不变（待办/责任方按键过滤），展示名取当前项目主体 ---- */
+function investorShort(p){if(!p||p.id==="p-main")return "深农投资部";
+ return (p.owner||"投资部").replace(/（演示）/g,"").trim()||"投资部";}
+function partyShort(p){if(!p||p.id==="p-main")return "两所团队";
+ const parts=String(p.party||"").split(/[·•]/).map(s=>s.trim()).filter(Boolean);
+ if(parts.length>1)return parts[parts.length-1];
+ return String(p.party||"项目团队").replace(/^演示项目方\s*/,"")||"项目团队";}
+function partnerShort(p){if(!p||p.id==="p-main")return "无锡鼎君";
+ if(p.name&&p.name.includes("巡检"))return "巡检制造伙伴";
+ if(p.name&&p.name.includes("果园"))return "果园装备伙伴";
+ return "制造伙伴";}
+function roleCards(p){p=p||currentProject;const main=!p||p.id==="p-main";
+ return [
+  {key:"我司 · 深农投资部",ava:"投",cls:"role-0",title:"我司 · "+investorShort(p),duty:"牵头把关 · 过 5 项门槛",desc:"我司 · 主导研判"},
+  {key:"项目方 · 两所团队",ava:"项",cls:"role-1",title:"项目方 · "+partyShort(p),duty:"出技术 · 交材料 · 回问题",desc:main?"信息所 + 南京农机化所":(p.party||"项目方团队")},
+  {key:"合作企业 · 无锡鼎君",ava:main?"鼎":"合",cls:"role-2",title:"合作企业 · "+partnerShort(p),duty:"做整机 · 保量产 · 供数据",desc:"委托制造与总装"},
+  {key:"外部研究 / 顾问",ava:"顾",cls:"role-3",title:"外部研究 / 顾问",duty:"只看资料 · 给意见",desc:"独立核查与参照",last:true}];}
+function roleTitle(key){const c=roleCards().find(x=>x.key===key);return c?c.title:(ROLE_META[key]?ROLE_META[key].short:key);}
+function roleDesc(key){const c=roleCards().find(x=>x.key===key);return c?c.desc:"";}
+function syncRoleSelOptions(){const sel=$("#roleSel");if(!sel)return;
+ const want=roleCards().map(c=>`<option value="${esc(c.key)}" ${c.key===role?"selected":""}>${esc(c.title)}</option>`).join("");
+ if(sel.innerHTML!==want)sel.innerHTML=want;
+ if(sel.value!==role)sel.value=role;}
+/* ---- 首屏角色选择：选角色进入 / 回到选择页 / 入口页切换项目 ---- */
+function enterWithRole(key){if(!ROLE_META[key])return;role=key;syncRoleSelOptions();
+ const sel=$("#roleSel");if(sel)sel.value=key;
+ appEntered=true;cur="overview";visited.add("overview");
+ document.body.classList.remove("entry-mode","list-mode");
+ log("选择角色进入",roleTitle(key),"首页待办已按该角色排");
+ syncNav();renderNav();render();window.scrollTo({top:0});
+ toast("已以「"+roleTitle(key)+"」进入，首页待办已按你这一方排好");}
+function backToRoles(){appEntered=false;cur="entry";history=[];closeLib();
+ document.body.classList.add("entry-mode");document.body.classList.remove("list-mode");
+ writeStorage();renderNav();render();window.scrollTo({top:0});}
+function entrySwitchProject(id){if(id===activeId)return;
+ if(!activateProject(id))return;
+ syncRoleSelOptions();renderNav();render();
+ toast("已切换到「"+currentProject.name+"」，角色卡已按该项目主体更新");}
+function renderNav(){syncRoleSelOptions();if(!navInit){syncNav();navInit=true;}
  const s=stats(),g=gates.filter(x=>x.on).length,
  need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk),rm=ROLE_META[role]||ROLE_META["我司 · 深农投资部"],
  projCard=currentProject?`<section class="side-proj" aria-label="当前项目概览">
@@ -1435,16 +1546,18 @@ function renderNav(){if(!navInit){syncNav();navInit=true;}
  ${collapsed[gi]?"":pages.map(p=>{const b=badgeVal(p);return `<button class="navitem ${cur===p[0]?"on":""}" ${cur===p[0]?'aria-current="page"':""} onclick="go('${p[0]}')">${navIcon(p[0])}<span class="nav-lb">${p[1]}</span>${b?`<span class="badge" title="待处理 ${b} 项">${b}</span>`:""}</button>`;}).join("")}</div>`;}).join("")
  +`<p class="side-note"><b>三条纪律</b>　数字照抄不重算 · 没写就写「未载明」 · 门槛没关不谈估值</p>
   <div class="side-role ${rm.cls}"><span class="role-ava" aria-hidden="true">${rm.ava}</span>
-  <span class="sr-main"><b>${rm.short}</b><span>${rm.desc}</span></span>
-  <button onclick="cycleRole()" aria-label="切换角色，当前为${role}">切换</button></div>`;
+  <span class="sr-main"><b>${esc(roleTitle(role))}</b><span>${esc(roleDesc(role))}</span></span>
+  <span class="sr-btns"><button onclick="cycleRole()" aria-label="切换角色，当前为${role}">切换</button><button onclick="backToRoles()" aria-label="回到角色选择页">重选</button></span></div>`;
  $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
 function openTodos(){todoExpanded=true;go("overview","todayTodos");}
 function go(p,anchor){if(p==="todo"){openTodos();return;}
- if(p==="reqs"||p==="dun"){listFilter="待补";p="list1";anchor=anchor||"";} /* 两页已去掉，旧入口直达清单待补 */closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
+ if(p==="entry"){backToRoles();return;}
+ if(p==="reqs"||p==="dun"){listFilter="待补";p="list1";anchor=anchor||"";} /* 两页已去掉，旧入口直达清单待补 */closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");document.body.classList.toggle("entry-mode",false);syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
-function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
+function goBack(){const p=history.pop();if(p==="entry"){backToRoles();return;}
+ if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");document.body.classList.toggle("entry-mode",false);renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
 const PAGE_META={
  overview:{purpose:"先处理待办，再看五步法研判走到哪一步。"},
  video:{purpose:"先看懂产品是什么、指标成立要带什么条件。",act:`<button class="btn pri" onclick="go('translator')">看四问翻译</button>`},
@@ -1568,7 +1681,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeLib();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="overview"||cur==="division"||cur==="library")render();if(libOpenId||libUploadMode)renderLibDrawer();});
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;appEntered=true;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+roleTitle(role)+"，已回工作台看该角色待办");
+ if(cur!=="overview"){go("overview");}else{renderNav();render();if(libOpenId||libUploadMode)renderLibDrawer();}});
 window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
 /* ============ 页面渲染 ============ */
 let todoExpanded=false,todoFilter="全部";
@@ -1691,7 +1805,7 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
    <div class="hm-sub">${calc.scenario}情景 · 假设口径，门槛全关后才作数</div></div>
  </div></section>
  <div class="home-today ${shortcuts.length?"":"solo"}">
- <section class="wb-card" id="todayTodos"><h2>今天先做什么</h2><p class="wb-sub">当前角色：${role}（侧栏或顶栏可切换）</p>
+ <section class="wb-card" id="todayTodos"><h2>今天先做什么</h2><p class="wb-sub">当前角色：${esc(roleTitle(role))}（侧栏或顶栏可切换，切换后待办按新角色重排）</p>
  ${todoSectionHTML()}</section>
  ${shortcuts.length?`<section class="wb-card home-short"><h2>快捷动作</h2>
  ${shortcuts.map(x=>`<button class="qa ${x.pri?"pri":""}" onclick="${x.fn}">${qaIcon(x.page)}<span class="qa-tx"><b>${x.t}</b><span>${x.d}</span></span></button>`).join("")}
@@ -2184,17 +2298,17 @@ PAGES.translator=()=>head("投资部「翻译器」· 四问与锚点护栏","�
 /* 产业链地图形象层：图标 / 人话 / 卡点短语（口径与 CHAIN 底表一致，不另造数字） */
 const CHAIN_META=[
  {ic:'<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/>',
-  phrase:"卖铲子的 · 谁都能供，可替换",risk:"小批量议价弱",grow:.88},
+  phrase:"车的零件从哪来 · 谁都能供",short:"供应商名单待核，不编造名称",risk:"供应商待核",grow:.95},
  {ic:'<path d="M2.8 12S6 5.5 12 5.5 21.2 12 21.2 12 18 18.5 12 18.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2M5.6 4.6l1.2 1.6M18.4 4.6l-1.2 1.6"/>',
-  phrase:"车的眼睛和经验 · 难复制",risk:"权属未确权",grow:1.28},
- {ic:'<path d="M9.5 3.5h5M10.8 3.5v5.2L5.4 18a2 2 0 0 0 1.8 3h9.6a2 2 0 0 0 1.8-3L13.2 8.7V3.5"/><path d="M7.6 14.5h8.8"/>',
-  phrase:"把样机变成能卖的产品",risk:"定型验证未完",grow:.92},
+  phrase:"车的眼睛和经验 · 两所的家底",short:"农科院信息所管算法与数据，南京农机化所管整机与农艺",risk:"权属未确权",grow:1.3},
  {ic:'<path d="M3.5 20.5v-9l5.5 3.4v-3.4l5.5 3.4V8h6v12.5z"/><path d="M3.5 20.5h17M7 17h.01M11 17h.01M15.5 17h.01M17.5 11.5h.01"/>',
-  phrase:"代工总装 · 赚加工费，薄利",risk:"目标成本未落地",grow:.92},
+  phrase:"把样机装成能卖的车 · 赚加工费",short:"无锡鼎君机械科技委托制造，不新建厂房",risk:"产线未建成",grow:1},
  {ic:'<circle cx="12" cy="5" r="2.6"/><circle cx="4.8" cy="18.5" r="2.6"/><circle cx="19.2" cy="18.5" r="2.6"/><path d="M10.6 7.2 6.2 16.2M13.4 7.2l4.4 9M7.4 18.5h9.2"/>',
-  phrase:"把车卖到田里 · 深农的位置",risk:"订单转化待证",grow:1.22},
+  phrase:"把车卖到田里 · 深农的位置",short:"深农组织客户，示范基地先行，补贴目录待进",risk:"示范未转订单",grow:1.3},
  {ic:'<circle cx="17.5" cy="5.5" r="2.6"/><path d="M17.5 1v1.2M21.8 5.5h-1.2M20.5 2.5l-.9.9"/><path d="M2.5 21c3-5.5 6-8.5 9-8.5S17.5 15.5 21.5 21"/><path d="M2.5 16.5c3-3.4 6-5 9-5s6 1.6 10 5"/>',
-  phrase:"最终付钱的人 · 极分散、价格敏感",risk:"有效日与净减人数",grow:1.1}];
+  phrase:"最终付钱、在田里用的人",short:"11 台试用，付费订单待验证",risk:"回本口径待核",grow:1.05},
+ {ic:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4h-4"/><path d="m9.5 14.5 5-5M12 9.5l2.5 2.5"/>',
+  phrase:"车卖出去之后 · 数据回头喂模型",short:"培训、备件与数据回流形成闭环",risk:"售后网络未建",grow:.95}];
 const flowArrow=(dir)=>dir>0
  ?`<svg viewBox="0 0 68 16" aria-hidden="true"><path class="ln" d="M3 8h56"/><path class="hd" d="m52 2.5 8 5.5-8 5.5"/></svg>`
  :`<svg viewBox="0 0 68 16" aria-hidden="true"><path class="ln" d="M65 8H9"/><path class="hd" d="m16 2.5-8 5.5 8 5.5"/></svg>`;
@@ -2212,12 +2326,13 @@ PAGES.chainmap=()=>{const c=CHAIN[chainSel];
   <span class="nd-top"><span class="nd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${m.ic}</svg></span>
   <span class="nd-head"><span class="nd-tt">${n.name}${n.gold?'<span class="chip gold">★ 钱沉淀组合</span>':""}</span>
   <span class="nd-phrase" style="display:block">${m.phrase}</span></span></span>
-  <span class="nd-who" style="display:block">${n.who}</span>
+  <span class="nd-items">${n.items.map(t=>`<span class="nd-tag${/待核|待进入|未建成/.test(t)?" todo":""}">${t}</span>`).join("")}</span>
+  <span class="nd-who" style="display:block">${m.short}</span>
   <span class="nd-money"><b>¥ 收钱</b><span>${n.money}</span></span>
   <span class="nd-stuck"><b>卡脖子：</b>${n.stuck}</span></button>`;};
- return head("产业链地图 · 谁向谁收钱","货从左往右走、钱从右往左流、数据回流喂模型。金框是钱可能沉淀的组合，红标是每一层最卡脖子的单点。数据与第二步底表同源，不另造口径。",
+ return head("产业链地图 · 谁向谁收钱","按视觉跟随智能转运车的实际产业链画：核心零部件与两所技术数据在上游，无锡鼎君造车、深农卖车在中游，客户场景与售后数据回流在下游。货从左往右走、钱从右往左流、数据回流喂模型；标注待核的均为路演口径或材料未载明。",
  `<button class="btn pri" onclick="downloadText('产业链地图底稿.md',exportChain());log('导出地图底稿','产业链地图','Markdown 已下载');toast('已下载产业链地图底稿')">↓ 导出地图底稿</button><button class="btn" onclick="go('f2','chain-row-${chainSel}')">在底表中定位此层</button><button class="btn" onclick="go('links')">外链核查政策 / 竞品</button><button class="btn" onclick="go('overview','fiveOverview')">回首页五步法总览</button><button class="btn danger" onclick="go('f5b')">门槛未关不谈估值 →</button>`)
- +`<div class="concl-line">结论先行：钱最可能沉淀在 <b>技术与数据 ＋ 渠道与运营</b> 这个金框组合，不在整车制造；最卡脖子的是<b>技术权属确权</b>与<b>产品定型验证</b>——这两处断了，后面都交不了货。</div>`
+ +`<div class="concl-line">结论先行：钱最可能沉淀在 <b>农业视觉模型与场景数据 ＋ 深农渠道与客户组织</b> 这个金框组合，不在整车制造；四个实际卡点是<b>算法权属未确权、年产 200 台产线未建成、补贴目录未进、示范转订单未验证</b>。</div>`
  +`<div class="row" role="group" aria-label="地图视图切换">${["结构总览","钱流视图","卡脖子视图","钱沉淀组合"].map(v=>`<button class="btn sm ${chainView===v?"pri":""}" aria-pressed="${chainView===v}" onclick="chainView='${v}';log('切换地图视图','产业链地图','${v}');render()">${v}</button>`).join("")}
  <span style="flex:1"></span><button class="btn sm" onclick="chainZoom=Math.max(70,chainZoom-10);render()" aria-label="缩小地图">－ 缩小</button>
  <span class="b">${chainZoom}%</span><button class="btn sm" onclick="chainZoom=100;render()">还原</button>
@@ -2225,18 +2340,18 @@ PAGES.chainmap=()=>{const c=CHAIN[chainSel];
  <button class="btn sm" onclick="chainSel=1;chainView='钱沉淀组合';render()">定位「钱沉淀」组合</button></div>
  <div class="mapwrap" data-view="${chainView}"><div class="mapinner" style="transform:scale(${chainZoom/100});width:${10000/chainZoom}%">
  <div class="band gold"><span class="band-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5 3.8 8.3a2.1 2.1 0 0 1 3-3L12 10.5l5.2-5.2a2.1 2.1 0 0 1 3 3L16 12.5"/><path d="m8 12.5 2.8 2.8a2.4 2.4 0 0 0 3.4 0l1.8-1.8M5.5 15l3 3a2.4 2.4 0 0 0 3.4 0l.6-.6"/></svg></span>
- <div class="band-main"><b>技术方并行钱流</b>（与整机钱流并行，不等于整机销售收入）<br>
- <span class="band-steps"><span class="stp done">① 技术开发费 120 万元 · 已实现</span><span class="stp-arr">→</span><span class="stp">② 许可费 / 销售分成</span><span class="stp-arr">→</span><span class="stp">③ 知识产权作价入股 · 远期</span></span></div></div>
+ <div class="band-main"><b>技术方并行钱流 · 两所</b>（与整机钱流并行，不等于整机销售收入；授权 / 分成待确权）<br>
+ <span class="band-steps"><span class="stp done">① 技术开发费 120 万元 · 已实现</span><span class="stp-arr">→</span><span class="stp">② 许可费 / 销售分成 · 待确权</span><span class="stp-arr">→</span><span class="stp">③ 知识产权作价入股 · 远期</span></span></div></div>
  <div class="lanes">
-  <div class="lane"><div class="lane-head"><i style="background:#8aa87e"></i>上游 <small>供给 · 零件与模型</small></div>${node(0)}${node(1)}</div>
-  ${flowCol("零件 / 模型交付","相机 · 算力 · 底盘 · 模型","货款 / 许可费","目标成本 4.25 万/台口径","场景数据回流")}
-  <div class="lane"><div class="lane-head"><i style="background:#14532d"></i>中游 <small>做出来 · 卖出去</small></div>${node(2)}${node(3)}${node(4)}</div>
-  ${flowCol("整机 / 服务交付","参考价 9.5 万元/台","购机款 / 租赁 / 服务费","客户的钱从这里进来","作业数据回流")}
-  <div class="lane"><div class="lane-head"><i style="background:#c08a3e"></i>下游 <small>付钱 · 在田里用</small></div>${node(5)}</div>
+  <div class="lane"><div class="lane-head"><i style="background:#8aa87e"></i>上游 <small>零件与模型从哪来</small></div>${node(0)}${node(1)}</div>
+  ${flowCol("零件 ＋ 算法交付","相机 · 算力 · 底盘 · 模型授权","货款 / 许可费","C(100)=4.25 万目标成本","授权与版本更新")}
+  <div class="lane"><div class="lane-head"><i style="background:#14532d"></i>中游 <small>无锡鼎君造车 · 深农卖车</small></div>${node(2)}${node(3)}</div>
+  ${flowCol("整机交付 · 示范试用","11 台试用 · 7 个示范基地","购机款 6.5–9.5 万/套","补贴待定 · 目录未进","作业 / 场景数据回流")}
+  <div class="lane"><div class="lane-head"><i style="background:#c08a3e"></i>下游 <small>在田里用 · 售后与回流</small></div>${node(4)}${node(5)}</div>
  </div>
- <div class="combo-bar"><span>钱沉淀组合</span><span class="cb-chip">农业专用视觉模型与场景数据</span><span class="cb-op">＋</span><span class="cb-chip">渠道与客户组织（深农位置）</span><span class="cb-op">＝</span><span><b>组合才是钱沉淀处</b>，单押任何一环都不成立</span></div>
+ <div class="combo-bar"><span>钱沉淀组合</span><span class="cb-chip">农业视觉模型与场景数据（两所）</span><span class="cb-op">＋</span><span class="cb-chip">深农渠道与客户组织</span><span class="cb-op">＝</span><span><b>组合才是钱沉淀处</b>，单押任何一环都不成立</span></div>
  <div class="band grey"><span class="band-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5.5 9.5V19M9.8 9.5V19M14.2 9.5V19M18.5 9.5V19M3.5 19.5h17"/></svg></span>
- <div class="band-main"><b>政府端补贴</b>：中央财政最高 1000 元/台，几乎不改变钱流；150 kg 未获补贴资格。
+ <div class="band-main"><b>政府端补贴</b>：农机补贴目录待进入、实际补贴待定；即使按中央财政最高 1000 元/台，也几乎不改变钱流（150 kg 未获补贴资格）。
  <div class="sub-bar"><span class="sub-lab">补贴 1000 元</span><span class="sub-track" role="img" aria-label="补贴 1000 元占 9.5 万元参考价的 1.05%"><i style="width:1.05%"></i></span><span class="sub-lab">占参考价 9.5 万元的 <b>1.05%</b></span></div></div></div>
  </div></div>
  <div class="map-legend" aria-label="图例">
@@ -2247,9 +2362,9 @@ PAGES.chainmap=()=>{const c=CHAIN[chainSel];
   <span class="lg fl-data">${flowArrow(-1)}<span style="color:var(--mut)">数据回流</span></span>
   <span class="lg">点任意节点看下方层详情 · 手机上可左右滑动看全图</span></div>
  <div class="panel"><h3 style="margin-top:0">层详情 · ${c.lane.split(" ")[0]}·${c.name}</h3>
- <dl class="kv"><dt>参与者</dt><dd>${c.who}</dd><dt>收什么钱</dt><dd>${c.money}</dd><dt>集中度</dt><dd>${c.conc}</dd>
+ <dl class="kv"><dt>实际构成</dt><dd>${c.items.join(" · ")}</dd><dt>参与者</dt><dd>${c.who}</dd><dt>收什么钱</dt><dd>${c.money}</dd><dt>集中度</dt><dd>${c.conc}</dd>
  <dt>最卡脖子的单点</dt><dd>${c.stuck}</dd><dt>材料依据</dt><dd>${c.basis}</dd>
- <dt>议价权三问</dt><dd>${["0/3（压价否 / 提价否 / 会打价格战）","相对最优（护城河未经确权与第三方验证）","见第二步底表（研发定型未单列三问）","0/3（压价否 / 提价否 / 会打价格战）","相对最优（压价、提价、价格战三问均相对占优）","见第二步底表（客户为付费端，未单列三问）"][chainSel]}</dd></dl>
+ <dt>议价权三问</dt><dd>${["0/3（压价否 / 提价否 / 会打价格战）","相对最优（护城河未经确权与第三方验证）","0/3（压价否 / 提价否 / 会打价格战）","相对最优（压价、提价、价格战三问均相对占优）","见第二步底表（客户为付费端，未单列三问）","弱（售后网络未建，服务化收费未验证）"][chainSel]}</dd></dl>
  <div class="row"><button class="btn sm pri" onclick="addTodoGeneric('chain:${c.name}','产业链卡点补证据 · ${c.name}','项目方 · 两所团队','chainmap','','卡点：${c.stuck}')">按卡点催办补证据</button>
  <button class="btn sm" onclick="go('f1')">关联必答问题（第一步）</button></div></div>
  <details class="fold"><summary>钱流主线（4 条）</summary><div class="in">${MONEY.map((m,i)=>`<p><b>钱流 ${i+1}：</b>${m}</p>`).join("")}</div></details>
@@ -2304,7 +2419,7 @@ function handover(){log("成果移交","研究交付","移交记录已生成，�
 function downloadText(name,text){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-function exportChain(){return "# 产业链地图底稿\n\n## 6 层结构与卡脖子单点\n"+CHAIN.map(c=>`- ${c.lane.split(" ")[0]}·${c.name}：${c.who}；收什么钱：${c.money}；卡点：${c.stuck}；依据：${c.basis}`).join("\n")
+function exportChain(){return "# 产业链地图底稿\n\n## 6 层结构与卡脖子单点\n"+CHAIN.map(c=>`- ${c.lane.split(" ")[0]}·${c.name}：${c.who}；实际构成：${c.items.join("、")}；收什么钱：${c.money}；卡点：${c.stuck}；依据：${c.basis}`).join("\n")
  +"\n\n## 4 条钱流\n"+MONEY.map((m,i)=>(i+1)+". "+m).join("\n")
  +"\n\n## 5 环节议价权三问\n"+BARGAIN.map(b=>`- ${b[0]}：压价 ${b[1]} / 提价 ${b[2]} / 价格战 ${b[3]} → ${b[4]}`).join("\n")
  +"\n\n## 7 环节利润池\n"+PROFIT.map(p=>`- ${p[0]}：${p[2]}（${p[3]}）`).join("\n")
@@ -2627,7 +2742,7 @@ function blankState(name){const s=clone(TEMPLATE_STATE);
  s.calc=clone(TEMPLATE_STATE.calc);s.videoSrc="";s.libMeta={};s.visited=["overview"];
  return s;}
 let projects=[],activeId="p-main",currentProject=null,projQuery="",projStageFilter="0";
-function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:3,activeId,projects}));}catch(e){}}
+function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:4,activeId,projects,role,entered:appEntered}));}catch(e){}}
 function persistCurrent(){if(currentProject)currentProject.state=captureState();writeStorage();}
 function deriveStage(s){const pct=statsFor(s).pct,g=gatesFor(s);
  return pct>=80&&g>=4?4:pct>=80?3:2;}
@@ -2638,11 +2753,13 @@ function loadProjects(){let loaded=null;
  if(loaded&&Array.isArray(loaded.projects)&&loaded.projects.length&&
     loaded.projects.every(p=>p&&p.id&&p.state&&Array.isArray(p.state.items)&&p.state.items.length===121)){
   projects=loaded.projects;activeId=loaded.activeId;
-  /* 阶段迁移：旧六段（补资料/推进确认分列）→ 新五段（合并为补齐资料），旧数据不丢 */
-  if(loaded.v!==3)projects.forEach(p=>{let st=p.stage||2;
+  if(loaded.role&&ROLE_META[loaded.role])role=loaded.role;
+  appEntered=!!loaded.entered;
+  /* 阶段迁移：旧六段（补资料/推进确认分列）→ 新五段（合并为补齐资料），旧数据不丢；v3/v4 已是五段不再迁移 */
+  if(loaded.v!==3&&loaded.v!==4)projects.forEach(p=>{let st=p.stage||2;
    if(loaded.v!==2)st=({5:4,6:5,7:6})[st]||Math.min(6,Math.max(1,st));
    p.stage=({1:1,2:2,3:2,4:3,5:4,6:5})[st]||2;});}
- else{projects=makeSeedProjects();activeId="p-main";}
+ else{projects=makeSeedProjects();activeId="p-main";appEntered=false;}
  currentProject=projects.find(p=>p.id===activeId)||projects[0];activeId=currentProject.id;}
 function syncProjSwitch(){const sel=$("#projSel");if(!sel)return;
  sel.innerHTML=projects.map(p=>`<option value="${p.id}" ${p.id===activeId?"selected":""}>${esc(p.name)}${p.demo?"（演示）":""}</option>`).join("");
@@ -2656,7 +2773,7 @@ function switchProject(id){if(id===activeId&&cur!=="projects")return;
  document.body.classList.remove("list-mode");visited.add(cur);syncNav();renderNav();render();window.scrollTo({top:0});
  const s=stats();toast("已切换到「"+currentProject.name+"」：齐备度 "+s.pct+"% · 门槛 "+gatesFor(currentProject.state)+"/5");}
 function enterProject(id){if(id!==activeId){if(!activateProject(id))return;}
- go("overview");const s=stats();
+ appEntered=true;go("overview");const s=stats();
  toast("进入「"+currentProject.name+"」：齐备度 "+s.pct+"% · 门槛 "+gatesFor(currentProject.state)+"/5");}
 function showProjects(){persistCurrent();go("projects");}
 function projListHTML(){const q=projQuery.trim().toLowerCase();
@@ -2677,10 +2794,32 @@ function projListHTML(){const q=projQuery.trim().toLowerCase();
    ${p.custom?`<button class="textbtn" onclick="deleteProject('${p.id}')">删除</button>`:""}</div>
   </section>`;}).join("")}</div>`;}
 function renderProjListBody(){const el=$("#projListBody");if(el)el.innerHTML=projListHTML();}
+PAGES.entry=()=>{const cards=roleCards();
+ const cardHTML=cards.map(c=>{const todos=roleTodos(c.key),n=todos.length,over=todos.filter(t=>t.over>0).length;
+  return `<button class="role-card ${c.cls} ${c.last?"last":""}" onclick="enterWithRole('${c.key}')"
+   aria-label="以${esc(c.title)}进入工作台，职责：${esc(c.duty)}，当前待办 ${n} 项${over?"，其中逾期 "+over+" 项":""}">
+   <span class="rc-top"><span class="rc-ava" aria-hidden="true">${c.ava}</span>
+   <span class="rc-todo ${over?"over":""}">${n} 项待办${over?" · 逾期 "+over:""}</span></span>
+   <span class="rc-title">${esc(c.title)}</span>
+   <span class="rc-duty">${esc(c.duty)}</span>
+   <span class="rc-go">进入工作台 →</span></button>`;}).join("");
+ return `<div class="entry-wrap"><div class="entry-inner">
+ <div class="entry-logo" aria-hidden="true">协</div>
+ <h1 class="entry-title">${esc(currentProject?currentProject.name:"")}</h1>
+ <p class="entry-sub">尽调协同系统 · 四方共用的工作台，选一方进去看看，<br>首页会按你这一方的活儿排好。</p>
+ <div class="role-grid" role="group" aria-label="选择角色进入">${cardHTML}</div>
+ <div class="entry-proj"><label>当前项目
+  <select id="entryProjSel" aria-label="在角色选择页切换项目" onchange="entrySwitchProject(this.value)">
+  ${projects.map(p=>`<option value="${p.id}" ${p.id===activeId?"selected":""}>${esc(p.name)}${p.demo?"（演示）":""}</option>`).join("")}
+  </select></label>
+  <button class="entry-link" onclick="showProjects()">全部项目</button>
+  <button class="entry-link" onclick="openNewProject()">＋ 新建项目</button></div>
+ <p class="entry-foot">点开就能看，不用口令 · 数据存本机浏览器 · 选好后刷新直达工作台，进系统后随时换角色或回到这里重选</p>
+ </div></div>`;};
 PAGES.projects=()=>{
  return `<div class="pagehead"><div class="pagehead-main"><h1>项目列表</h1>
- <p class="purpose"><span>先选项目，再按主路径推进；各项目数据互不串扰。</span></p></div>
- <div class="page-actions"><button class="btn pri" onclick="openNewProject()">＋ 新建项目</button></div></div>
+ <p class="purpose"><span>这里是切换与管理项目的次级入口；选好项目后回到角色选择页选一方进入，各项目数据互不串扰。</span></p></div>
+ <div class="page-actions"><button class="btn" onclick="backToRoles()">回到角色选择</button><button class="btn pri" onclick="openNewProject()">＋ 新建项目</button></div></div>
  <div class="proj-toolbar">
   <input id="projSearch" type="text" placeholder="搜索项目名 / 项目方 / 负责人" value="${esc(projQuery)}" aria-label="搜索项目"
    oninput="projQuery=this.value;renderProjListBody()">
@@ -2703,7 +2842,7 @@ function submitNewProject(){const name=$("#npName").value.trim(),party=$("#npPar
  const p={id:"p-"+Date.now().toString(36),name,party,owner,stage:2,demo:false,custom:true,
   updatedAt:nowStr(),state:blankState(name)};
  projects.push(p);activeId=p.id;currentProject=p;applyState(clone(p.state));history=[];
- closeNewProject();writeStorage();go("overview");
+ appEntered=true;closeNewProject();writeStorage();go("overview");
  toast("已创建「"+name+"」：121 项清单从待补开始，门槛 0/5");}
 let _confirmCb=null;
 function askConfirm(title,body,yesText,cb){$("#cfTitle").textContent=title;$("#cfBody").textContent=body;
@@ -2719,8 +2858,9 @@ function resetDemo(){askConfirm("重置演示数据","将清空本浏览器保�
   try{localStorage.removeItem(LS_KEY);}catch(e){}
   projects=makeSeedProjects();currentProject=projects[0];activeId=currentProject.id;
   applyState(clone(currentProject.state));history=[];projQuery="";projStageFilter="0";
-  cur="projects";document.body.classList.add("list-mode");writeStorage();renderNav();render();
-  toast("演示数据已重置：3 个预置项目");});}
+  role="我司 · 深农投资部";appEntered=false;
+  cur="entry";document.body.classList.add("entry-mode");document.body.classList.remove("list-mode");writeStorage();renderNav();render();
+  toast("演示数据已重置：3 个预置项目，回到角色选择");});}
 /* 保存钩子：留痕动作与表单变更即落盘，刷新不丢 */
 const _log=log;log=function(){_log.apply(null,arguments);touchProject();};
 const _render=render;render=function(){_render();renderNav();syncProjSwitch();persistCurrent();};
@@ -2734,9 +2874,12 @@ document.addEventListener("input",e=>{const id=e.target&&e.target.id;
  touchProject();persistCurrent();},true);
 window.addEventListener("beforeunload",persistCurrent);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeNewProject();closeConfirm();}});
-/* 入口：先看项目列表 */
+/* 入口：首屏角色选择（项目选择降为入口页次级入口）；
+   已选过角色则记住角色与项目，刷新直达工作台，可从顶栏/侧栏回到角色选择重选 */
 loadProjects();applyState(clone(currentProject.state));
-cur="projects";document.body.classList.add("list-mode");
+syncRoleSelOptions();
+if(appEntered){cur="overview";document.body.classList.remove("list-mode","entry-mode");}
+else{cur="entry";document.body.classList.add("entry-mode");document.body.classList.remove("list-mode");}
 renderNav();render();
 
 </script>
