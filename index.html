@@ -115,12 +115,41 @@ h3{font-size:14px;font-weight:650;color:var(--ink);margin:16px 0 8px}
 .notice.red b,.notice.red strong{color:var(--red)}
 .notice.blue{border-color:#d8ddc9;background:#edf1e4}
 .notice.green{border-color:var(--green-line);background:var(--green-bg)}
-.notice .bar{margin-top:10px;height:12px}
-.bar{height:10px;background:#e4e5d6;border-radius:99px;overflow:visible;position:relative}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--blue));
+/* 进度条：细轨道 + 深绿填充 + 末端圆点，闸门为细线小标签 */
+.bar{height:7px;background:#e7e8de;border-radius:99px;position:relative;
+  box-shadow:inset 0 1px 2px rgba(74,80,58,.10)}
+.bar i{position:relative;display:block;height:100%;min-width:7px;border-radius:99px;
+  background:linear-gradient(90deg,#1d6b3f,#14532d);
   transition:width .45s cubic-bezier(.22,.8,.3,1)}
-.bar .gate{position:absolute;top:-4px;bottom:-4px;width:2.5px;border-radius:3px;background:var(--red);
-  box-shadow:0 0 0 2px #fff}
+.bar i:after{content:"";position:absolute;right:0;top:50%;width:11px;height:11px;border-radius:50%;
+  transform:translate(1px,-50%);background:#fff;border:2.5px solid #14532d;box-sizing:border-box}
+.bar.warn i{background:linear-gradient(90deg,#14532d 55%,#3d6b3a 82%,#a67c1f)}
+.bar.warn i:after{border-color:#a67c1f}
+.bar.empty i{min-width:0;background:transparent}
+.bar.empty i:after{display:none}
+.bar.sm{height:6px}
+.bar.sm i{min-width:6px}
+.bar.sm i:after{width:10px;height:10px;border-width:2.5px}
+.bar.sm.empty i{min-width:0}
+.bar .gate{position:absolute;top:50%;width:1.5px;height:15px;transform:translate(-50%,-50%);
+  background:#b0513f;border-radius:2px;z-index:2}
+.bar .gate em{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
+  font-style:normal;white-space:nowrap;font-size:11px;font-weight:650;letter-spacing:.02em;
+  color:#9c4636;line-height:1}
+.bar-pct{font-family:var(--serif);font-weight:700;color:var(--blue2);line-height:1;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-pct.warn{color:#8a6414}
+.bar-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:7px;font-size:12px;color:#7d8271;line-height:1.55}
+.gate-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.gate-title{flex:1;min-width:0}
+.gate-head .bar-pct{font-size:30px;flex:0 0 auto}
+.gate-title b{font-size:14.5px}
+.gate-title .sub2{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.6}
+.gate-bar{margin-top:26px}
+.chap-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.chap-head .bar-pct{font-size:19px}
+.chap .bar{margin:11px 0 0}
 .tbl{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0;
   background:#fff;box-shadow:var(--shadow-sm)}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
@@ -463,11 +492,13 @@ function go(p,anchor){if(p!==cur)history.push(cur);cur=p;renderNav();render();
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
 function head(t,sub,actions){return `<h1>${t}</h1><p class="sub">${sub}</p>${actions?`<div class="row">${actions}</div>`:""}`;}
-function gateBanner(){const s=stats(),g=gates.filter(x=>x.on).length;
- return `<div class="notice ${s.pct>=80?"green":"red"}"><b>A 类齐备度闸门：${s.aOk}/${s.aTotal} = ${s.pct}%</b>（闸门 80%）${s.pct>=80?"，已过闸门。":"，低于闸门——立项建议书尚不具备齐备条件。"}
- <span style="margin-left:10px"><b>Go/No-Go 门槛 ${g}/5</b>${g===5?"，五项已全部满足，可进入估值谈判。":"，门槛未关不谈估值。"}</span>
- <div class="bar" style="margin-top:8px"><i style="width:${s.pct}%"></i><span class="gate" style="left:80%"></span></div>
- <div class="small mut">红线为 80% 闸门 · 待补缺件 ${s.gap} 条</div></div>`;}
+function gateBanner(){const s=stats(),g=gates.filter(x=>x.on).length,need=Math.max(0,Math.ceil(s.aTotal*.8)-s.aOk);
+ return `<div class="notice ${s.pct>=80?"green":"red"}">
+ <div class="gate-head"><div class="gate-title"><b>A 类齐备度闸门</b>
+ <span class="sub2">${s.aOk}/${s.aTotal} 项已满足${s.pct>=80?" · 已过闸门。":" · 低于闸门——立项建议书尚不具备齐备条件。"}<b>Go/No-Go 门槛 ${g}/5</b>${g===5?"，五项已全部满足，可进入估值谈判。":"，门槛未关不谈估值。"}</span></div>
+ <div class="bar-pct ${s.pct>=80?"":"warn"}" aria-hidden="true">${s.pct}%</div></div>
+ <div class="bar gate-bar ${s.pct>=80?"":"warn"} ${s.pct===0?"empty":""}" role="progressbar" aria-label="A 类齐备度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i><span class="gate" style="left:80%"><em>闸门 80%</em></span></div>
+ <div class="bar-foot"><span>待补缺件 ${s.gap} 条</span><span>${s.pct>=80?"已达到 80% 闸门":`距闸门还差 ${need} 项 A 类资料`}</span></div></div>`;}
 function itemRow(it){return `<tr id="item-${it.id}"><td><b>${it.id}</b></td><td>${esc(it.name)}${it.map?`<div class="small mut">对应问题：${it.map}</div>`:""}</td>
  <td><span class="chip ${it.pri==="A"?"a":"grey"}">${it.pri} 类</span></td><td>${esc(it.owner.replace("项目方 · ","").replace("合作企业 · ","").replace("我司 · ",""))}</td>
  <td><select aria-label="${it.id} 提供情况" onchange="setStatus('${it.id}',this.value)">${STATUSES.map(s=>`<option ${s===it.status?"selected":""}>${s}</option>`).join("")}</select></td>
@@ -509,7 +540,8 @@ PAGES.overview=()=>{const s=stats();return head("项目总览","视觉跟随智�
  <div class="card"><div class="n">85</div><div class="t">资料文件挂接项 · 回馈材料 9 份</div></div></div>`
  +gateBanner()
  +`<h2>章节进度（V1.0 九章 54 项 + 第十章 9 条 = 63 项）</h2><div class="grid3">${CH.map((c,ci)=>{const arr=items.filter(i=>i.grp===c[0]);const ok=arr.filter(i=>OK.has(i.status)).length;
-   return `<div class="card"><b>${c[0]}</b><div class="bar" style="margin:8px 0"><i style="width:${Math.round(ok/arr.length*100)}%"></i></div><span class="mut small">已满足 ${ok}/${arr.length}</span></div>`;}).join("")}</div>
+   const p=arr.length?Math.round(ok/arr.length*100):0;
+   return `<div class="card chap"><div class="chap-head"><b>${c[0]}</b><span class="bar-pct">${p}%</span></div><div class="bar sm ${p===0?"empty":""}" role="progressbar" aria-label="${c[0]}进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><div class="bar-foot"><span>已满足 ${ok}/${arr.length}</span><span>${ok>=arr.length?"已齐备":"待补 "+(arr.length-ok)+" 项"}</span></div></div>`;}).join("")}</div>
  <h2>项目方回馈材料（9 份）</h2><div class="panel">${LIBRARY.map((f,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>${f}</span><button class="btn sm" onclick="go('library')">在资料库中查看</button></div>`).join("")}</div>
  <div class="notice blue">三层定位：资料容器（121 项按编号内嵌/上传/回填）→ 决策链（要问什么 → 钱在哪 → 读得懂 → 只搬砖 → 攻击自己）→ 可审计交接（每句回指出处，过程留痕、可导出）。演示数据与真实研判口径分别标注；清单条目名称中文档未全列者为演示条目，数字与口径照抄文档。</div>`;};
 PAGES.video=()=>head("产品介绍 · 视频与产品档案","翻译器成片规格：3 分 03 秒（182.5 秒）、37 句旁白、5 张章节卡、深海军蓝 HUD；每一句回指原始出处，无锚点不进片。视频位待指定视频文件（已知限制 P0）。")
