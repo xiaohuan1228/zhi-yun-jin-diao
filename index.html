@@ -729,6 +729,10 @@ aside{width:274px;flex-basis:274px;padding:18px 14px 28px;
 .hero-ring-txt .hm-sub{font-size:12.5px;color:#c4d8ba;line-height:1.65;margin-top:5px;max-width:190px}
 
 /* --- 今天先做什么 / 快捷磁贴 --- */
+.todo-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.todo-filters[hidden],.todo-extra[hidden]{display:none}
+#todoList{overflow:hidden}
+.todo-toggle{font-weight:650;color:var(--blue2)}
 .home-today.solo{grid-template-columns:1fr}
 .todo-card{display:flex;align-items:center;gap:13px;background:#fcfdf9;border:1px solid #e7e9da;
  border-radius:14px;padding:14px 16px;margin:10px 0;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -1169,7 +1173,7 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
   const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
   rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
  return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
-/* ============ 导航：一条主路径 6 步 + 更多（27 页） ============
+/* ============ 导航：一条主路径 6 步 + 更多（26 页） ============
    操作顺序：看进度 → 补资料 → 推进确认 → 五步法研判 → 算回报 → 交成果。
    五步法总览在首页工作台展示，菜单组内直接从①要问什么开始（①问什么→②钱在哪→③术语解码→④核对证据→⑤反方与门槛），
    口径冲突、风险台账作为第五步的门槛支撑页紧跟其后。
@@ -1177,7 +1181,7 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
  [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","材料文件柜：补交与审核"]]],
- [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
+ [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
  [4,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
  [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
  [6,"交成果",[["conclusion","研判结论","立项建议书、待决与分期出资"],["delivery","交付与留痕","移交、版本、操作记录"],["exports","导出中心","9 类成果一键下载"]]],
@@ -1288,21 +1292,21 @@ function swimlane(){const s=stats(),g=gates.filter(x=>x.on).length,over=duns.fil
    {acts:["门槛全关后测算回报","定分期出资触发条件"],count:a.payback?"回收期 "+a.payback.toFixed(2)+" 年":"五年内未回收",tone:g===5?"g":"",page:"calc",ho:6},
    {acts:["出立项建议书","导出、移交、留痕"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion",ho:6}]},
   {name:PROJ,short:"项目方 · 两所团队",desc:"信息所 + 南京农机化所",cls:"role-1",cells:[
-   {acts:["看本方缺件与截止日"],count:"待办 "+roleTodos(PROJ).length+" 项",tone:"a",page:"todo"},
+   {acts:["看本方缺件与截止日"],count:"待办 "+roleTodos(PROJ).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["按编号补交资料","回复 40 问书面说明"],count:"本方缺件 "+gapOf(PROJ)+" · 未回复 "+unrep,tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["响应需求、补交澄清","参加访谈与考察"],count:"待补交 "+reqWait(PROJ)+" · 未闭环 "+reqOpen(PROJ),tone:reqWait(PROJ)?"r":"a",page:"reqs",ho:4},
    {acts:["答 24 问、补最小证据","书面澄清口径冲突"],count:"24 问已答 "+qOk+"/24",tone:qOk===24?"g":"a",page:"f1"},
    {acts:["补五年财务模型","确认销量与回款假设"],count:"假设待确认",tone:"",page:"calc"},
    {acts:["确认待决事项","落实先决条件"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:DING,short:"合作企业 · 无锡鼎君",desc:"委托制造与总装",cls:"role-2",cells:[
-   {acts:["看本方待办与考察安排"],count:"待办 "+roleTodos(DING).length+" 项",tone:"a",page:"todo"},
+   {acts:["看本方待办与考察安排"],count:"待办 "+roleTodos(DING).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["交 BOM 含税报价","交产能与财务资料"],count:"本方缺件 "+gapOf(DING)+" 条",tone:"a",page:"list1",pre:"listFilter='待补';",ho:2},
    {acts:["响应退回、补充报价","配合工厂现场考察"],count:"未闭环 "+reqOpen(DING)+" 项",tone:"a",page:"reqs",ho:4},
    {acts:["核定目标成本达成路径","处置本方风险项"],count:"本方风险 "+riskWait+" 项",tone:"a",page:"risks"},
    {acts:["锁定报价口径","确认降本承诺"],count:"报价口径确认",tone:"",page:"calc"},
    {acts:["确认供货与质保条款"],count:"待决 "+PENDINGS.length+" 项",tone:"a",page:"conclusion"}]},
   {name:ADV,short:"外部研究 / 顾问",desc:"独立核查与参照",cls:"role-3",cells:[
-   {acts:["看核查任务清单"],count:"待办 "+roleTodos(ADV).length+" 项",tone:"a",page:"todo"},
+   {acts:["看核查任务清单"],count:"待办 "+roleTodos(ADV).length+" 项",tone:"a",page:"overview",pre:"todoExpanded=true;setTimeout(()=>{const e=document.getElementById('todayTodos');if(e)e.scrollIntoView({block:'center'})},90);"},
    {acts:["登记公开信息、回链出处"],count:"待核实 "+extWait+" 条",tone:extWait?"a":"g",page:"extindex"},
    {acts:["核查补贴资格","参加园区对接访谈"],count:"未闭环 "+reqOpen(ADV)+" 项",tone:"a",page:"reqs"},
    {acts:["独立核对口径冲突","给反方论证供参照"],count:"未澄清冲突 "+confOpen+" 组",tone:confOpen?"a":"g",page:"conflicts"},
@@ -1340,7 +1344,7 @@ let cur="overview",history=[],collapsed={},role="我司 · 深农投资部",visi
 let navInit=false;
 /* 角标只留待办数：需要我处理的数量，没有就不显示 */
 function badgeVal(p){
- if(p[0]==="todo")return roleTodos().length||"";
+ if(p[0]==="overview")return roleTodos().length||"";
  if(p[0]==="audit")return auditQ.length||"";
  if(p[0]==="dun")return duns.filter(d=>d.over>0).length||"";
  if(p[0]==="reqs")return reqs.filter(r=>r.status!=="已闭环").length||"";
@@ -1417,7 +1421,8 @@ function renderNav(){if(!navInit){syncNav();navInit=true;}
   <button onclick="cycleRole()" aria-label="切换角色，当前为${role}">切换</button></div>`;
  $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
-function go(p,anchor){closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
+function openTodos(){todoExpanded=true;go("overview","todayTodos");}
+function go(p,anchor){if(p==="todo"){openTodos();return;}closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
@@ -1426,14 +1431,13 @@ const PAGE_META={
  video:{purpose:"先看懂产品是什么、指标成立要带什么条件。",act:`<button class="btn pri" onclick="go('translator')">看四问翻译</button>`},
  list1:{purpose:"把立项必需的资料逐项补齐，补一项、齐备度涨一点。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
  list2:{purpose:"补齐战略、产品、商业化、投资四模块的资料。",act:`<button class="btn pri" onclick="listFilter='待补';render()">只看待补</button>`},
- division:{purpose:"分清哪些我司自己做、哪些必须等对方给。",act:`<button class="btn pri" onclick="go('todo')">看我的待办</button>`},
+ division:{purpose:"分清哪些我司自己做、哪些必须等对方给。",act:`<button class="btn pri" onclick="openTodos()">看全部待办</button>`},
  visits:{purpose:"把访谈和考察约好，结论填回来自动挂到清单。"},
  written:{purpose:"40 个重点问题逐条拿到书面回复，没回复的一眼可见。",act:`<button class="btn pri" onclick="writtenSrc='未回复';render()">只看未回复</button>`},
  library:{purpose:"121 项清单材料都在这里：点开任意卡片看文件、关联与审核状态，缺的直接补交，交来的在这里审核。"},
  extindex:{purpose:"公开信息查到了登记在这里，回链到对应条目。",act:`<button class="btn pri" onclick="go('links')">去外链中心查</button>`},
  links:{purpose:"官方站点直达，查完回来登记索引。",act:`<button class="btn pri" onclick="go('extindex')">登记检索结果</button>`},
  reqs:{purpose:"需求发出去、对方补回来、退回再补，直到闭环。"},
- todo:{purpose:"只看我这个角色现在要处理的事，点开就办。",act:`<button class="btn pri" onclick="go('overview')">回工作台</button>`},
  audit:{purpose:"对方交来的资料逐项校验，通过就回写清单。"},
  dun:{purpose:"缺什么、谁负责、逾期几天，一键生成催办单。"},
  f1:{purpose:"24 个必答问题，没答的标成开放风险。",act:`<button class="btn pri" onclick="f1Filter='未答';render()">只看未答</button>`},
@@ -1479,6 +1483,8 @@ function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请�
  log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
 let _sr=[];
 function searchAll(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
+ if(q.includes("待办"))
+  out.push({label:"我的待办",sub:"看进度 · 工作台「今天先做什么」，展开看全部",fn:()=>openTodos()});
  if(q.length>=2&&("五步法总览".includes(q)||q.includes("五步法")))
   out.push({label:"五步法总览",sub:"看进度 · 工作台五步法区块，点卡直达每一步",fn:()=>go("overview","fiveOverview")});
  GROUPS.forEach(([step,g,pages])=>pages.forEach(p=>{if(p[1].toLowerCase().includes(q)||(p[2]||"").includes(q))out.push({label:p[1],sub:g+" · "+(p[2]||""),fn:()=>go(p[0])});}));
@@ -1506,9 +1512,51 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();closeLib();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview"||cur==="division"||cur==="library")render();if(libOpenId||libUploadMode)renderLibDrawer();});
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="overview"||cur==="division"||cur==="library")render();if(libOpenId||libUploadMode)renderLibDrawer();});
 window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
 /* ============ 页面渲染 ============ */
+let todoExpanded=false,todoFilter="全部";
+function todoPageLabel(k){for(const gr of GROUPS){const f=gr[2].find(p=>p[0]===k);if(f)return f[1];}return k;}
+function todoCardHTML(t,i){const rm=ROLE_META[role]||ROLE_META["我司 · 深农投资部"];
+ const pri=todoFilter==="全部"?(i===0?"第一优先":i===1?"今日处理":i===2?"随后处理":"待处理"):todoPageLabel(t[1]);
+ return `<div class="todo-card ${i===0&&todoFilter==="全部"?"first":""} ${rm.cls}">
+  <span class="todo-dot" aria-hidden="true"></span>
+  <span class="todo-main"><b>${esc(t[0])}</b>
+  <span class="todo-meta"><span class="pri-tag ${i===0&&todoFilter==="全部"?"hot":""}">${pri}</span>
+  <span>直达「${todoPageLabel(t[1])}」</span></span></span>
+  <button class="btn sm pri" onclick="go('${t[1]}')">${t[2]} →</button></div>`;}
+function todoTypes(todos){return [...new Set(todos.map(t=>todoPageLabel(t[1])))];}
+function todoFiltersHTML(todos){return ["全部",...todoTypes(todos)].map(f=>{const n=f==="全部"?todos.length:todos.filter(t=>todoPageLabel(t[1])===f).length;
+ return `<button class="btn sm ${todoFilter===f?"pri":""}" aria-pressed="${todoFilter===f}" onclick="setTodoFilter('${f}')">${f} ${n}</button>`;}).join("");}
+function todoShown(todos){return todoExpanded?(todoFilter==="全部"?todos:todos.filter(t=>todoPageLabel(t[1])===todoFilter)):todos.slice(0,3);}
+function todoListHTML(todos){const shown=todoShown(todos);
+ return shown.length?shown.map(todoCardHTML).join("")
+ :`<div class="empty"><p>${todos.length?"这个类型下暂无待办，换个类型看看。":"当前角色暂无待办，可以切换角色或往下看五步法总览。"}</p></div>`;}
+function todoSectionHTML(){const todos=roleTodos();
+ if(todoFilter!=="全部"&&!todoTypes(todos).includes(todoFilter))todoFilter="全部";
+ return `<div class="todo-filters" id="todoFilters" ${todoExpanded?"":"hidden"} role="group" aria-label="按类型筛选待办">${todoFiltersHTML(todos)}</div>
+ <div id="todoList">${todoListHTML(todos)}</div>
+ <div class="todo-extra" id="todoExtra" ${todoExpanded?"":"hidden"}>
+ <details class="fold"><summary>职责矩阵（四个角色分别做什么）</summary><div class="in"><div class="tbl"><table><tr><th>角色</th><th>在系统里做什么</th></tr>
+ ${[["我司 · 深农投资部","发起需求、审核校验、口径冲突与风险台账、立项建议书、成果移交"],["项目方 · 两所团队","按编号补交、书面说明、访谈与考察、澄清技术权属"],["合作企业 · 无锡鼎君","BOM / 委托制造报价 / 产能与财务资料，响应退回补充"],["外部研究 / 顾问","外部索引、公开参照、口径核对"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details></div>
+ ${todos.length?`<div class="row" style="margin-bottom:0"><button class="textbtn todo-toggle" id="todoToggle" aria-expanded="${todoExpanded}" aria-controls="todoList" onclick="toggleTodos()">${todoExpanded?"收起待办 ↑":"查看全部待办（"+todos.length+"） →"}</button></div>`:""}`;}
+function paintTodos(animate){const list=document.getElementById("todoList");if(!list)return;
+ const todos=roleTodos();
+ if(todoFilter!=="全部"&&!todoTypes(todos).includes(todoFilter))todoFilter="全部";
+ const fr=document.getElementById("todoFilters");
+ if(fr){fr.hidden=!todoExpanded;fr.innerHTML=todoFiltersHTML(todos);}
+ const h0=list.offsetHeight;
+ list.innerHTML=todoListHTML(todos);
+ const ex=document.getElementById("todoExtra");if(ex)ex.hidden=!todoExpanded;
+ const btn=document.getElementById("todoToggle");
+ if(btn){btn.setAttribute("aria-expanded",String(todoExpanded));
+  btn.textContent=todoExpanded?"收起待办 ↑":"查看全部待办（"+todos.length+"） →";}
+ if(animate&&list.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const h1=list.scrollHeight;list.style.height=h0+"px";
+  const an=list.animate([{height:h0+"px",opacity:.35},{height:h1+"px",opacity:1}],{duration:300,easing:"cubic-bezier(.22,.8,.3,1)"});
+  an.onfinish=()=>{list.style.height="";};}}
+function toggleTodos(){todoExpanded=!todoExpanded;if(!todoExpanded)todoFilter="全部";paintTodos(true);}
+function setTodoFilter(f){todoFilter=f;paintTodos(true);}
 let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
 function roleTodos(r){r=r||role;const mine={
  "我司 · 深农投资部":[["审核待审资料 "+auditQ.length+" 项","audit","去审核"],["处理口径冲突 "+conflicts.filter(c=>c.st!=="已澄清").length+" 组","conflicts","去统一"],["催办逾期单 "+duns.filter(d=>d.over>0).length+" 张","dun","去催办"],["维护风险台账 "+risks.length+" 项","risks","去处置"]],
@@ -1550,15 +1598,8 @@ PAGES.overview=()=>{const s=stats(),g=gates.filter(x=>x.on).length,
    <div class="hm-sub">${calc.scenario}情景 · 假设口径，门槛全关后才作数</div></div>
  </div></section>
  <div class="home-today ${shortcuts.length?"":"solo"}">
- <section class="wb-card"><h2>今天先做什么</h2><p class="wb-sub">当前角色：${role}（侧栏或顶栏可切换）</p>
- ${top.length?top.map((t,i)=>`<div class="todo-card ${i===0?"first":""} ${rm.cls}">
-  <span class="todo-dot" aria-hidden="true"></span>
-  <span class="todo-main"><b>${esc(t[0])}</b>
-  <span class="todo-meta"><span class="pri-tag ${i===0?"hot":""}">${i===0?"第一优先":i===1?"今日处理":"随后处理"}</span>
-  <span>直达「${pageLabel(t[1])}」</span></span></span>
-  <button class="btn sm pri" onclick="go('${t[1]}')">${t[2]} →</button></div>`).join("")
- :`<div class="empty"><p>当前角色暂无待办，可以切换角色或往下看五步法总览。</p></div>`}
- <div class="row" style="margin-bottom:0"><button class="textbtn" onclick="go('todo')">查看全部待办 →</button></div></section>
+ <section class="wb-card" id="todayTodos"><h2>今天先做什么</h2><p class="wb-sub">当前角色：${role}（侧栏或顶栏可切换）</p>
+ ${todoSectionHTML()}</section>
  ${shortcuts.length?`<section class="wb-card home-short"><h2>快捷动作</h2>
  ${shortcuts.map(x=>`<button class="qa ${x.pri?"pri":""}" onclick="${x.fn}">${qaIcon(x.page)}<span class="qa-tx"><b>${x.t}</b><span>${x.d}</span></span></button>`).join("")}
  </section>`:""}
@@ -1908,13 +1949,6 @@ function reqAct(i,act){const v=$("#rq-"+i).value.trim()||(act==="闭环"?"确认
  if(act==="补交")r.status="审核中";
  if(act==="闭环")r.status="已闭环";
  log("需求"+act,r.id+" "+r.item,v);toast(r.id+" 已"+act);render();}
-PAGES.todo=()=>{const todos=roleTodos();
- return head("我的待办","按顶栏当前角色过滤；角色切换不改变数据，只改变待办视图与需求发起方标识。本期无账号与鉴权，角色为演示态切换。")
- +`<p class="mut">当前角色：<b>${role}</b>（顶栏可切换）</p>`
- +(todos.length?todos.map(t=>`<div class="panel row" style="justify-content:space-between"><span>${esc(t[0])}</span><button class="btn sm pri" onclick="go('${t[1]}')">${t[2]}</button></div>`).join("")
- :`<div class="panel empty"><p>当前角色暂无待办。</p><button class="btn pri" onclick="go('overview')">回工作台看全局</button></div>`)
- +`<details class="fold"><summary>职责矩阵（四个角色分别做什么）</summary><div class="in"><div class="tbl"><table><tr><th>角色</th><th>在系统里做什么</th></tr>
- ${[["我司 · 深农投资部","发起需求、审核校验、口径冲突与风险台账、立项建议书、成果移交"],["项目方 · 两所团队","按编号补交、书面说明、访谈与考察、澄清技术权属"],["合作企业 · 无锡鼎君","BOM / 委托制造报价 / 产能与财务资料，响应退回补充"],["外部研究 / 顾问","外部索引、公开参照、口径核对"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div></div></details>`;};
 PAGES.audit=()=>head("资料审核与校验工作台","待审队列按 5 条规则逐项校验；通过 / 退回均留痕，同条目保留版本链。",
  `<button class="btn" onclick="batchAudit()">批量校验</button><button class="btn" onclick="go('exports')">导出校验清单</button>`)
  +`<details class="fold"><summary>校验规则（5 条）</summary><div class="in">${AUDIT_RULES.map((r,i)=>`<div>${i+1}. ${r}</div>`).join("")}</div></details>`
@@ -2399,12 +2433,12 @@ function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)(
 
 /* ============ 多项目层（演示版：localStorage 本地保存） ============
    每个项目保存一整套状态快照（清单/门槛/测算/待办/留痕等），切换时整体换入，
-   27 页逻辑原样复用，数据按项目隔离。 */
+   页面逻辑原样复用，数据按项目隔离。 */
 const LS_KEY="jindiao-demo-projects-v1";
 const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function captureState(){return clone({items,logs,reqs,auditQ,visits,visitLog,written,conflicts,risks,duns,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,libMeta,visited:[...visited]});}
-function applyState(s){items=s.items;logs=s.logs;reqs=s.reqs;auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
+function applyState(s){todoExpanded=false;todoFilter="全部";items=s.items;logs=s.logs;reqs=s.reqs;auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
  written=s.written;conflicts=s.conflicts;risks=s.risks;duns=s.duns;extIndex=s.extIndex;qState=s.qState;
  extracts=s.extracts;cross=s.cross;oppose=s.oppose;gates=s.gates;calc=s.calc;videoSrc=s.videoSrc||"";libMeta=s.libMeta||{};
  visited=new Set(s.visited&&s.visited.length?s.visited:["overview"]);
