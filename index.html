@@ -864,6 +864,89 @@ tr.payback-row td{background:#f2f7ec}
  .calc-sec{padding:17px 16px}
  .calc-kpi{padding:14px 15px}.calc-kpi .ck-val{font-size:26px}
 }
+/* ===== 资料库文件柜：材料卡 + 详情抽屉 + 上传区 ===== */
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.lib-tools input[type=text]{flex:1;min-width:210px;border-radius:99px;padding-left:15px}
+.lib-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.lib-chip{border:1px solid var(--line-strong);background:#fff;color:var(--ink2);border-radius:99px;
+ padding:6px 15px;cursor:pointer;font-weight:600;box-shadow:var(--shadow-sm);
+ transition:border-color .15s,color .15s,background .15s}
+.lib-chip:hover{border-color:#a9bfa4;color:var(--blue)}
+.lib-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.lib-chip .lc-n{opacity:.75;font-weight:500;margin-left:5px}
+.lib-grp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;
+ margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lib-grp-head h2{margin:0;font-size:16.5px}
+.lib-grp-head .lg-meta{font-size:12.5px;color:var(--mut)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+.lib-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+ padding:17px 18px 14px;cursor:pointer;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px;
+ transition:border-color .16s,box-shadow .16s,transform .16s}
+.lib-card:hover,.lib-card:focus-visible{border-color:#a9bfa4;transform:translateY(-3px);box-shadow:var(--shadow)}
+.lib-card.gap{border-style:dashed;background:#fdfdfa}
+.lib-card .lc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lib-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:34px;
+ padding:0 8px;border-radius:9px;font-size:11px;font-weight:800;letter-spacing:.06em;
+ background:var(--sky);color:var(--blue2);border:1px solid #d7e4cd}
+.lib-ic.xls{background:#eef5eb;color:var(--green);border-color:var(--green-line)}
+.lib-ic.gap{background:#f6f7f1;color:var(--faint);border-color:#e4e3d4}
+.lib-card .lc-name{font-weight:700;font-size:15px;line-height:1.5;color:var(--ink);word-break:break-word}
+.lib-card .lc-file{font-size:12.5px;color:var(--mut);word-break:break-all;line-height:1.55}
+.lib-card .lc-meta{font-size:12.5px;color:var(--faint);line-height:1.65}
+.lib-card .lc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.lc-go{font-size:13px;font-weight:650;color:var(--blue);opacity:0;transform:translateX(-4px);
+ transition:opacity .16s,transform .16s;white-space:nowrap}
+.lib-card:hover .lc-go,.lib-card:focus-visible .lc-go{opacity:1;transform:none}
+@media(hover:none){.lc-go{opacity:1;transform:none}}
+.lib-overlay{position:fixed;inset:0;background:rgba(35,42,32,.44);backdrop-filter:blur(3px);z-index:88;
+ display:none}
+.lib-overlay.open{display:block;animation:libFade .22s ease-out}
+@keyframes libFade{from{opacity:0}to{opacity:1}}
+.lib-drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(492px,100vw);background:#fff;
+ box-shadow:var(--shadow-float);transform:translateX(102%);visibility:hidden;
+ transition:transform .26s cubic-bezier(.22,.8,.3,1),visibility 0s .26s;
+ overflow-y:auto;overscroll-behavior:contain;
+ padding:22px 24px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lib-drawer.open{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.22,.8,.3,1)}
+.lib-drawer h2{margin:0;font-size:19px;line-height:1.45;word-break:break-word}
+.lib-d-head{display:flex;gap:13px;align-items:flex-start}
+.lib-d-head .lib-ic{min-width:52px;height:42px;font-size:12px;border-radius:11px}
+.lib-d-title{flex:1;min-width:0}
+.lib-close{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);
+ background:#fff;cursor:pointer;font-size:17px;line-height:1;color:var(--ink2)}
+.lib-close:hover{border-color:#a9bfa4;color:var(--blue);background:var(--sky-soft)}
+.lib-sec{margin-top:24px}
+.lib-sec>h3{margin:0 0 10px;font-size:14px;letter-spacing:.04em;color:var(--ink2)}
+.lib-preview{display:none;border:1px solid var(--line);border-radius:14px;background:#fcfdf9;
+ padding:20px 22px;margin-top:12px}
+.lib-preview.show{display:block}
+.lib-preview .lp-doc{background:#fff;border:1px solid #eeece0;border-radius:8px;padding:22px 24px;
+ box-shadow:var(--shadow-sm);font-size:13.5px;line-height:1.9;color:var(--ink2)}
+.lib-preview .lp-doc b{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.lib-assoc{display:flex;flex-direction:column;gap:8px}
+.lib-assoc-row{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fcfdf9;
+ border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;color:var(--ink2);
+ transition:border-color .15s,background .15s}
+button.lib-assoc-row:hover{border-color:#a9bfa4;background:var(--sky-soft)}
+.lib-assoc-row.static{cursor:default;color:var(--mut)}
+.lib-assoc-row .la-tag{flex:0 0 auto;font-size:11px;font-weight:750;letter-spacing:.05em;color:var(--blue2);
+ background:var(--sky);border:1px solid #cfdec6;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lib-assoc-row .la-main{flex:1;min-width:0;font-size:13.5px;line-height:1.55}
+.lib-assoc-row .la-arr{color:var(--blue);font-weight:700}
+.lib-drop{border:1.5px dashed #b9c8ae;border-radius:16px;background:var(--sky-soft);
+ padding:22px 18px;text-align:center;transition:border-color .15s,background .15s}
+.lib-drop.drag{border-color:var(--blue);background:var(--sky)}
+.lib-drop b{display:block;font-size:15px;color:var(--blue2);margin-bottom:4px}
+.lib-drop p{margin:0 0 14px;font-size:12.5px;color:var(--mut);line-height:1.65}
+.lib-drop .row{justify-content:center;margin:0}
+.lib-drawer select{width:100%;border-radius:12px;margin-bottom:12px}
+.lib-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+@media(max-width:640px){
+ .lib-grid{grid-template-columns:1fr}
+ .lib-drawer{padding:18px 17px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .lib-tools input[type=text]{min-width:0;flex-basis:100%}
+}
+@media print{.lib-overlay,.lib-drawer{display:none!important}}
 </style>
 </head>
 <body>
@@ -907,6 +990,10 @@ tr.payback-row td{background:#f2f7ec}
   <p id="cfBody" class="mut"></p>
   <div class="row"><button class="btn pri" id="cfYes">确认</button><button class="btn" onclick="closeConfirm()">取消</button></div>
 </div></div>
+<div class="lib-overlay" id="libOverlay" onclick="closeLib()"></div>
+<div class="lib-drawer" id="libDrawer" role="dialog" aria-modal="true" aria-label="材料详情">
+  <div id="libDrawerBody"></div>
+</div>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -1089,7 +1176,7 @@ function calcA(){let cum=-calc.I0,rows=[],payback=null;
    低频工具（分工/外部索引/外链）收进「更多」，不占主路径。 */
 const GROUPS=[
  [1,"看进度",[["overview","工作台","今天先做什么，一屏看清"]]],
- [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","9 份回馈材料归档挂接"]]],
+ [2,"补资料",[["video","产品档案","先看懂产品，再补清单"],["list1","研判清单 V1.0","九章资料，逐项补齐、行内上传"],["list2","补充清单 V2.0","战略/产品/商业化/投资四模块"],["written","重点问题书面说明","40 个问题逐条拿到回复"],["library","资料库","材料文件柜：补交与审核"]]],
  [3,"推进确认",[["reqs","协同需求","发需求、补交、退回、闭环"],["todo","我的待办","按我的角色看要处理什么"],["audit","审核校验","逐项校验，通过回写清单"],["dun","催办缺件","逾期一眼可见，一键生成催办单"],["visits","访谈与考察","约访谈、填结论补证据"]]],
  [4,"五步法研判",[["f1","① 要问什么","① · 24 个必答问题"],["chainmap","② 产业链地图","② · 谁向谁收钱，一图看清"],["f2","② 钱在哪","② · 产业链与议价权底表"],["translator","③ 翻译器","③ · 四问对齐 + 16 条红线"],["f3","③ 术语解码","③ · 黑话翻译成人话"],["f4","④ 核对证据","④ · 抽取与交叉核对"],["f5b","⑤ 反方与门槛","⑤ · 先攻击自己，门槛全关才谈估值"],["conflicts","口径冲突","⑤ 支撑 · 同一数字两种说法，逐组统一"],["risks","风险台账","⑤ 支撑 · 分级风险与处置"]]],
  [5,"算回报",[["calc","投资测算","门槛过了再算：多久回本"]]],
@@ -1330,7 +1417,7 @@ function renderNav(){if(!navInit){syncNav();navInit=true;}
   <button onclick="cycleRole()" aria-label="切换角色，当前为${role}">切换</button></div>`;
  $("#quickMenu").innerHTML=GROUPS.map(([step,g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
 function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
-function go(p,anchor){if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
+function go(p,anchor){closeLib();if(p!==cur)history.push(cur);cur=p;visited.add(p);document.body.classList.toggle("list-mode",p==="projects");syncNav();renderNav();render();
  $("#sidebar").classList.remove("open");$("#searchResults").classList.remove("open");window.scrollTo({top:0});
  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
 function goBack(){const p=history.pop();if(p){cur=p;document.body.classList.toggle("list-mode",p==="projects");renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
@@ -1342,7 +1429,7 @@ const PAGE_META={
  division:{purpose:"分清哪些我司自己做、哪些必须等对方给。",act:`<button class="btn pri" onclick="go('todo')">看我的待办</button>`},
  visits:{purpose:"把访谈和考察约好，结论填回来自动挂到清单。"},
  written:{purpose:"40 个重点问题逐条拿到书面回复，没回复的一眼可见。",act:`<button class="btn pri" onclick="writtenSrc='未回复';render()">只看未回复</button>`},
- library:{purpose:"9 份回馈材料在哪、覆盖哪些条目。"},
+ library:{purpose:"121 项清单材料都在这里：点开任意卡片看文件、关联与审核状态，缺的直接补交，交来的在这里审核。"},
  extindex:{purpose:"公开信息查到了登记在这里，回链到对应条目。",act:`<button class="btn pri" onclick="go('links')">去外链中心查</button>`},
  links:{purpose:"官方站点直达，查完回来登记索引。",act:`<button class="btn pri" onclick="go('extindex')">登记检索结果</button>`},
  reqs:{purpose:"需求发出去、对方补回来、退回再补，直到闭环。"},
@@ -1416,10 +1503,10 @@ $("#quickBtn").addEventListener("click",e=>{e.stopPropagation();$("#quickMenu").
 document.addEventListener("click",e=>{if(!e.target.closest(".quick"))$("#quickMenu").classList.remove("open");
  if(!e.target.closest(".searchwrap"))$("#searchResults").classList.remove("open");});
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();}
+ if(e.key==="Escape"){$("#quickMenu").classList.remove("open");$("#searchResults").classList.remove("open");closeModal();closeLib();}
  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#gsearch").focus();}});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview"||cur==="division")render();});
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);renderNav();if(cur==="todo"||cur==="overview"||cur==="division"||cur==="library")render();if(libOpenId||libUploadMode)renderLibDrawer();});
 window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
 /* ============ 页面渲染 ============ */
 let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
@@ -1504,7 +1591,7 @@ function renderListBody(){const el=$("#listBody");if(!el)return;
 PAGES.division=()=>head("双方工作分工与公开研究索引","我司自研部分与项目方独有资料分栏；下方泳道看四个角色谁在什么时候做什么。")
  +`<div class="grid2"><div class="panel"><h3 style="margin-top:0">我司 · 深农投资部自研</h3>${["产业链与议价权分析","市场与竞品公开研究","政策与补贴核查","客户访谈与试点组织","财务模型复核","口径冲突与风险台账","立项建议书","成果移交与留痕"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div>
  <div class="panel"><h3 style="margin-top:0">项目方 / 合作企业独有资料</h3>${["技术权属与可交付清单","500 kg 独立验证记录","BOM 含税报价（鼎君）","产能与工时核定（鼎君）","五年财务模型","客户订单与回款证明","定型与统一测试计划","补贴资格证明"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div></div>
- <div class="row"><button class="btn" onclick="go('extindex')">外部索引登记</button><button class="btn" onclick="go('library')">资料库文件夹</button><button class="btn" onclick="go('links')">外链中心</button></div>`
+ <div class="row"><button class="btn" onclick="go('extindex')">外部索引登记</button><button class="btn" onclick="go('library')">资料库</button><button class="btn" onclick="go('links')">外链中心</button></div>`
  +swimlane();
 PAGES.visits=()=>head("访谈与现场考察","5 张事项卡、3 条排期日志；结论回填自动回写相关清单条目的提供情况（访谈替代）。",
  `<button class="btn pri" onclick="addVisit()">新增访谈事项</button>`)
@@ -1525,11 +1612,277 @@ PAGES.written=()=>head("重点问题书面说明工作台","40 条 = 第十章 9
  <div class="row"><button class="btn sm" onclick="openReq('${w.id} ${esc(w.q)}')">转资料需求</button><button class="btn sm" onclick="go('library')">查来源材料</button></div></div></details>`).join("");
 function replyWritten(id){const v=$("#wr-"+id).value.trim();if(!v){toast("请填写回复");return;}
  written.find(w=>w.id===id).reply=v;log("书面说明回复",id,v);toast(id+" 回复已登记");render();}
-PAGES.library=()=>head("资料库文件夹","9 份回馈材料按投资模板 / 尽调清单两类文件夹归档；85 项文件→条目挂接；情况说明待补事项登记为缺件。",
- `<button class="btn" onclick="go('dun')">按缺件批量催办</button><button class="btn" onclick="go('exports')">导出目录</button>`)
- +`<div class="grid2">${LIBRARY.map((f,i)=>`<div class="card"><b>${f}</b><p class="mut small">挂接 ${9+(i%3)} 项条目</p>
- <button class="btn sm" onclick="toast('已定位到该文件夹的覆盖条目（演示）')">查看覆盖条目</button></div>`).join("")}</div>
- <p class="mut small">情况说明中的待补事项已登记为缺件，进入催办与风险台账。</p>`;
+/* ============ 资料库文件柜 ============
+   121 项清单条目 = 121 张材料卡：文件本体信息、来源文件夹、关联关系一卡看清。
+   上传/换版/审核直接回写条目状态，齐备度与催办随之重算；文件元数据按项目隔离保存。 */
+let libFilter="全部",libQ="",libGrp="全部",libMeta={},libOpenId=null,libUploadMode=false;
+const libBucket=it=>OK.has(it.status)?"已提供":it.status==="审核中"?"审核中":"待补";
+const libIsInvest=()=>role==="我司 · 深农投资部";
+const libCanUpload=()=>role!=="外部研究 / 顾问";
+function libFolderIdx(it){
+ if(it.list==="V2.0")return {S:0,P:1,C:2,I:3}[it.id[0]]??0;
+ return [4,1,5,6,2,3,3,0,7,8][Number(it.id.split("-")[0])-1]??0;}
+function libFile(it){
+ const meta=libMeta[it.id]||{},bucket=libBucket(it),
+  audit=bucket==="审核中"?auditQ.find(a=>a.item===it.id):null;
+ const xls=/模型|报表|BOM|清单（|测算|预测|明细|报价/.test(it.name);
+ let name=meta.fileName||(audit&&audit.file);
+ if(!name){
+  if(it.status==="书面说明替代")name=it.id+" "+it.name+"（书面说明）.pdf";
+  else if(it.status==="访谈替代")name=it.id+" "+it.name+"（访谈记录）.pdf";
+  else if(it.status==="公开代取")name=it.id+" "+it.name+"（公开资料索引）.pdf";
+  else name=it.id+" "+it.name+(xls?".xlsx":".pdf");}
+ const ext=(name.split(".").pop()||"").toUpperCase();
+ return {name,ext:ext.length<=4?ext:"文件",bucket,
+  ver:meta.ver||(audit&&audit.ver)||(bucket==="待补"?"—":"v1"),
+  from:meta.from||(audit&&audit.from)||it.owner,
+  time:meta.time||(bucket==="待补"?"截止 "+it.due:"2026-12-10 归档"),
+  size:meta.size||"",source:LIBRARY[libFolderIdx(it)]};}
+function libGate(it){
+ const byItem={"10-1":"G1","10-2":"G2","10-5":"G3","10-8":"G5","10-9":"G4"};
+ let gid=byItem[it.id];
+ if(!gid&&it.list==="V2.0")gid={S:"G5",P:"G2",C:"G4",I:"G5"}[it.id[0]];
+ if(!gid)gid=["G5","G2","G1","G3","G4","G4","G4","G5","G4","G5"][Number(it.id.split("-")[0])-1]||"G5";
+ return gates.find(g=>g.id===gid)||gates[0];}
+function libCalcNote(it){
+ if(/BOM|报价|成本/.test(it.name))return "支撑测算的单台成本 C(Q)：6.20 万 → 100 台级目标 4.25 万元（目标成本，报价核定前不作已实现成本）";
+ if(/价格|定价/.test(it.name))return "支撑测算的售价假设：9.5 万元为含税参考价，可成交带 8.00–9.50 万元";
+ if(/销量|预测|收入|回款|财务|模型|回本|降本|融资/.test(it.name))return "支撑投资测算的销量、收入与回收期假设；完整五年财务模型仍待补充";
+ if(/补贴/.test(it.name))return "补贴口径：中央财政最高 1000 元/台，约占参考价 1.05%，不改变钱流结构";
+ if(it.grp.startsWith("第四章")||it.grp.startsWith("第六章")||it.grp.startsWith("第七章"))return "为投资测算提供成本 / 财务口径依据，数字引用须带限定语";
+ return null;}
+function libWrittenId(it){
+ if(it.id.startsWith("10-"))return "W-"+it.id.split("-")[1];
+ return null;}
+function libCounts(){const c={"全部":items.length,"已提供":0,"审核中":0,"待补":0};
+ items.forEach(it=>c[libBucket(it)]++);return c;}
+function libCard(it){
+ const f=libFile(it),gap=f.bucket==="待补";
+ const chip=f.bucket==="已提供"?'<span class="chip g">已提供</span>'
+  :f.bucket==="审核中"?'<span class="chip a">审核中</span>'
+  :'<span class="chip r">'+esc(it.status)+'</span>';
+ const footBtn=gap
+  ?`<button class="btn sm pri" onclick="event.stopPropagation();openLib('${it.id}',true)">去补交</button>`
+  :(f.bucket==="审核中"&&libIsInvest()
+    ?`<button class="btn sm pri" onclick="event.stopPropagation();openLib('${it.id}')">去审核</button>`:"");
+ return `<article class="lib-card ${gap?"gap":""}" tabindex="0" role="button"
+  aria-label="${esc(it.id+" "+it.name)}，${f.bucket}，点击查看材料详情"
+  onclick="openLib('${it.id}')"
+  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLib('${it.id}')}">
+  <div class="lc-top"><span class="lib-ic ${gap?"gap":f.ext==="XLSX"?"xls":""}" aria-hidden="true">${gap?"待补":esc(f.ext)}</span>${chip}</div>
+  <div class="lc-name">${it.id} · ${esc(it.name)}</div>
+  <div class="lc-file">${gap?"建议文件名：":""}${esc(f.name)}${f.ver!=="—"?" · "+f.ver:""}</div>
+  <div class="lc-meta">${it.pri} 类 · ${it.list} · ${esc(f.source)}<br>
+  ${gap?"责任方 "+esc(it.owner)+" · "+esc(f.time):esc(f.from)+" · "+esc(f.time)}</div>
+  <div class="lc-foot"><span class="lc-go">查看详情 →</span>${footBtn}</div>
+ </article>`;}
+function renderLibBody(){
+ const el=$("#libBody");if(!el)return;
+ const q=libQ.trim().toLowerCase();
+ const match=items.filter(it=>{
+  if(libFilter!=="全部"&&libBucket(it)!==libFilter)return false;
+  if(libGrp!=="全部"&&it.grp!==libGrp)return false;
+  if(!q)return true;
+  const f=libFile(it);
+  return (it.id+" "+it.name+" "+f.name+" "+it.owner+" "+f.source+" "+it.grp+" "+it.status).toLowerCase().includes(q);});
+ if(!match.length){
+  el.innerHTML=`<div class="panel empty"><p><b>没有符合条件的材料。</b></p>
+  <p class="mut">${libFilter==="待补"&&!q?"这一类已经补齐了，去审核队列看看交来的材料。":"换个编号或文件名试试，或者清除筛选看全部 121 项。"}</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" onclick="libQ='';libFilter='全部';libGrp='全部';render()">清除筛选看全部</button>
+  <button class="btn" onclick="openLibUpload()">上传材料</button></div></div>`;return;}
+ const groups=[];match.forEach(it=>{let g=groups.find(x=>x.grp===it.grp);
+  if(!g){g={grp:it.grp,arr:[]};groups.push(g);}g.arr.push(it);});
+ el.innerHTML=groups.map(g=>{
+  const all=items.filter(i=>i.grp===g.grp),
+   ok=all.filter(i=>libBucket(i)==="已提供").length,
+   aud=all.filter(i=>libBucket(i)==="审核中").length,
+   gap=all.filter(i=>libBucket(i)==="待补").length;
+  return `<div class="lib-grp-head"><h2>${esc(g.grp)}</h2>
+   <span class="lg-meta">已提供 ${ok}/${all.length}${aud?" · 审核中 "+aud:""}${gap?" · 待补 "+gap:" · 已补齐"}</span></div>
+  <div class="lib-grid">${g.arr.map(libCard).join("")}</div>`;}).join("");}
+PAGES.library=()=>{
+ const c=libCounts(),grps=[...new Set(items.map(i=>i.grp))];
+ return head("资料库","121 项清单材料都在这里：点开任意卡片看文件、关联与审核状态，缺的直接补交，交来的在这里审核。",
+  `<button class="btn pri" onclick="openLibUpload()">＋ 上传材料</button><button class="btn" onclick="libFilter='待补';render()">只看待补（${c["待补"]}）</button><button class="btn" onclick="go('dun')">按缺件批量催办</button><button class="btn" onclick="go('exports')">导出目录</button>`)
+ +`<div class="lib-tools">
+   <input id="libSearch" type="text" placeholder="搜索文件名 / 编号 / 责任方，如 4-1、BOM、鼎君" value="${esc(libQ)}"
+    aria-label="搜索材料" autocomplete="off" oninput="libQ=this.value;renderLibBody()">
+   <label class="small mut">章节 / 类别 <select aria-label="按章节或类别筛选" onchange="libGrp=this.value;renderLibBody()">
+    <option value="全部" ${libGrp==="全部"?"selected":""}>全部章节 / 类别</option>
+    ${grps.map(g=>`<option value="${esc(g)}" ${libGrp===g?"selected":""}>${esc(g)}</option>`).join("")}
+   </select></label></div>
+  <div class="lib-chips" role="group" aria-label="按材料状态筛选">
+   ${["全部","已提供","审核中","待补"].map(f=>`<button class="lib-chip ${libFilter===f?"on":""}" aria-pressed="${libFilter===f}"
+    onclick="libFilter='${f}';render()">${f}<span class="lc-n">${c[f]}</span></button>`).join("")}
+   <span class="mut small" style="align-self:center">点任意卡片打开详情；待补卡片可直接补交。</span></div>
+  <div id="libBody"></div>
+  <p class="mut small" style="margin-top:26px">材料按 9 份回馈材料文件夹归档（投资模板 / 尽调清单两类），每张卡标注来源文件夹；情况说明中的待补事项已登记为缺件，进入催办与风险台账。</p>`;};
+function libAssocHTML(it){
+ const f=libFile(it),g=libGate(it),calc=libCalcNote(it),wid=libWrittenId(it);
+ const row=(tag,main,fn)=>fn
+  ?`<button class="lib-assoc-row" onclick="${fn}"><span class="la-tag">${tag}</span><span class="la-main">${main}</span><span class="la-arr">→</span></button>`
+  :`<div class="lib-assoc-row static"><span class="la-tag">${tag}</span><span class="la-main">${main}</span></div>`;
+ return `<div class="lib-assoc">
+  ${row("清单条目",esc(it.id+" "+it.name)+"（"+it.list+" · "+it.pri+" 类 · "+esc(it.status)+"）",
+    "closeLib();go('"+(it.list==="V1.0"?"list1":"list2")+"','item-"+it.id+"')")}
+  ${row("来源文件夹",esc(f.source)+" · 点击看该文件夹覆盖的全部材料","libShowFolder("+libFolderIdx(it)+")")}
+  ${wid?row("重点问题",wid+" 书面说明（第十章）","closeLib();go('written')"):""}
+  ${calc?row("测算假设",esc(calc),"closeLib();go('calc')")
+        :row("测算假设","无直接挂接，不进入投资测算口径",null)}
+  ${row("门槛证据",g.id+" "+esc(g.t)+"（"+(g.on?"已关":"未关")+"）","closeLib();go('f5b')")}
+ </div>`;}
+function libShowFolder(idx){
+ closeLib();libFilter="全部";libGrp="全部";libQ="回馈材料 "+String(idx+1).padStart(2,"0");
+ if(cur!=="library")go("library");else render();
+ toast(LIBRARY[idx]+"：已筛出该文件夹覆盖的材料");}
+function libDropHTML(id,bucket){
+ const title=bucket==="待补"?"补交这份材料":bucket==="审核中"?"补交新版（覆盖待审版）":"换新版";
+ const note=libIsInvest()
+  ?"拖拽文件到这里，或选择文件。投资部上传即登记为「已提供 / 已核」，齐备度立即重算。"
+  :"拖拽文件到这里，或选择文件。提交后进入审核队列，投资部通过后计入齐备度。";
+ const arg=id?"'"+id+"'":"null";
+ return `<div class="lib-drop" id="libDrop" tabindex="0" role="button" aria-label="${title}：拖拽或选择文件"
+   ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')"
+   ondrop="libDropFile(event,${arg})" onclick="if(event.target===this||event.target.tagName==='B'||event.target.tagName==='P')document.getElementById('libFileInput').click()">
+  <b>${title}</b><p>${note}<br>建议按编号命名，如「${id?id+" ":"编号 "}材料名.pdf」。</p>
+  <div class="row">
+   <label class="btn pri" style="cursor:pointer">选择文件<input id="libFileInput" type="file" hidden
+    onchange="libPickFile(this,${arg})"></label>
+   <button class="btn" onclick="libDemoUpload(${arg})">演示补交（示例文件）</button>
+  </div></div>`;}
+function renderLibDrawer(){
+ const body=$("#libDrawerBody");if(!body)return;
+ if(libUploadMode){
+  const gaps=items.filter(it=>libBucket(it)==="待补");
+  const groups=[];gaps.forEach(it=>{let g=groups.find(x=>x.grp===it.grp);
+   if(!g){g={grp:it.grp,arr:[]};groups.push(g);}g.arr.push(it);});
+  body.innerHTML=`<div class="lib-d-head"><span class="lib-ic" aria-hidden="true">上传</span>
+   <div class="lib-d-title"><h2>上传材料</h2>
+   <p class="mut small" style="margin:5px 0 0">先选要补的清单条目，再拖拽或选择文件；上传后自动回写条目状态。</p></div>
+   <button class="lib-close" onclick="closeLib()" aria-label="关闭上传面板">×</button></div>
+  <div class="lib-sec"><h3>补哪一条（待补 ${gaps.length} 项）</h3>
+  ${gaps.length?`<select id="libUpItem" aria-label="选择要补交的清单条目">
+    ${groups.map(g=>`<optgroup label="${esc(g.grp)}">${g.arr.map(it=>
+     `<option value="${it.id}">${it.id} · ${esc(it.name)}（${it.pri} 类 · ${esc(it.owner)}）</option>`).join("")}</optgroup>`).join("")}
+   </select>${libCanUpload()?libDropHTML(null,"待补")
+    :'<div class="notice">当前角色为外部研究 / 顾问，只能查看与下载；补交请切换到项目方、合作企业或投资部。</div>'}
+   <p class="mut small">已提供的材料要换新版：点开对应卡片，在详情里「换新版」。</p>`
+  :`<div class="panel empty"><p><b>121 项材料已全部提供，没有待补条目。</b></p>
+    <button class="btn pri" onclick="closeLib();libFilter='审核中';render()">去看审核中的材料</button></div>`}
+  </div>`;
+  return;}
+ const it=items.find(i=>i.id===libOpenId);if(!it){body.innerHTML="";return;}
+ const f=libFile(it),gap=f.bucket==="待补";
+ const chip=f.bucket==="已提供"?'<span class="chip g">已提供</span>'
+  :f.bucket==="审核中"?'<span class="chip a">审核中 · 待投资部确认</span>'
+  :'<span class="chip r">'+esc(it.status)+'</span>';
+ body.innerHTML=`<div class="lib-d-head">
+  <span class="lib-ic ${gap?"gap":f.ext==="XLSX"?"xls":""}" aria-hidden="true">${gap?"待补":esc(f.ext)}</span>
+  <div class="lib-d-title"><h2>${esc(f.name)}</h2>
+  <div class="row" style="margin:9px 0 0">${chip}<span class="chip grey">${it.pri} 类</span><span class="chip grey">${it.list}</span>${f.ver!=="—"?'<span class="chip grey">'+f.ver+"</span>":""}</div></div>
+  <button class="lib-close" id="libCloseBtn" onclick="closeLib()" aria-label="关闭材料详情">×</button></div>
+ <div class="lib-sec"><h3>文件信息</h3>
+  <dl class="kv">
+   <dt>编号</dt><dd>${it.id}</dd>
+   <dt>对应清单项</dt><dd>${esc(it.name)}</dd>
+   <dt>章节 / 类别</dt><dd>${esc(it.grp)}</dd>
+   <dt>${gap?"责任方":"提交人"}</dt><dd>${esc(f.from)}</dd>
+   <dt>${gap?"截止":"提交 / 归档"}</dt><dd>${esc(f.time)}</dd>
+   <dt>版本</dt><dd>${f.ver}${f.size?" · "+esc(f.size):""}</dd>
+   <dt>审核状态</dt><dd>${esc(it.status)}</dd>
+   <dt>来源文件夹</dt><dd>${esc(f.source)}</dd>
+  </dl>
+  <div class="lib-actions">
+   <button class="btn" ${gap?"disabled title='暂无文件，先补交'":""} onclick="document.getElementById('libPreview').classList.toggle('show')">预览</button>
+   <button class="btn" onclick="libDownload('${it.id}')">下载材料信息卡</button>
+   <button class="btn" onclick="closeLib();go('${it.list==="V1.0"?"list1":"list2"}','item-${it.id}')">去清单页</button>
+  </div>
+  <div class="lib-preview" id="libPreview"><div class="lp-doc">
+   <b>${esc(it.name)}</b><br>编号 ${it.id} · ${f.ver} · ${esc(f.from)}<br>
+   审核状态：${esc(it.status)} · 来源：${esc(f.source)}<br>
+   <span class="mut">演示版只登记文件信息、不保存文件本体，这里是预览占位；正式版在此直接预览 PDF / 图片 / 表格原件。需要留档时点「下载材料信息卡」。</span>
+  </div></div></div>
+ <div class="lib-sec"><h3>关联关系（点开直达）</h3>${libAssocHTML(it)}</div>
+ ${libCanUpload()?`<div class="lib-sec"><h3>${gap?"补交":"更新版本"}</h3>${libDropHTML(it.id,f.bucket)}</div>`
+  :`<div class="lib-sec"><div class="notice">当前角色为外部研究 / 顾问，只能查看与下载；补交、换版与审核请切换角色。</div></div>`}
+ ${libIsInvest()&&(f.bucket==="审核中"||f.bucket==="已提供")?`<div class="lib-sec"><h3>审核操作（深农投资部）</h3>
+  <div class="lib-actions" style="margin-top:0">
+   ${f.bucket==="审核中"?`<button class="btn pri" onclick="libAudit('${it.id}',true)">通过审核</button>`:""}
+   <button class="btn danger" onclick="libAudit('${it.id}',false)">退回重交</button>
+  </div>
+  <p class="mut small">${f.bucket==="审核中"?"通过后条目回写「已提供 / 已核」，齐备度立即重算；退回后责任方需重新补交。":"退回后条目变为「已提供·待补」，从齐备度中扣除，责任方重新补交。"}</p></div>`
+  :(!libIsInvest()&&f.bucket==="审核中"?`<div class="lib-sec"><div class="notice blue">材料已提交，等待深农投资部审核；通过后计入齐备度。</div></div>`:"")}`;}
+function openLib(id,focusUpload){
+ libOpenId=id;libUploadMode=false;renderLibDrawer();
+ $("#libOverlay").classList.add("open");$("#libDrawer").classList.add("open");
+ setTimeout(()=>{const t=focusUpload?$("#libDrop"):$("#libCloseBtn");if(t)t.focus();},60);}
+function openLibUpload(){
+ libOpenId=null;libUploadMode=true;renderLibDrawer();
+ $("#libOverlay").classList.add("open");$("#libDrawer").classList.add("open");
+ setTimeout(()=>{const t=$("#libUpItem")||$(".lib-close");if(t)t.focus();},60);}
+function closeLib(){
+ const o=$("#libOverlay"),d=$("#libDrawer");
+ if(o)o.classList.remove("open");if(d)d.classList.remove("open");
+ libOpenId=null;libUploadMode=false;}
+function libFmtSize(n){if(!n&&n!==0)return "";
+ return n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB";}
+function libTargetId(id){return id||($("#libUpItem")&&$("#libUpItem").value)||null;}
+function libPickFile(input,id){
+ const file=input.files&&input.files[0];if(!file)return;
+ libDoUpload(libTargetId(id),file.name,libFmtSize(file.size));}
+function libDropFile(ev,id){
+ ev.preventDefault();ev.currentTarget.classList.remove("drag");
+ const file=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];
+ if(!file){toast("没识别到文件，请用「选择文件」");return;}
+ libDoUpload(libTargetId(id),file.name,libFmtSize(file.size));}
+function libDemoUpload(id){
+ const tid=libTargetId(id);if(!tid){toast("先选择要补交的条目");return;}
+ const it=items.find(i=>i.id===tid);
+ libDoUpload(tid,it.id+" "+it.name+".pdf","演示文件");}
+function libDoUpload(id,fileName,size){
+ const it=items.find(i=>i.id===id);if(!it){toast("先选择要补交的条目");return;}
+ if(!libCanUpload()){toast("外部研究 / 顾问不能上传，请切换角色");return;}
+ const was=libBucket(it),prev=libFile(it);
+ const prevN=parseInt(String(prev.ver).replace(/\D/g,""),10)||0;
+ const ver=was==="待补"&&!libMeta[id]?"v1":"v"+(prevN+1);
+ libMeta[id]={fileName,ver,from:role,time:nowStr(),size:size||""};
+ if(libIsInvest()){
+  it.status="已提供 / 已核";
+  auditQ=auditQ.filter(a=>a.item!==id);
+ }else{
+  it.status="审核中";
+  auditQ=auditQ.filter(a=>a.item!==id);
+  auditQ.unshift({id:"AUD-"+String(auditQ.length+1).padStart(2,"0"),item:id,file:fileName,ver,from:role,checks:[1,0,0,1,1]});
+ }
+ buildDuns();
+ log(was==="待补"?"补交材料":"材料换新版",id+" "+it.name,fileName+" "+ver+" · "+it.status);
+ render();openLib(id);
+ toast(libIsInvest()
+  ?id+" 已登记为已提供 / 已核（"+ver+"），A 类齐备度 "+stats().pct+"%"
+  :id+" 已提交（"+ver+"），进入审核队列，投资部通过后计入齐备度");}
+function libAudit(id,pass){
+ const it=items.find(i=>i.id===id);if(!it)return;
+ if(!libIsInvest()){toast("审核操作仅深农投资部可用，请切换角色");return;}
+ it.status=pass?"已提供 / 已核":"已提供·待补";
+ auditQ=auditQ.filter(a=>a.item!==id);
+ buildDuns();
+ log(pass?"审核通过":"退回重交",id+" "+it.name,pass?"条目回写已提供 / 已核":"退回责任方重新补交");
+ render();openLib(id);
+ toast(pass?id+" 审核通过，A 类齐备度 "+stats().pct+"%"
+          :id+" 已退回重交，A 类齐备度 "+stats().pct+"%");}
+function libDownload(id){
+ const it=items.find(i=>i.id===id);if(!it)return;
+ const f=libFile(it),g=libGate(it),calc=libCalcNote(it);
+ const txt=["材料信息卡","项目："+(currentProject?currentProject.name:""),"编号："+it.id,
+  "对应清单项："+it.name,"章节 / 类别："+it.grp+"（"+it.list+" · "+it.pri+" 类）",
+  "文件名："+f.name,"版本："+f.ver+(f.size?" · "+f.size:""),
+  "提交人 / 责任方："+f.from,"提交 / 截止："+f.time,"审核状态："+it.status,
+  "来源文件夹："+f.source,"门槛证据："+g.id+" "+g.t+"（"+(g.on?"已关":"未关")+"）",
+  "测算假设："+(calc||"无直接挂接"),"",
+  "说明：演示版只登记文件信息、不保存文件本体，本卡为留档索引。"].join("\n");
+ downloadText(it.id+"-"+it.name+"-材料信息.txt",txt);
+ log("下载材料信息卡",id+" "+it.name,f.name+" "+f.ver);
+ toast("已下载 "+it.id+" 材料信息卡");}
 PAGES.extindex=()=>head("外部索引登记","登记检索式 / 来源 / 回链条目；不入库亦可纳入统一管理。检索式可一键带到外链中心。")
  +`<div class="panel"><h3 style="margin-top:0">新增登记</h3><div class="row">
  <input id="ei-src" type="text" placeholder="来源（如：专利检索）"><input id="ei-q" type="text" placeholder="检索式" style="flex:1;min-width:160px"><input id="ei-link" type="text" placeholder="回链条目（如 3-1）">
@@ -2040,6 +2393,7 @@ function animateCounts(){const els=document.querySelectorAll(".countup");if(!els
 function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)();
  pg.classList.remove("page-in");void pg.offsetWidth;pg.classList.add("page-in");
  if(cur==="list1"||cur==="list2")renderListBody();
+ if(cur==="library")renderLibBody();
  if(cur==="f3")filterTerms();
  animateCounts();}
 
@@ -2049,13 +2403,13 @@ function render(){const pg=$("#page");pg.innerHTML=(PAGES[cur]||PAGES.overview)(
 const LS_KEY="jindiao-demo-projects-v1";
 const STAGE_NAMES={1:"看进度",2:"补资料",3:"推进确认",4:"五步法研判",5:"算回报",6:"交成果"};
 const clone=o=>JSON.parse(JSON.stringify(o));
-function captureState(){return clone({items,logs,reqs,auditQ,visits,visitLog,written,conflicts,risks,duns,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,visited:[...visited]});}
+function captureState(){return clone({items,logs,reqs,auditQ,visits,visitLog,written,conflicts,risks,duns,extIndex,qState,extracts,cross,oppose,gates,calc,videoSrc,libMeta,visited:[...visited]});}
 function applyState(s){items=s.items;logs=s.logs;reqs=s.reqs;auditQ=s.auditQ;visits=s.visits;visitLog=s.visitLog;
  written=s.written;conflicts=s.conflicts;risks=s.risks;duns=s.duns;extIndex=s.extIndex;qState=s.qState;
- extracts=s.extracts;cross=s.cross;oppose=s.oppose;gates=s.gates;calc=s.calc;videoSrc=s.videoSrc||"";
+ extracts=s.extracts;cross=s.cross;oppose=s.oppose;gates=s.gates;calc=s.calc;videoSrc=s.videoSrc||"";libMeta=s.libMeta||{};
  visited=new Set(s.visited&&s.visited.length?s.visited:["overview"]);
  f1Filter="全部";listFilter="全部";listQ="";modTab="S";writtenSrc="全部";confTab="全部";crossFilter="全部";
- chainSel=1;chainView="结构总览";chainZoom=100;expSel=0;}
+ chainSel=1;chainView="结构总览";chainZoom=100;expSel=0;libFilter="全部";libQ="";libGrp="全部";closeLib();}
 const TEMPLATE_STATE=captureState();
 function statsFor(s){const A=s.items.filter(i=>i.pri==="A"),ok=A.filter(i=>OK.has(i.status)).length;
  return{aTotal:A.length,aOk:ok,pct:A.length?Math.round(ok/A.length*100):0,gap:s.items.filter(i=>!OK.has(i.status)).length};}
@@ -2120,7 +2474,7 @@ function blankState(name){const s=clone(TEMPLATE_STATE);
  s.qState.forEach(q=>{q.st="未答";q.now="尚未开始核对。";});
  s.cross.forEach(c=>{c.st="缺失空白";c.note="材料未载明，单列缺失，不推断补全。";});
  s.gates.forEach(g=>g.on=false);
- s.calc=clone(TEMPLATE_STATE.calc);s.videoSrc="";s.visited=["overview"];
+ s.calc=clone(TEMPLATE_STATE.calc);s.videoSrc="";s.libMeta={};s.visited=["overview"];
  return s;}
 let projects=[],activeId="p-main",currentProject=null,projQuery="",projStageFilter="0";
 function writeStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:2,activeId,projects}));}catch(e){}}
