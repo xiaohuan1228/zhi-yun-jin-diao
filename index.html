@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>视觉跟随智能转运车 · 尽调协同系统</title>
+<style>
+:root{--blue:#1457c8;--blue2:#0b3d91;--sky:#eaf2fe;--ink:#17233b;--mut:#64748f;--line:#dbe4f0;--bg:#f4f7fc;--card:#fff;--red:#c92a2a;--amber:#b7791f;--green:#177245;--gold:#a97b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit}button,select,input:not([type=checkbox]){min-height:36px}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--blue2);font-size:15px;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.topbar .sp{flex:1}
+.searchbox{display:flex;gap:6px;align-items:center}
+.searchbox input{width:210px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+select,input[type=text],input[type=number],input[type=date],textarea{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue2);color:#fff}
+.btn.sm{padding:4px 9px;min-height:36px;font-size:12.5px}
+.btn.danger{color:var(--red)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:flex;align-items:flex-start}
+aside{width:250px;flex:0 0 250px;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:10px 8px 30px}
+.grp{margin-bottom:4px}
+.grp>button{width:100%;text-align:left;background:none;border:0;font-weight:700;color:var(--blue2);padding:9px 8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:8px}
+.grp>button:hover{background:var(--sky)}
+.navitem{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;background:none;border:0;padding:8px 10px 8px 18px;cursor:pointer;border-radius:8px;color:var(--ink);align-items:center}
+.navitem:hover{background:var(--sky)} .navitem.on{background:var(--blue);color:#fff}
+.badge{background:var(--sky);color:var(--blue2);border-radius:99px;padding:0 7px;font-size:11px;white-space:nowrap}
+.navitem.on .badge{background:rgba(255,255,255,.25);color:#fff}
+main{flex:1;min-width:0;padding:18px 20px 70px;max-width:1220px;margin:0 auto;width:100%}
+h1{font-size:21px;margin:2px 0 4px;color:var(--blue2)} h2{font-size:16px;margin:20px 0 8px;color:var(--blue2)} h3{font-size:14px;margin:14px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .n{font-size:26px;font-weight:800;color:var(--blue2)} .card .t{color:var(--mut);font-size:12.5px}
+.card.warn .n{color:var(--red)} .card.ok .n{color:var(--green)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.notice{border:1px solid #f0d9a8;background:#fffaf0;border-radius:10px;padding:10px 13px;margin:10px 0}
+.notice.red{border-color:#f3c2c2;background:#fff5f5}.notice.blue{border-color:#bcd4f7;background:var(--sky)}.notice.green{border-color:#bfe3cf;background:#f2fbf5}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#f0f5fd;color:var(--blue2);white-space:nowrap}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;background:#fff}
+.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;background:var(--sky);color:var(--blue2);white-space:nowrap}
+.chip.r{background:#fdecec;color:var(--red)}.chip.a{background:#fdf3e0;color:var(--amber)}.chip.g{background:#e6f5ec;color:var(--green)}.chip.grey{background:#eef1f6;color:var(--mut)}.chip.gold{background:#faf0d2;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+details.fold{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold>summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:before{content:"▸ ";color:var(--blue)}
+details.fold[open]>summary:before{content:"▾ "}
+details.fold .in{padding:0 14px 13px}
+.bar{height:12px;background:#e6edf7;border-radius:99px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+.bar .gate{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--red)}
+.mut{color:var(--mut)} .small{font-size:12.5px} .b{font-weight:700}
+.timeline{border-left:2px solid var(--line);margin:8px 0 8px 6px;padding-left:16px}
+.timeline div{margin:8px 0;position:relative}
+.timeline div:before{content:"";position:absolute;left:-21px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+#toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#topBtn{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;display:none}
+.modal{position:fixed;inset:0;background:rgba(15,30,60,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.modal .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+.modal label{display:block;margin:10px 0 4px;font-weight:600}.modal input,.modal select,.modal textarea{width:100%}
+pre.md{white-space:pre-wrap;word-break:break-word;background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;max-height:420px;overflow:auto}
+.quick{position:relative}.quickmenu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(20,50,110,.16);width:290px;max-height:70vh;overflow:auto;padding:8px;display:none;z-index:70}
+.quickmenu.open{display:block}.quickmenu h4{margin:8px 8px 3px;color:var(--mut);font-size:12px}
+.quickmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px;border-radius:8px;cursor:pointer}
+.quickmenu button:hover{background:var(--sky)}
+.mapwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:linear-gradient(#fbfdff,#fbfdff),repeating-linear-gradient(0deg,transparent,transparent 27px,#eef3fb 28px);padding:12px}
+.mapinner{transform-origin:top left;min-width:760px}
+.band{border-radius:9px;padding:8px 12px;margin:8px 0;font-size:13px}
+.band.gold{background:#faf0d2;border:1px dashed var(--gold)} .band.grey{background:#eef1f6;border:1px dashed #9fb0c9}
+.lanes{display:grid;grid-template-columns:34px 1fr 44px 1.35fr 44px .8fr;gap:8px;align-items:stretch}
+.lane-t{writing-mode:vertical-rl;text-align:center;font-weight:700;color:var(--mut);letter-spacing:2px;padding:8px 0}
+.lane{display:flex;flex-direction:column;gap:10px}
+.node{background:#fff;border:1.5px solid #b9cdea;border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;width:100%;position:relative;flex:1}
+.node:hover{border-color:var(--blue)} .node.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+.node.goldbox{border-color:var(--gold);box-shadow:0 0 0 2px #f3e2ac}
+.node.dim{opacity:.38}.node .tt{font-weight:700;color:var(--blue2);padding-right:16px}
+.dot{position:absolute;top:11px;right:11px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+.flowcol{display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;color:var(--blue);font-size:11.5px}
+.flowcol .arr{font-size:19px;line-height:1}.flowcol .money{color:var(--gold)}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.params label{font-size:12.5px;color:var(--mut);display:block}
+.params input{width:100%;margin-top:3px}
+svg.chart{width:100%;height:auto;background:#fff}
+.hl{animation:hl 1.6s}@keyframes hl{0%,60%{background:#fff3cd}100%{background:transparent}}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:5px 12px}.kv dt{color:var(--mut)}.kv dd{margin:0}
+#menuBtn{display:none}
+@media(max-width:900px){
+ aside{display:none;position:fixed;left:0;top:0;height:100dvh;z-index:75;box-shadow:8px 0 28px rgba(0,0,0,.14);width:272px;flex-basis:272px}
+ aside.open{display:block} #menuBtn{display:inline-flex}
+ main{padding:14px 12px 70px}.grid2,.grid3{grid-template-columns:1fr}
+ .searchbox input{width:130px}.brand small{display:none}
+ th,td{padding:7px 5px}table{font-size:12px;table-layout:fixed}th{white-space:normal}td select{width:100%;max-width:100%}.btn.sm{white-space:normal;padding:4px 6px}
+ .quickmenu{right:auto;left:0}
+}
+@media print{aside,.topbar,#topBtn{display:none}main{max-width:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn sm" id="menuBtn" aria-label="打开导航">☰ 导航</button>
+  <div class="brand">视觉跟随智能转运车 · 尽调协同系统<small>深农投资部主导 · V6.3 基线 · 门槛未关不谈估值</small></div>
+  <div class="sp"></div>
+  <div class="searchbox"><input id="gsearch" type="text" placeholder="检索编号 / 名称 / Q编号…" aria-label="全局检索"><button class="btn sm" onclick="globalSearch()">检索</button></div>
+  <div class="quick"><button class="btn sm" id="quickBtn">☰ 快捷导航 ▾</button><div class="quickmenu" id="quickMenu"></div></div>
+  <label class="small mut">角色 <select id="roleSel" aria-label="角色切换">
+    <option>我司 · 深农投资部</option><option>项目方 · 两所团队</option><option>合作企业 · 无锡鼎君</option><option>外部研究 / 顾问</option>
+  </select></label>
+  <button class="btn sm" onclick="goBack()">← 返回上一页</button>
+</header>
+<div class="layout">
+  <aside id="sidebar" aria-label="功能导航"></aside>
+  <main id="page" tabindex="-1"></main>
+</div>
+<button class="btn pri" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回到顶部</button>
+<div class="modal" id="reqModal" role="dialog" aria-modal="true"><div class="box">
+  <h2 style="margin-top:0">发起资料需求</h2>
+  <label>关联条目 / 事项</label><input id="reqItem" type="text">
+  <label>责任方</label><select id="reqOwner"><option>项目方 · 两所团队</option><option>合作企业 · 无锡鼎君</option><option>我司 · 深农投资部</option><option>外部研究 / 顾问</option></select>
+  <label>需求说明（写明最小证据与口径要求）</label><textarea id="reqDesc" rows="3"></textarea>
+  <label>截止日期</label><input id="reqDue" type="date" value="2026-12-26">
+  <div class="row"><button class="btn pri" onclick="submitReq()">提交需求</button><button class="btn" onclick="closeModal()">取消</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ 数据层（数字口径照抄 PR 文档 V6.3 运行时实测值） ============ */
+const $=s=>document.querySelector(s), esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STATUSES=["已提供 / 已核","审核中","已提供·待补","待补","无法提供（注明原因）","不适用","书面说明替代","访谈替代","公开代取"];
+const OK=new Set(["已提供 / 已核","书面说明替代","访谈替代","公开代取"]);
+const CH=[
+ ["第一章 项目主体与团队","主体登记与股权结构|团队履历与分工|组织架构与决策机制|历史合作与关联关系|核心人员稳定性说明|项目立项与内部审批文件"],
+ ["第二章 技术与研发","技术路线与系统架构|阶段性技术指标表|第三方检测与鉴定报告|样机清单与版本记录|视觉跟随算法说明|500 kg 载荷独立验证记录"],
+ ["第三章 知识产权与成果转化","专利清单与权属证明|软件著作权与模型权属|数据集来源与使用权|非专利技术清单|许可与作价入股方案|侵权风险与自由实施检索"],
+ ["第四章 产品生产与供应链","BOM 清单（含税口径）|委托制造报价单|供应商清单与替代方案|产能测算与人员配置|出厂检验标准|批量一致性控制方案"],
+ ["第五章 市场客户与竞争","目标客户与场景清单|意向订单与试点证明|竞品对比表|定价依据与价格带|渠道与经销规划|客户访谈记录"],
+ ["第六章 经营与财务现状","近三年财务报表|收入构成与回款记录|成本费用明细|现金流与负债情况|关联交易说明|税务合规证明"],
+ ["第七章 商业计划与财务预测","五年销量与收入预测|预测假设与样本来源|单机经济模型|服务化运营测算|融资计划与资金用途|盈亏平衡分析"],
+ ["第八章 合作方案、估值与治理","合作模式与股权方案|估值依据与作价说明|分期出资条件|治理与决策权安排|退出机制|协议先决条件清单"],
+ ["第九章 政策、资质与合规","补贴政策与资格证明|产品鉴定与典型场景入选证明|农机购置补贴目录情况|数据与网络安全合规|安全生产与质量资质|诉讼仲裁与行政处罚说明"],
+ ["第十章 重点书面问题","技术权属与可交付性|500 kg 独立验证进展|重点问题 3（回复正文待补）|定型与统一测试计划|目标成本 4.25 万元的达成路径|重点问题 6（回复正文待补）|重点问题 7（回复正文待补）|统一经营主体安排|补贴资格与典型场景的关系"]];
+const MOD=[
+ ["S","战略模块","合作战略定位|产业政策窗口判断|区域布局与场景选择|自建与合作的取舍|双方资源互补清单|长期产品路线图|组织承接能力|投资风险偏好与边界|退出路径设计|与深农主业协同|政府与园区资源对接|示范项目申报计划|品牌与渠道资产|人才引进计划|技术迭代节奏|生态合作伙伴|国际化可能性|治理结构设想|分期投入节奏"],
+ ["P","产品模块","产品定义与目标场景|核心性能指标|样机状态与版本|可靠性与耐久性|人机交互与安全|定型与测试计划|成本结构拆解|供应链关键件|质量与一致性|售后服务设计|产品迭代路线"],
+ ["C","商业化模块","目标客户画像|客户付费意愿证据|定价与价格带|销售渠道规划|经销商招募计划|试点转化路径|服务化运营模式|补贴获取路径|竞品与替代方案|市场规模测算口径|订单与意向证明|回款与账期|售后网络建设|海外果园机会|品牌推广计划"],
+ ["I","投资模块","股权方案与作价|首期投入测算|五年财务模型|单机回本测算|规模降本路径|融资计划|分期出资条件|估值方法与依据|风险与对冲|退出与回购|治理与决策权|协议先决条件|投后管理计划"]];
+let items=[];
+CH.forEach((c,ci)=>c[1].split("|").forEach((n,i)=>items.push({id:(ci+1)+"-"+(i+1),name:n,grp:c[0],list:"V1.0",req:"按编号命名提交电子版；涉及金额注明含税/不含税；预测类须附假设、样本量与数据来源。",owner:ci===3?"合作企业 · 无锡鼎君":"项目方 · 两所团队"})));
+MOD.forEach(m=>m[2].split("|").forEach((n,i)=>items.push({id:m[0]+"-"+String(i+1).padStart(2,"0"),name:n,grp:m[0]+" "+m[1],list:"V2.0",req:"回链本模块分析问题；数字照抄出处，未载明写「未载明」，不得以目标值替代已实现值。",owner:m[0]==="C"?"我司 · 深农投资部":"项目方 · 两所团队",map:m[0]+" 问题 "+(1+i%8)})));
+/* A 类 79 项、已满足 44 项、总满足 71 项（缺件 50）——确定性分配，与文档实测一致 */
+(function(){const order=items.map((_,i)=>i).sort((a,b)=>((a*53)%121)-((b*53)%121));
+ items.forEach((it,i)=>it.pri=((i*37)%121)<79?"A":"B");
+ let aRank=0,bRank=0;const okCycle=["已提供 / 已核","已提供 / 已核","书面说明替代","已提供 / 已核","访谈替代","公开代取"];
+ const gapCycle=["待补","已提供·待补","待补","审核中","已提供·待补","无法提供（注明原因）"];
+ order.forEach((idx,k)=>{const it=items[idx];const sat=it.pri==="A"?(aRank++<44):(bRank++<27);
+  it.status=sat?okCycle[k%okCycle.length]:gapCycle[k%gapCycle.length];
+  it.due="2026-12-"+String(16+(k%14)).padStart(2,"0");});})();
+const stats=()=>{const A=items.filter(i=>i.pri==="A"),ok=A.filter(i=>OK.has(i.status)).length;
+ return{aTotal:A.length,aOk:ok,pct:Math.round(ok/A.length*100),gap:items.filter(i=>!OK.has(i.status)).length,total:items.length};};
+let logs=[
+ ["2026-12-10 09:12","我司 · 深农投资部","导入清单","V1.0 63 项 + V2.0 58 项","121 项内嵌完成"],
+ ["2026-12-10 14:30","项目方 · 两所团队","回馈材料","9 份回馈材料","已按两类文件夹归档"],
+ ["2026-12-10 16:05","我司 · 深农投资部","口径核对","18 条交叉核对","异常转口径冲突台"],
+ ["2026-12-11 10:20","合作企业 · 无锡鼎君","补交资料","4-1 BOM 清单","进入审核队列"],
+ ["2026-12-11 15:44","我司 · 深农投资部","发起需求","500 kg 独立验证","待项目方响应"],
+ ["2026-12-12 09:00","我司 · 深农投资部","版本基线","V6.3","28 页巡检 0 报错"]];
+function log(action,obj,result){const d=new Date();logs.unshift([d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),$("#roleSel").value,action,obj,result]);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+const chipSt=s=>OK.has(s)?'<span class="chip g">'+s+'</span>':(s==="审核中"?'<span class="chip a">'+s+'</span>':'<span class="chip r">'+s+'</span>');
+/* ---- 协同实体（条数照抄文档） ---- */
+let reqs=[
+ {id:"REQ-01",item:"2-6 500 kg 载荷独立验证记录",owner:"项目方 · 两所团队",status:"待补交",round:2,due:"2026-12-20",tl:[["12-10 我司发起","要求第三方或见证测试记录，注明载荷、路面、续航条件"],["12-11 项目方补交","提交内部测试记录（无见证）"],["12-11 我司退回","内部记录不构成独立验证，请补见证方签字或第三方报告"]]},
+ {id:"REQ-02",item:"4-1 BOM 清单（含税口径）",owner:"合作企业 · 无锡鼎君",status:"审核中",round:2,due:"2026-12-18",tl:[["12-10 我司发起","BOM 须逐项注明含税/不含税与供应商报价有效期"],["12-11 鼎君补交 v2","已补含税标注，相机模块报价待更新"]]},
+ {id:"REQ-03",item:"3-2 软件著作权与模型权属",owner:"项目方 · 两所团队",status:"待补交",round:1,due:"2026-12-22",tl:[["12-11 我司发起","模型、数据集、标注规范的权属链与可交付清单"]]},
+ {id:"REQ-04",item:"5-2 意向订单与试点证明",owner:"我司 · 深农投资部",status:"进行中",round:1,due:"2026-12-24",tl:[["12-11 我司发起","试点须区分意向、付费、验收三档，不得混用"]]},
+ {id:"REQ-05",item:"7-1 五年销量与收入预测",owner:"项目方 · 两所团队",status:"待补交",round:2,due:"2026-12-23",tl:[["12-10 我司发起","完整五年财务模型仍待补充，须附假设与来源"],["12-12 项目方回复","模型编制中，先行提供销量路径说明"]]},
+ {id:"REQ-06",item:"9-1 补贴政策与资格证明",owner:"外部研究 / 顾问",status:"进行中",round:1,due:"2026-12-19",tl:[["12-11 我司发起","中央财政最高补贴 1000 元/台的适用条件核查；150 kg 未获补贴资格须单独说明"]]}];
+let auditQ=[
+ {id:"AUD-01",item:"4-1",file:"4-1 BOM 清单 v2.pdf",ver:"v2",from:"无锡鼎君",checks:[1,1,0,1,1]},
+ {id:"AUD-02",item:"2-3",file:"2-3 第三方检测报告.pdf",ver:"v1",from:"两所团队",checks:[1,1,1,0,1]},
+ {id:"AUD-03",item:"6-1",file:"6-1 近三年财务报表.pdf",ver:"v1",from:"无锡鼎君",checks:[1,0,1,1,0]},
+ {id:"AUD-04",item:"7-3",file:"7-3 单机经济模型.xlsx",ver:"v3",from:"两所团队",checks:[1,1,0,1,1]},
+ {id:"AUD-05",item:"3-1",file:"3-1 专利清单.pdf",ver:"v1",from:"两所团队",checks:[0,1,1,1,1]},
+ {id:"AUD-06",item:"5-4",file:"5-4 定价依据说明.pdf",ver:"v1",from:"两所团队",checks:[1,0,0,1,1]}];
+const AUDIT_RULES=["按编号命名（如「2-3 第三方检测报告.pdf」）","金额注明含税 / 不含税口径","预测附假设、样本量与数据来源","原件 / 扫描件可辨识","版本链完整（保留 v1 / v2）"];
+let visits=[
+ {t:"信息所视觉算法团队访谈",who:"项目方 · 两所团队",when:"2026-12-16 10:00",st:"已排期",link:"2-5 / 3-2",concl:""},
+ {t:"南京农机化所整机与定型访谈",who:"项目方 · 两所团队",when:"2026-12-17 14:00",st:"已排期",link:"2-6",concl:""},
+ {t:"无锡鼎君工厂现场考察",who:"合作企业 · 无锡鼎君",when:"2026-12-19 全天",st:"待确认",link:"4-2 / 4-4 / 4-6",concl:""},
+ {t:"试点客户现场走访（设施农业）",who:"我司 · 深农投资部",when:"2026-12-21",st:"待排期",link:"5-2 / 5-6",concl:""},
+ {t:"园区与财政项目对接访谈",who:"外部研究 / 顾问",when:"2026-12-23",st:"待排期",link:"9-1 / 9-2",concl:""}];
+let visitLog=[["12-11","访谈提纲发出","5 张事项卡建立"],["12-11","信息所确认时间","12-16 10:00"],["12-12","鼎君考察待确认","需对方确认产线开放范围"]];
+const WRITTEN_TOPICS="技术权属与可交付性|500 kg 独立验证进展|第十章第 3 条（回复正文待补）|定型与统一测试计划|目标成本 4.25 万元的达成路径|第十章第 6 条（回复正文待补）|第十章第 7 条（回复正文待补）|统一经营主体安排|补贴资格与典型场景的关系".split("|");
+let written=[];
+WRITTEN_TOPICS.forEach((t,i)=>written.push({id:"W-"+(i+1),src:"V1.0 第十章",q:t,reply:[2,5,6].includes(i)?"":"已收到书面回复（演示），待与清单条目交叉核对。",impact:i%3===0}));
+["战略定位与合作必要性","政策窗口与区域选择","资源互补与组织承接","长期路线图与退出","产品定义与场景边界","性能指标与验证方式","定型测试与成本达成","客户付费意愿与订单","定价带与渠道组织","服务化与补贴路径","股权作价与分期出资","五年模型假设","治理与先决条件"].forEach((t,i)=>{
+ written.push({id:"W-"+(10+i*2),src:"V2.0 分析问题",q:t+"（一）",reply:i%4===3?"":"已回复（演示），依据已挂接对应资料编号。",impact:i%4===0});
+ written.push({id:"W-"+(11+i*2),src:"V2.0 分析问题",q:t+"（二）",reply:i%5===4?"":"已回复（演示）。",impact:false});});
+written=written.slice(0,40);
+const CONFLICTS=[
+ ["整机价格","9.5 万元含税参考价","可成交带 8.00–9.50 万元","参考价被当成交价引用","统一对外口径：9.5 万为参考价"],
+ ["单台成本","单台 6.20 万元","100 台级目标成本 4.25 万元","目标成本当已实现成本","标注「目标成本」，以报价与工时核定为准"],
+ ["制造经营空间","415.7 万元 / 49.4%","未扣渠道、研发、质保、售后、管理","49.4% 被当净利润","引用须连免责句"],
+ ["五年规模","五年 600 台 / 5700 万元装备销售","逐年拆分未载明","货值 ≠ 收入、≠ 回款","补逐年拆分与回款口径"],
+ ["技术开发费","已实现 100＋20＝120 万元","未来许可费 / 分成未定","一次性收入当可重复销售","分开列示已实现与远期"],
+ ["技术授权规模","「10 亿元」远期设想","需 10 万台×1 万元或 5 万台×2 万元","与五年 600 台差两个数量级","标注为远期设想，不入测算"],
+ ["补贴","中央财政最高 1000 元/台","150 kg 未获补贴资格","典型场景 ≠ 补贴资格","四者分别判断"],
+ ["样机与订单","11 台为样机","非订单","样机数当订单数","红线：样机非订单"],
+ ["亩次","4710 亩次","非作业面积","亩次当面积","红线：亩次非面积"],
+ ["客户回本","1.61–1.78 年（80% 兑现率）","60% 兑现率 2.21–2.45 年；净减 1 人 6.84–10.00 年","条件性情景当结论","引用须带兑现率与净减人数"],
+ ["服务化保本","120 日 / 保本 108 日 / 年收益 0.31 万元","保本日价 274.3 / 222.4 元","两套口径混用","注明方案与日费假设"],
+ ["产能","200 台/年规划","约 4 名直接生产人员测算","未量产验证","现场考察核实"],
+ ["渠道","第二年拟 20 家县域经销","区域服务中心 8152 家","拟建数与存量数混用","区分拟建 / 存量、去重口径"],
+ ["融资","前期 8000 万元 A 轮规划","不属于本阶段投入要求","8000 万当本阶段出资","引用须连免责句"],
+ ["财务模型","完整五年财务模型仍待补充","不预设评估结论、不提作价区间","证据未齐先谈估值","门槛未关不谈估值"]];
+let conflicts=CONFLICTS.map((c,i)=>({id:"K-"+(i+1),...{topic:c[0],a:c[1],b:c[2],risk:c[3],act:c[4]},st:i<9?"待统一":(i<13?"需书面说明":"已澄清")}));
+const RISKS=[
+ ["高","技术权属未确权（模型/数据/非专利技术）","表 5-3、PDF 页 25–26","第三章","项目方 · 两所团队"],
+ ["高","500 kg 载荷缺独立验证","第 4、5、7 章","第二章","项目方 · 两所团队"],
+ ["高","4.25 万元目标成本未落地","表 8-1、PDF 页 45–46，Q15 未答","第四章","合作企业 · 无锡鼎君"],
+ ["高","无统一经营主体承担定型与销售","表 7-1","第一/八章","项目方 · 两所团队"],
+ ["高","完整五年财务模型缺失","第 11 章","第七章","项目方 · 两所团队"],
+ ["中","客户付费意愿证据不足（样机非订单）","11 台样机口径","第五章","我司 · 深农投资部"],
+ ["中","年有效作业约 100 日、净减人数不确定","表 3-6、3-7","第五章","我司 · 深农投资部"],
+ ["中","批量一致性与售后网络未验证","PDF 页 29、41","第四章","合作企业 · 无锡鼎君"],
+ ["中","销售/供应链质量/售后管理为团队短板","报告自认，PDF 页 9、30、38","第五章","我司 · 深农投资部"],
+ ["中","补贴资格未取得（150 kg）","红线口径","第九章","外部研究 / 顾问"],
+ ["中","价格带下探至 8.0 万元时利润空间收窄","第 6 章价格带","第七章","我司 · 深农投资部"],
+ ["中","多季节场景数据积累不足","技术与数据层卡点","第二章","项目方 · 两所团队"],
+ ["低","渠道去重口径不清（8152 家）","表 6-1","第五章","我司 · 深农投资部"],
+ ["低","海外果园机会未验证","下游客户构成","第五章","外部研究 / 顾问"],
+ ["低","外部竞品（Burro 等）参照口径误用","第二步外部参照","第五章","外部研究 / 顾问"],
+ ["低","视频/材料限定语在转述中丢失","16 条红线","全章","我司 · 深农投资部"]];
+let risks=RISKS.map((r,i)=>({id:"R-"+(i+1),lv:r[0],topic:r[1],basis:r[2],chap:r[3],owner:r[4],st:i<5?"处置中":(i<11?"待处置":"监测")}));
+let duns=[];
+function buildDuns(){const gaps=items.filter(i=>!OK.has(i.status));
+ const by={};gaps.forEach(g=>{(by[g.owner]=by[g.owner]||[]).push(g);});
+ duns=Object.entries(by).flatMap(([owner,arr],oi)=>{const chunks=[arr.slice(0,Math.ceil(arr.length/2)),arr.slice(Math.ceil(arr.length/2))];
+  return chunks.filter(c=>c.length).map((c,ci)=>({id:"DUN-"+(oi*2+ci+1),owner,count:c.length,aCount:c.filter(x=>x.pri==="A").length,due:c[0].due,over:ci===0?3:0,st:ci===0?"已逾期":"待闭环",items:c.map(x=>x.id)}));}).slice(0,8);}
+buildDuns();
+const CONCL_MODS=CH.slice(0,9).map(c=>c[0].replace(/^第.章 /,"")).concat(["战略模块（V2.0 S）","产品模块（V2.0 P）","商业化模块（V2.0 C）","投资模块（V2.0 I）"]);
+const PENDINGS=["权属确权路径与时间表","500 kg 独立验证方式","统一经营主体设立方案","BOM 含税报价锁定","客户付费试点名单","五年财务模型补齐","分期出资触发条件","协议先决条件条款文本"];
+const MILESTONES=[["首期","权属清单与许可框架签署后","业务先行、委托制造，不新建厂房"],["二期","500 kg 独立验证通过后","扩大试点与渠道组织"],["三期","付费订单与回款达约定口径后","评估股权投入规模"],["四期","批量成本与一致性验证后","再议估值与作价（门槛全关为前提）"]];
+const LIBRARY=["回馈材料 01 · 投资模板-项目总述","回馈材料 02 · 投资模板-技术与产品","回馈材料 03 · 投资模板-市场与客户","回馈材料 04 · 投资模板-财务与预测","回馈材料 05 · 尽调清单-主体与团队","回馈材料 06 · 尽调清单-知识产权","回馈材料 07 · 尽调清单-生产与供应链","回馈材料 08 · 尽调清单-政策与合规","回馈材料 09 · 情况说明（待补事项登记为缺件）"];
+let extIndex=[
+ {src:"国家知识产权局专利检索",q:"视觉跟随 转运车 农业",link:"3-1",st:"已登记"},
+ {src:"企业信用信息公示系统",q:"无锡鼎君",link:"1-1 / 6-5",st:"已登记"},
+ {src:"农业农村部政策文件",q:"农机购置补贴 智能转运",link:"9-1 / 9-3",st:"待核实"}];
+const LINKS=[
+ ["官方与政策","农业农村部","https://www.moa.gov.cn"],["官方与政策","国家知识产权局","https://www.cnipa.gov.cn"],
+ ["企业信用","国家企业信用信息公示系统","https://www.gsxt.gov.cn"],["企业信用","中国裁判文书网","https://wenshu.court.gov.cn"],
+ ["学术与专利","中国知网","https://www.cnki.net"],["学术与专利","万方数据","https://www.wanfangdata.com.cn"],
+ ["学术与专利","Google Scholar","https://scholar.google.com"],["专利检索","Espacenet","https://worldwide.espacenet.com"],
+ ["行业参照","Burro（外部参照，不作为本项目事实）","https://burro.ai"],["政策补贴","农机购置补贴信息公开","https://www.moa.gov.cn"],
+ ["演示视频","公开演示视频候选（待项目方确认）","https://www.bilibili.com"],["标准规范","国家标准全文公开系统","https://openstd.samr.gov.cn"]];
+/* ---- 五步法数据 ---- */
+const Q24=["产品到底是什么、解决谁的什么问题？","500 kg 载荷是否经独立验证？","视觉跟随在遮挡/逆光/扬尘下失效模式是什么？","样机 11 台的去向与运行时长？","模型、数据、标注规范的权属链是否完整？","专利与非专利技术清单及可交付形式？","数据集的季节、作物、地域覆盖？","定型与统一测试由谁负责、何时完成？","统一经营主体何时设立、谁承担销售？","BOM 含税口径与供应商报价有效期？","4.25 万元目标成本的达成路径（Q15）？","200 台/年产能的人员与工时依据？","批量一致性与出厂检验标准？","客户付费意愿的最小证据是什么？","意向、试点、付费、验收如何区分？","价格带 8.00–9.50 万元的成交依据？","年有效作业日与净减人数的样本来源？","渠道 20 家经销与 8152 家服务中心的去重口径？","补贴资格与典型场景、鉴定、采购四者关系？","五年 600 台逐年拆分与回款口径？","完整五年财务模型何时补齐？","技术许可费/分成/作价的触发条件？","分期出资与协议先决条件如何写？","退出与回购机制是什么？"];
+let qState=Q24.map((q,i)=>({id:"Q"+(i+1),q,st:i<8?"已答":(i<13?"部分已答":"未答"),why:"立项判断的必答项：一问对一证据，拿不到证据标开放风险带进第五步。",now:i<8?"材料已定位，可回指抽取表。":"现有材料未载明或口径不一致。",min:"一份可回指原文的最小证据（报告/报价/记录/书面说明）。"}));
+const PACKS=["主体与团队包","技术与验证包","知识产权包","生产与供应链包","市场与客户包","财务现状包","预测与模型包","合作与治理包","政策合规包","访谈与现场包"];
+const CHAIN=[
+ {lane:"上游 UPSTREAM",name:"通用硬件",who:"RGB-D 相机、车载计算单元、履带底盘、电机/电驱、锂电池、结构件、电控及安全件",money:"向中游收零部件货款",conc:"通用件充分竞争、可替换性强",stuck:"小批量下定制底盘、相机与算力模块的议价与降本能力",basis:"表 8-1：100 台级目标成本 4.25 万元，较 6.2 万元降 31.5%",gold:false},
+ {lane:"上游 UPSTREAM",name:"技术与数据",who:"农业专用视觉模型、多目标数据集、标注规范、算法与开源组件",money:"开发费 / 许可费 / 销售分成 / 作价入股",conc:"稀缺、集中在两所团队；权属以软件、模型、数据、非专利技术为主",stuck:"权属可交付性与多季节场景数据积累",basis:"表 5-3、PDF 页 25–26、34；复现情景 90/340/814 万元",gold:true},
+ {lane:"中游 MIDSTREAM",name:"研发与定型",who:"信息所（视觉算法）、南京农机化所（整机结构、控制、总体方案）",money:"技术开发费（已实现 100＋20 万元）、未来技术许可费",conc:"科研主体，无统一经营主体承担定型与销售",stuck:"产品定型、统一测试、500 kg 独立验证",basis:"第 4、5、7 章表 7-1",gold:false},
+ {lane:"中游 MIDSTREAM",name:"制造与集成",who:"无锡鼎君（18 名员工、10 名研发；委托制造＋总装＋软件标定＋出厂检验）",money:"向渠道 / 运营主体收供货价、加工费",conc:"轻资产、未量产验证；200 台/年按约 4 名直接生产人员测算",stuck:"4.25 万元目标成本能否落地、批量一致性",basis:"PDF 页 29、41、45–46",gold:false},
+ {lane:"中游 MIDSTREAM",name:"渠道与运营",who:"深农及未来运营主体、县域授权经销（第二年拟 20 家）、区域农机社会化服务中心（8152 家）",money:"渠道销售差价、采购服务费、服务运营收益",conc:"分散；报告自认销售管理、供应链质量、售后管理是团队短板",stuck:"逐客户订单转化率、售后网络与去重口径",basis:"表 6-1、表 7-1、PDF 页 9、30、38",gold:true},
+ {lane:"下游 DOWNSTREAM",name:"客户",who:"种植企业 / 合作社、家庭农场、智慧农业示范园区（财政项目）、农事服务中心、海外果园",money:"付购机款、租赁费、服务费、财政项目资金",conc:"极度分散、价格敏感、投资回收期敏感",stuck:"年有效作业约 100 日且能稳定净减 2 人及以上",basis:"表 3-6、表 3-7、PDF 页 38–39",gold:false}];
+const MONEY=["客户付购机款 / 租赁费 / 服务费 / 财政项目资金 → 渠道与运营主体","渠道与运营主体按供货价、加工费付无锡鼎君 → 制造方付零部件供应商货款","技术方并行钱流：① 有偿技术开发费 120 万元（已实现）→ ② 技术许可费 / 销售分成 → ③ 远期知识产权作价入股（与整机钱流并行，不等于整机销售收入）","政府端补贴：中央财政最高 1000 元/台，按 9.5 万元参考价仅占 1.05%，几乎不改变钱流"];
+const PROFIT=[["通用零部件","零部件货款","否","充分竞争、可替换"],["整机制造","制造环节经营空间","弱","100 台、9.5 万元含税价下 415.7 万元 / 49.4%，未扣渠道、研发、技术使用、质保、售后、管理费用"],["有偿技术开发","一次性开发费","一次性","120 万元已实现，不等于可重复销售"],["技术授权 / 软件服务","许可费＋分成","远期、未验证","「10 亿元」需 10 万台×1 万元或 5 万台×2 万元，与五年 600 台差两个数量级"],["渠道与客户组织","差价 / 采购服务费 / 运营收益","相对较优","深农自带场景、政企与园区资源，是本次合作最可能挣到的钱"],["农业专用视觉资产","许可、分成、作价","相对最优","数据、人才、多季节验证比资金更难复制，但法律确权未完成"],["服务化运营","按有效日收费","弱","9.5 万元方案 120 日保本 108 日，利用率不足即亏损"]];
+const BARGAIN=[["通用零部件","否","否","会","0/3"],["整机制造 / 集成","否","否","会","0/3"],["农业专用视觉模型与场景数据","相对能","相对能","相对不会","相对最优（护城河未经确权与第三方验证）"],["渠道与客户组织（深农位置）","相对能","相对能","相对不会","相对最优"],["服务化运营","否","否","会","弱"]];
+const TERMS="视觉跟随|以视觉识别目标并跟随作业的控制方式，不等于全自动/无人化;亩次|作业量计量（次×亩），非作业面积;货值|货物价值口径，不等于收入、不等于回款;目标成本|希望做到的成本，非已实现成本;参考价|9.5 万元含税参考价，非正式报价;可成交价带|8.00–9.50 万元;制造经营空间|不含税收入减制造成本，未扣期间费用;免责句|引用数字须连同原文限定语一起引用;开放风险|拿不到证据的问题，不删除、带进第五步;议价权三问|对上游能否压价/对下游能否提价/同行会不会打价格战;技术壁垒|技术难度，不等于议价权;利润池|利润可能沉淀的环节;卡脖子单点|该层断了就交不了货的单点;钱沉淀|三问全优才可标注;作价入股|知识产权作价取得股权;许可费|技术授权使用费;销售分成|按销量计提的技术收益;委托制造|不新建厂房、委托加工总装;BOM|物料清单，须注含税口径;有效作业日|实际可作业天数，约 100 日量级;净减人数|稳定替代的人工数;现金兑现率|节工收益的现金实现比例（80%/60% 情景）;保本日|服务化方案盈亏平衡的有效日数;日收费|按有效日收取的服务费，建议 280–320 元;静态回收期|不考虑折现的回本年数;规模降本|产量上升带来的单台成本下降 C(Q);样机|11 台为样机，非订单;典型场景入选|不等于补贴资格/产品鉴定/政府采购;补贴资格|150 kg 未获补贴资格;产品鉴定|与补贴、采购分别判断;政府采购订单|四者分别判断之一;锚点回指|每句结论回指原始出处;限定语|价格、补贴、回本等表述的条件;引用三档|可直接引用/必须带限定语/不可当事实;交叉核对|同一事项多出处比对;口径冲突|同一事项不同数字并存;未载明|材料未写即写未载明，不推断补全;只搬砖|数字照抄、不重算、不换算、不合并;先决条件|协议签署/出资前须满足的门槛;Go/No-Go|五条门槛未全关不谈估值".split(";").map(s=>s.split("|"));
+const TRANSLATE=[
+ ["「49.4% 制造毛利率」","100 台、9.5 万含税价、4.25 万目标成本下的制造经营空间占比","尚需覆盖渠道、研发、技术使用、质保、售后及管理，不等同于深农实际收益或企业净利润"],
+ ["「五年 5700 万元」","五年 600 台 × 9.5 万元的装备销售货值","货值 ≠ 收入 ≠ 回款；逐年拆分未载明"],
+ ["「客户 1.61 年回本」","9.5 万 ÷ 5.89 万年净节工收益","含 80% 现金兑现率与年运行预算 5000 元假设；净减 1 人时为 6.84–10.00 年"],
+ ["「8000 万元 A 轮」","前期融资规划","不属于本阶段投入要求；不预设评估结论、不提作价区间"]];
+const DISCLAIMERS=["引用 1075 万元、49.4%、8000 万元等数字须连原文免责句一起引用。","报告第 11 章：完整五年财务模型仍待补充；不预设评估结论，亦不提出作价区间。","4.25 万元是目标成本而非已实现成本，实际以配置定型、供应商报价、工时核定为准。","外部竞争格局参照（Burro、全球市场规模等）不作为本项目事实，不并入项目测算。"];
+const EXTRACT_TOPICS=["主体与股权","团队与分工","技术指标","第三方检测","专利权属","模型与数据权属","BOM 与报价","产能与人员","客户与试点","价格带","财务现状","五年预测","单机回本","服务化保本","补贴政策","合作与治理"];
+let extracts=[];for(let i=0;i<67;i++){const t=EXTRACT_TOPICS[i%16];extracts.push({id:"E-"+(i+1),batch:"第 "+(1+Math.floor(i/14))+" 批",topic:t,txt:t+"抽取记录（演示）：数字照抄原文，未写写「未载明」。",q:"Q"+(1+i%24),src:"回馈材料 "+String(1+i%9).padStart(2,"0")});}
+const CROSS=[["股权结构多出处","已自洽澄清"],["客户订单口径","明确不一致"],["财务收入与回款","缺失空白"],["IP 权属链","明确不一致"],["诉讼与处罚","已自洽澄清"],["价格口径","明确不一致"],["成本口径","明确不一致"],["销量路径","缺失空白"],["补贴资格","明确不一致"],["样机与订单","已自洽澄清"],["亩次口径","已自洽澄清"],["产能人员","缺失空白"],["渠道数量","明确不一致"],["回本情景","已自洽澄清"],["服务化保本","明确不一致"],["技术开发费","已自洽澄清"],["融资口径","明确不一致"],["五年模型","缺失空白"]];
+let cross=CROSS.map((c,i)=>({id:"C"+(i+1),topic:c[0],st:c[1],note:c[1]==="已自洽澄清"?"多出处一致，可引用（带限定语）。":(c[1]==="缺失空白"?"材料未载明，单列缺失，不推断补全。":"多口径并存，转口径冲突台统一。")}));
+const OPPOSE=["权属未确权，买的到底是什么？","500 kg 未独立验证，产品成立吗？","目标成本未落地，利润是算出来的？","无统一经营主体，谁对客户负责？","五年模型缺失，凭什么谈估值？","样机非订单，付费意愿在哪？","有效日不足 100 日怎么办？","净减 1 人时回本 6.84–10 年，客户买吗？","制造环节 0/3 议价权，建厂即押最弱环节？","补贴仅 1.05%，政策红利在哪？","渠道短板自认，深农补得上吗？","数据多季节积累要多久？","竞品价格战如何应对？","售后网络成本谁承担？","许可分成与作价如何避免双重付费？","退出路径是否真实存在？"];
+let oppose=OPPOSE.map((t,i)=>({id:"F"+(i+1),t,lv:i<6?"致命":(i<12?"重要":"需补证"),min:"推翻我所需的最小证据：一份可回指原文的核定材料（报告/报价/订单/确权文件）。"}));
+let gates=[
+ {id:"G1",t:"技术权属确权与可交付清单签署",on:false},
+ {id:"G2",t:"500 kg 载荷独立验证通过",on:false},
+ {id:"G3",t:"BOM 含税报价与目标成本达成路径核定",on:false},
+ {id:"G4",t:"客户付费试点与回款口径验证",on:false},
+ {id:"G5",t:"统一经营主体与治理/先决条件落纸",on:false}];
+const REDLINES=["价格非正式报价（9.5 万为参考价）","150 kg 未获补贴资格","11 台为样机非订单","4710 亩次非面积","不提全自动 / 无人化","鱼尾换行用正式技术名称","补贴最高 1000 元/台须带条件","回本年限须带兑现率与净减人数","目标成本不得写成已实现成本","49.4% 须连免责句","8000 万 A 轮非本阶段投入","货值不得写成收入","技术壁垒不得写成议价权","典型场景≠补贴≠鉴定≠采购","外部参照不作为本项目事实","无锚点不进片（每句回指出处）"];
+/* ---- 测算状态 ---- */
+let calc={I0:600,P:8.5,vat:13,fee:25,tax:25,b1Price:9.5,b1Save:5.89,b2Fee:300,b2Days:120,b3Q:100,scenario:"基准",b1coef:1};
+const ALPHA=Math.log(6.2/4.25)/Math.log(100), SALES=[100,110,120,130,140];
+const costQ=q=>6.2*Math.pow(q,-ALPHA);
+function calcA(){let cum=-calc.I0,rows=[],payback=null;
+ SALES.forEach((Q,i)=>{const rev=Q*calc.P/(1+calc.vat/100),mc=Q*costQ(Q),fee=rev*calc.fee/100,pre=rev-mc-fee,net=pre*(1-calc.tax/100);
+  const prev=cum;cum+=net;if(payback===null&&prev<0&&cum>=0)payback=i+(-prev)/net;
+  rows.push({y:i+1,Q,C:costQ(Q),rev,mc,fee,total:mc+fee,net,cum});});
+ return{rows,payback,totalNet:rows.reduce((s,r)=>s+r.net,0)};}
+/* ============ 导航（7 组 28 页） ============ */
+const GROUPS=[
+ ["项目工作区",[["overview","项目总览"],["video","产品介绍 · 视频与产品档案"]]],
+ ["清单与资料",[["list1","研判清单 V1.0",63],["list2","补充问题 V2.0",58],["division","双方分工与公开研究"],["visits","访谈与现场考察",5],["written","重点问题书面说明",40],["library","资料库文件夹",9],["extindex","外部索引登记"],["links","外链中心",12]]],
+ ["协同作业",[["reqs","协同需求与响应",6],["todo","我的待办"],["audit","资料审核与校验",6],["dun","催办与逾期预警",8]]],
+ ["五步法投资梳理",[["f5","五步法总览"],["f1","① 提问与尽调清单",24],["f2","② 产业链与议价权",6],["f3","③ 解码层术语",40],["f4","④ 抽取与交叉核对",18],["f5b","⑤ 反方与 Go/No-Go",5],["translator","投资部翻译器"],["chainmap","产业链地图（独立）"]]],
+ ["分析与研判",[["conflicts","口径冲突核对",15],["risks","风险台账",16],["conclusion","研判结论 / 立项建议书",13]]],
+ ["交付",[["delivery","研究交付与留痕"],["exports","导出中心",9]]],
+ ["经济测算",[["calc","投资测算 · 双层模型"]]]];
+let cur="overview",history=[],collapsed={},role="我司 · 深农投资部";
+function renderNav(){$("#sidebar").innerHTML=GROUPS.map(([g,pages],gi)=>
+ `<div class="grp"><button onclick="toggleGrp(${gi})" aria-expanded="${!collapsed[gi]}">${g}<span>${collapsed[gi]?"▸":"▾"}</span></button>
+ ${collapsed[gi]?"":pages.map(p=>`<button class="navitem ${cur===p[0]?"on":""}" onclick="go('${p[0]}')"><span>${p[1]}</span>${p[2]?`<span class="badge">${p[0]==="risks"?risks.length:p[2]}</span>`:""}</button>`).join("")}</div>`).join("")
+ +`<div class="notice blue small" style="margin:12px 4px">纪律：数字照抄不重算 · 未写写「未载明」 · 货值≠收入 · 技术壁垒≠议价权 · 门槛未关不谈估值</div>`;
+ $("#quickMenu").innerHTML=GROUPS.map(([g,pages])=>`<h4>${g}</h4>`+pages.map(p=>`<button onclick="go('${p[0]}');$('#quickMenu').classList.remove('open')">${p[1]}</button>`).join("")).join("");}
+function toggleGrp(i){collapsed[i]=!collapsed[i];renderNav();}
+function go(p,anchor){if(p!==cur)history.push(cur);cur=p;renderNav();render();
+ $("#sidebar").classList.remove("open");window.scrollTo({top:0});
+ if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl");}},60);}
+function goBack(){const p=history.pop();if(p){cur=p;renderNav();render();window.scrollTo({top:0});}else toast("已在起始页");}
+function head(t,sub,actions){return `<h1>${t}</h1><p class="sub">${sub}</p>${actions?`<div class="row">${actions}</div>`:""}`;}
+function gateBanner(){const s=stats(),g=gates.filter(x=>x.on).length;
+ return `<div class="notice ${s.pct>=80?"green":"red"}"><b>A 类齐备度闸门：${s.aOk}/${s.aTotal} = ${s.pct}%</b>（闸门 80%）${s.pct>=80?"，已过闸门。":"，低于闸门——立项建议书尚不具备齐备条件。"}
+ <span style="margin-left:10px"><b>Go/No-Go 门槛 ${g}/5</b>${g===5?"，五项已全部满足，可进入估值谈判。":"，门槛未关不谈估值。"}</span>
+ <div class="bar" style="margin-top:8px"><i style="width:${s.pct}%"></i><span class="gate" style="left:80%"></span></div>
+ <div class="small mut">红线为 80% 闸门 · 待补缺件 ${s.gap} 条</div></div>`;}
+function itemRow(it){return `<tr id="item-${it.id}"><td><b>${it.id}</b></td><td>${esc(it.name)}${it.map?`<div class="small mut">对应问题：${it.map}</div>`:""}</td>
+ <td><span class="chip ${it.pri==="A"?"a":"grey"}">${it.pri} 类</span></td><td>${esc(it.owner.replace("项目方 · ","").replace("合作企业 · ","").replace("我司 · ",""))}</td>
+ <td><select aria-label="${it.id} 提供情况" onchange="setStatus('${it.id}',this.value)">${STATUSES.map(s=>`<option ${s===it.status?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><button class="btn sm" onclick="uploadItem('${it.id}')">按编号上传</button> <button class="btn sm" onclick="openReq('${it.id} ${esc(it.name)}')">发需求</button></td></tr>`;}
+function setStatus(id,v){const it=items.find(i=>i.id===id);it.status=v;buildDuns();log("回填提供情况",id+" "+it.name,v);toast(id+" 已更新为「"+v+"」，A 类齐备度 "+stats().pct+"%");render();}
+function uploadItem(id){const it=items.find(i=>i.id===id);it.status="审核中";
+ auditQ.unshift({id:"AUD-"+String(auditQ.length+1).padStart(2,"0"),item:id,file:id+" "+it.name+".pdf",ver:"v1",from:role,checks:[1,0,0,1,1]});
+ log("按编号上传",id+" "+it.name,"进入审核队列");toast("已按「"+id+" "+it.name+".pdf」命名进入审核队列");render();}
+function openReq(item,desc){$("#reqItem").value=item||"";$("#reqDesc").value=desc||"请按编号补交，金额注明含税口径，预测附假设与来源。";$("#reqModal").classList.add("open");}
+function closeModal(){$("#reqModal").classList.remove("open");}
+function submitReq(){const item=$("#reqItem").value.trim();if(!item){toast("请填写关联条目");return;}
+ reqs.unshift({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item,owner:$("#reqOwner").value,status:"待补交",round:1,due:$("#reqDue").value,tl:[[new Date().toISOString().slice(5,10)+" "+role+" 发起",$("#reqDesc").value]]});
+ log("发起资料需求",item,"责任方 "+$("#reqOwner").value);closeModal();toast("需求已发起并写入留痕");go("reqs");}
+function globalSearch(){const q=$("#gsearch").value.trim();if(!q){toast("请输入检索词");return;}
+ const it=items.find(i=>i.id.toLowerCase()===q.toLowerCase()||i.name.includes(q));
+ if(it){go(it.list==="V1.0"?"list1":"list2","item-"+it.id);return;}
+ const qq=qState.find(x=>x.id.toLowerCase()===q.toLowerCase()||x.q.includes(q));
+ if(qq){go("f1","q-"+qq.id);return;}
+ const tm=TERMS.find(t=>t[0].includes(q));if(tm){go("f3");setTimeout(()=>{const el=$("#termSearch");if(el){el.value=q;filterTerms();}},60);return;}
+ toast("未找到「"+q+"」：可检索清单编号、条目名称、Q 编号或术语");}
+$("#gsearch").addEventListener("keydown",e=>{if(e.key==="Enter")globalSearch();});
+$("#quickBtn").addEventListener("click",e=>{e.stopPropagation();$("#quickMenu").classList.toggle("open");});
+document.addEventListener("click",e=>{if(!e.target.closest(".quick"))$("#quickMenu").classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#quickMenu").classList.remove("open");closeModal();}});
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#roleSel").addEventListener("change",e=>{role=e.target.value;log("切换角色视角",role,"待办视图已过滤");toast("当前视角："+role);if(cur==="todo")render();});
+window.addEventListener("scroll",()=>{$("#topBtn").style.display=window.scrollY>600?"block":"none";});
+/* ============ 页面渲染 ============ */
+let f1Filter="全部",listFilter="全部",listQ="",modTab="S",writtenSrc="全部",confTab="全部",crossFilter="全部",chainSel=1,chainView="结构总览",chainZoom=100,videoSrc="";
+const PAGES={};
+PAGES.overview=()=>{const s=stats();return head("项目总览","视觉跟随智能转运车科技成果产业化合作可行性研判 · 深农投资部主导，项目方为中国农业科学院农业信息研究所、农业农村部南京农业机械化研究所及创新团队，合作企业为无锡鼎君。首页只看关键数。",
+ `<button class="btn pri" onclick="go('list1')">进入研判清单 V1.0</button><button class="btn" onclick="go('written')">重点问题书面说明</button><button class="btn" onclick="go('f5')">五步法总览</button><button class="btn" onclick="openReq('')">发起资料需求</button>`)
+ +`<div class="cards">
+ <div class="card"><div class="n">121</div><div class="t">清单条目（V1.0 63 + V2.0 58）</div></div>
+ <div class="card ${s.pct>=80?"ok":"warn"}"><div class="n">${s.pct}%</div><div class="t">A 类齐备度 ${s.aOk}/${s.aTotal}（闸门 80%）</div></div>
+ <div class="card warn"><div class="n">${s.gap}</div><div class="t">待补缺件（条）</div></div>
+ <div class="card"><div class="n">15 / 16</div><div class="t">口径冲突组 / 风险台账项</div></div>
+ <div class="card"><div class="n">${gates.filter(g=>g.on).length}/5</div><div class="t">Go/No-Go 门槛已关</div></div>
+ <div class="card"><div class="n">85</div><div class="t">资料文件挂接项 · 回馈材料 9 份</div></div></div>`
+ +gateBanner()
+ +`<h2>章节进度（V1.0 九章 54 项 + 第十章 9 条 = 63 项）</h2><div class="grid3">${CH.map((c,ci)=>{const arr=items.filter(i=>i.grp===c[0]);const ok=arr.filter(i=>OK.has(i.status)).length;
+   return `<div class="card"><b>${c[0]}</b><div class="bar" style="margin:8px 0"><i style="width:${Math.round(ok/arr.length*100)}%"></i></div><span class="mut small">已满足 ${ok}/${arr.length}</span></div>`;}).join("")}</div>
+ <h2>项目方回馈材料（9 份）</h2><div class="panel">${LIBRARY.map((f,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>${f}</span><button class="btn sm" onclick="go('library')">在资料库中查看</button></div>`).join("")}</div>
+ <div class="notice blue">三层定位：资料容器（121 项按编号内嵌/上传/回填）→ 决策链（要问什么 → 钱在哪 → 读得懂 → 只搬砖 → 攻击自己）→ 可审计交接（每句回指出处，过程留痕、可导出）。演示数据与真实研判口径分别标注；清单条目名称中文档未全列者为演示条目，数字与口径照抄文档。</div>`;};
+PAGES.video=()=>head("产品介绍 · 视频与产品档案","翻译器成片规格：3 分 03 秒（182.5 秒）、37 句旁白、5 张章节卡、深海军蓝 HUD；每一句回指原始出处，无锚点不进片。视频位待指定视频文件（已知限制 P0）。")
+ +`<div class="panel"><h3 style="margin-top:0">视频源设置</h3><div class="row"><input id="vsrc" type="text" placeholder="粘贴 mp4 地址后应用" style="flex:1;min-width:220px" value="${esc(videoSrc)}"><button class="btn pri" onclick="applyVideo()">应用视频源</button><button class="btn" onclick="go('translator')">看翻译器脚本与红线</button></div>
+ ${videoSrc?`<video controls style="width:100%;max-height:420px;background:#0b1e3f;border-radius:10px" src="${esc(videoSrc)}"></video>`:`<div style="background:#0b1e3f;color:#cfe2ff;border-radius:10px;padding:44px 18px;text-align:center">产品介绍视频位<br><span class="small">待项目方提供视频文件后应用 · 挂接条目 1-1 / 2-2 / 2-5</span></div>`}</div>
+ <h2>产品档案与阶段性指标（带限定语）</h2><div class="tbl"><table><tr><th>项</th><th>口径</th><th>限定语</th></tr>
+ ${[["产品","视觉跟随智能转运车","不提全自动 / 无人化"],["样机","11 台","样机非订单"],["载荷","500 kg","独立验证待补（G2）"],["价格","9.5 万元含税参考价","非正式报价；可成交带 8.00–9.50 万元"],["成本","单台 6.20 万 → 100 台级目标 4.25 万","目标成本非已实现成本"],["补贴","中央财政最高 1000 元/台","150 kg 未获补贴资格"],["作业量","4710 亩次","亩次非面积"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
+ <h2>公开演示视频候选</h2><div class="panel">${LINKS.filter(l=>l[0]==="演示视频").map(l=>`<a href="${l[2]}" target="_blank" rel="noopener noreferrer">${l[1]} ↗</a>`).join("")}<p class="mut small">外部参照不作为本项目事实；候选链接须经项目方确认后方可作为演示材料。</p></div>`;
+function applyVideo(){videoSrc=$("#vsrc").value.trim();log("设置视频源","产品介绍视频位",videoSrc?"已应用":"已清空");render();}
+function listTools(){return `<div class="row"><input type="text" placeholder="按编号 / 名称搜索" value="${esc(listQ)}" oninput="listQ=this.value;renderListBody()" style="min-width:200px">
+ ${["全部","A 类","待补","替代方式"].map(f=>`<button class="btn sm ${listFilter===f?"pri":""}" onclick="listFilter='${f}';render()">${f}</button>`).join("")}
+ <span class="mut small">改「提供情况」即联动重算 A 类齐备度与缺件数</span></div><div id="listBody"></div>`;}
+function filteredItems(list){return items.filter(i=>i.list===list)
+ .filter(i=>!listQ||i.id.includes(listQ)||i.name.includes(listQ))
+ .filter(i=>listFilter==="全部"||(listFilter==="A 类"&&i.pri==="A")||(listFilter==="待补"&&!OK.has(i.status))||(listFilter==="替代方式"&&["书面说明替代","访谈替代","公开代取"].includes(i.status)));}
+PAGES.list1=()=>head("投资研判资料需求清单 V1.0","9 章 63 项 + 第十章 9 条重点书面问题。A = 立项建议书必需，B = 补充参考。电子版按编号命名，如「2-3 第三方检测报告.pdf」。")+gateBanner()+listTools();
+PAGES.list2=()=>head("补充问题及资料清单 V2.0","四模块 58 项：战略 S（19）、产品 P（11）、商业化 C（15）、投资 I（13）；与第十章 9 条合并构成 40 条重点问题书面说明。")
+ +`<div class="row">${MOD.map(m=>`<button class="btn sm ${modTab===m[0]?"pri":""}" onclick="modTab='${m[0]}';render()">${m[0]} ${m[1]}</button>`).join("")}</div>`+listTools();
+function renderListBody(){const el=$("#listBody");if(!el)return;
+ if(cur==="list1"){el.innerHTML=CH.map(c=>{const arr=filteredItems("V1.0").filter(i=>i.grp===c[0]);if(!arr.length)return"";
+  return `<details class="fold" open><summary>${c[0]}（${arr.length} 项）</summary><div class="in"><div class="tbl"><table><tr><th>编号</th><th>资料名称</th><th>优先级</th><th>责任方</th><th>提供情况</th><th>操作</th></tr>${arr.map(itemRow).join("")}</table></div>
+  <p class="mut small">内容要求：${arr[0].req}</p></div></details>`;}).join("")||'<div class="notice">无匹配条目。</div>';}
+ else{const arr=filteredItems("V2.0").filter(i=>i.id.startsWith(modTab+"-"));
+  el.innerHTML=`<div class="notice blue small">问题—资料映射：每条资料回链本模块分析问题编号；回填后点亮已到位计数。当前模块已满足 ${arr.filter(i=>OK.has(i.status)).length}/${arr.length}。</div>
+  <div class="tbl"><table><tr><th>编号</th><th>资料名称</th><th>优先级</th><th>责任方</th><th>提供情况</th><th>操作</th></tr>${arr.map(itemRow).join("")}</table></div>`;}}
+PAGES.division=()=>head("双方工作分工与公开研究索引","我司自研部分与项目方独有资料分栏；公开信息由我司检索并交叉核实（公开代取）。")
+ +`<div class="grid2"><div class="panel"><h3 style="margin-top:0">我司 · 深农投资部自研</h3>${["产业链与议价权分析","市场与竞品公开研究","政策与补贴核查","客户访谈与试点组织","财务模型复核","口径冲突与风险台账","立项建议书","成果移交与留痕"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div>
+ <div class="panel"><h3 style="margin-top:0">项目方 / 合作企业独有资料</h3>${["技术权属与可交付清单","500 kg 独立验证记录","BOM 含税报价（鼎君）","产能与工时核定（鼎君）","五年财务模型","客户订单与回款证明","定型与统一测试计划","补贴资格证明"].map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)">${x}</div>`).join("")}</div></div>
+ <div class="row"><button class="btn" onclick="go('extindex')">外部索引登记</button><button class="btn" onclick="go('library')">资料库文件夹</button><button class="btn" onclick="go('links')">外链中心</button></div>`;
+PAGES.visits=()=>head("访谈与现场考察","5 张事项卡、3 条排期日志；结论回填自动回写相关清单条目的提供情况（访谈替代）。",
+ `<button class="btn pri" onclick="addVisit()">新增访谈事项</button>`)
+ +visits.map((v,i)=>`<div class="panel"><div class="row" style="justify-content:space-between;margin:0"><b>${esc(v.t)}</b><span class="chip ${v.st==="已完成"?"g":"a"}">${v.st}</span></div>
+ <p class="mut small">对象：${v.who} · 时间：${v.when} · 关联条目：${v.link}</p>
+ ${v.concl?`<div class="notice green small">结论：${esc(v.concl)}</div>`:`<div class="row"><input id="vc-${i}" type="text" placeholder="填写访谈结论后回填" style="flex:1;min-width:200px"><button class="btn sm pri" onclick="fillVisit(${i})">结论回填</button></div>`}</div>`).join("")
+ +`<h2>排期日志</h2><div class="timeline">${visitLog.map(l=>`<div><b>${l[0]}</b> ${l[1]}<div class="mut small">${l[2]}</div></div>`).join("")}</div>`;
+function addVisit(){visits.unshift({t:"新增访谈事项（待编辑主题）",who:role,when:"待排期",st:"待排期",link:"—",concl:""});log("新增访谈事项","访谈与现场考察","事项卡 +1");render();}
+function fillVisit(i){const v=$("#vc-"+i).value.trim();if(!v){toast("请先填写结论");return;}
+ visits[i].concl=v;visits[i].st="已完成";visitLog.unshift(["今日",visits[i].t+" 结论回填",v]);
+ log("访谈结论回填",visits[i].t,v);toast("结论已回填，关联条目可按「访谈替代」判定");render();}
+PAGES.written=()=>head("重点问题书面说明工作台","40 条 = 第十章 9 条 + V2.0 四模块 31 条分析问题。第十章第 3 / 6 / 7 条回复正文仍缺（已知限制 P0）。")
+ +`<div class="row">${["全部","V1.0 第十章","V2.0 分析问题","未回复"].map(f=>`<button class="btn sm ${writtenSrc===f?"pri":""}" onclick="writtenSrc='${f}';render()">${f}</button>`).join("")}
+ <span class="mut small">已回复 ${written.filter(w=>w.reply).length}/40</span></div>`
+ +written.filter(w=>writtenSrc==="全部"||w.src===writtenSrc||(writtenSrc==="未回复"&&!w.reply)).map((w,i)=>`
+ <details class="fold"><summary>${w.id} · ${esc(w.q)} <span class="chip grey">${w.src}</span> ${w.reply?'<span class="chip g">已回复</span>':'<span class="chip r">未回复</span>'} ${w.impact?'<span class="chip a">影响立项判断</span>':""}</summary>
+ <div class="in">${w.reply?`<p>${esc(w.reply)}</p>`:`<div class="row"><input id="wr-${w.id}" type="text" placeholder="填写书面回复" style="flex:1;min-width:200px"><button class="btn sm pri" onclick="replyWritten('${w.id}')">提交回复</button></div>`}
+ <div class="row"><button class="btn sm" onclick="openReq('${w.id} ${esc(w.q)}')">转资料需求</button><button class="btn sm" onclick="go('library')">查来源材料</button></div></div></details>`).join("");
+function replyWritten(id){const v=$("#wr-"+id).value.trim();if(!v){toast("请填写回复");return;}
+ written.find(w=>w.id===id).reply=v;log("书面说明回复",id,v);toast(id+" 回复已登记");render();}
+PAGES.library=()=>head("资料库文件夹","9 份回馈材料按投资模板 / 尽调清单两类文件夹归档；85 项文件→条目挂接；情况说明待补事项登记为缺件。",
+ `<button class="btn" onclick="go('dun')">按缺件批量催办</button><button class="btn" onclick="go('exports')">导出目录</button>`)
+ +`<div class="grid2">${LIBRARY.map((f,i)=>`<div class="card"><b>${f}</b><p class="mut small">覆盖条目（演示挂接）：${items.filter((_,k)=>k%9===i).slice(0,6).map(x=>x.id).join("、")} 等 · 挂接 ${9+(i%3)} 项</p>
+ <button class="btn sm" onclick="toast('已定位到该文件夹的覆盖条目（演示）')">查看覆盖条目</button></div>`).join("")}</div>
+ <div class="notice">情况说明中的待补事项已登记为缺件并进入催办与风险台账；缺件共 ${stats().gap} 条。</div>`;
+PAGES.extindex=()=>head("外部索引登记","登记检索式 / 来源 / 回链条目；不入库亦可纳入统一管理。检索式可一键带到外链中心。")
+ +`<div class="panel"><h3 style="margin-top:0">新增登记</h3><div class="row">
+ <input id="ei-src" type="text" placeholder="来源（如：专利检索）"><input id="ei-q" type="text" placeholder="检索式" style="flex:1;min-width:160px"><input id="ei-link" type="text" placeholder="回链条目（如 3-1）">
+ <button class="btn pri" onclick="addExt()">登记索引</button></div></div>
+ <div class="tbl"><table><tr><th>来源</th><th>检索式</th><th>回链条目</th><th>状态</th><th>操作</th></tr>
+ ${extIndex.map(e=>`<tr><td>${esc(e.src)}</td><td>${esc(e.q)}</td><td>${esc(e.link)}</td><td><span class="chip a">${e.st}</span></td><td><button class="btn sm" onclick="go('links')">去外链中心核查</button></td></tr>`).join("")}</table></div>`;
+function addExt(){const src=$("#ei-src").value.trim(),q=$("#ei-q").value.trim();if(!src||!q){toast("请填写来源与检索式");return;}
+ extIndex.unshift({src,q,link:$("#ei-link").value.trim()||"—",st:"待核实"});log("登记外部索引",src,q);toast("索引已登记");render();}
+PAGES.links=()=>head("外链中心","官方站点 / 专利 / 企业信用 / 政策 / 学术库 / 演示视频直达，新窗口打开。检索结果以索引形式登记回链条目；外部参照不作为本项目事实。")
+ +`<div class="grid3">${LINKS.map(l=>`<div class="card"><span class="chip">${l[0]}</span><p><a href="${l[2]}" target="_blank" rel="noopener noreferrer"><b>${l[1]} ↗</b></a></p><p class="mut small">${l[2]}</p>
+ <button class="btn sm" onclick="go('extindex')">登记检索结果</button></div>`).join("")}</div>
+ <p class="mut small">注：文档基线含 72 条真实外链，本页为分类入口演示；生产化时按同一编号体系补全。</p>`;
+PAGES.reqs=()=>head("多方协同 · 需求与响应","6 张需求单、多轮往返：发起 → 补交 → 退回补充 → 再补交 → 确认闭环；状态变更写入全周期留痕，与催办单互通。",
+ `<button class="btn pri" onclick="openReq('')">发起新需求</button><button class="btn" onclick="go('dun')">查看催办单</button>`)
+ +reqs.map((r,i)=>`<details class="fold" ${i===0?"open":""}><summary>${r.id} · ${esc(r.item)} <span class="chip ${r.status==="已闭环"?"g":r.status==="审核中"?"a":"r"}">${r.status}</span> <span class="mut small">第 ${r.round} 轮 · ${r.owner} · 截止 ${r.due}</span></summary>
+ <div class="in"><div class="timeline">${r.tl.map(t=>`<div><b>${esc(t[0])}</b><div class="mut">${esc(t[1])}</div></div>`).join("")}</div>
+ ${r.status!=="已闭环"?`<div class="row"><input id="rq-${i}" type="text" placeholder="填写补交说明 / 退回原因" style="flex:1;min-width:200px">
+ <button class="btn sm pri" onclick="reqAct(${i},'补交')">持续补交</button><button class="btn sm danger" onclick="reqAct(${i},'退回')">退回补充</button><button class="btn sm" onclick="reqAct(${i},'闭环')">确认闭环</button></div>`:'<div class="notice green small">已闭环，版本链与留痕保留。</div>'}
+ </div></details>`).join("");
+function reqAct(i,act){const v=$("#rq-"+i).value.trim()||(act==="闭环"?"确认资料齐备，闭环。":act==="退回"?"请按口径要求补充。":"已补交，请审核。");
+ const r=reqs[i];r.tl.push(["今日 "+role+" "+act,v]);
+ if(act==="退回"){r.status="待补交";r.round++;}
+ if(act==="补交")r.status="审核中";
+ if(act==="闭环")r.status="已闭环";
+ log("需求"+act,r.id+" "+r.item,v);toast(r.id+" 已"+act);render();}
+PAGES.todo=()=>{const mine={
+ "我司 · 深农投资部":[["审核待审资料 "+auditQ.length+" 项","audit"],["处理口径冲突 "+conflicts.filter(c=>c.st!=="已澄清").length+" 组","conflicts"],["催办逾期单 "+duns.filter(d=>d.over>0).length+" 张","dun"],["维护风险台账 "+risks.length+" 项","risks"]],
+ "项目方 · 两所团队":reqs.filter(r=>r.owner.includes("两所")&&r.status!=="已闭环").map(r=>[r.id+" "+r.item+"（"+r.status+"）","reqs"]).concat([["书面说明未回复 "+written.filter(w=>!w.reply).length+" 条","written"]]),
+ "合作企业 · 无锡鼎君":reqs.filter(r=>r.owner.includes("鼎君")&&r.status!=="已闭环").map(r=>[r.id+" "+r.item+"（"+r.status+"）","reqs"]).concat([["BOM 含税报价更新","list1"],["工厂考察确认","visits"]]),
+ "外部研究 / 顾问":[["补贴资格核查（REQ-06）","reqs"],["外部索引待核实 "+extIndex.filter(e=>e.st==="待核实").length+" 条","extindex"],["竞品参照核查（不作为本项目事实）","links"]]};
+ return head("我的待办","按顶栏当前角色过滤；角色切换不改变数据，只改变待办视图与需求发起方标识。本期无账号与鉴权，角色为演示态切换。")
+ +`<div class="notice blue">当前视角：<b>${role}</b>（在顶栏切换角色）</div>`
+ +(mine[role]||[]).map(t=>`<div class="panel row" style="justify-content:space-between"><span>${esc(t[0])}</span><button class="btn sm pri" onclick="go('${t[1]}')">去处理</button></div>`).join("")
+ +`<h2>职责矩阵</h2><div class="tbl"><table><tr><th>角色</th><th>在系统里做什么</th></tr>
+ ${[["我司 · 深农投资部","发起需求、审核校验、口径冲突与风险台账、立项建议书、成果移交"],["项目方 · 两所团队","按编号补交、书面说明、访谈与考察、澄清技术权属"],["合作企业 · 无锡鼎君","BOM / 委托制造报价 / 产能与财务资料，响应退回补充"],["外部研究 / 顾问","外部索引、公开参照、口径核对"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div>`;};
+PAGES.audit=()=>head("资料审核与校验工作台","待审队列按 5 条规则逐项校验；通过 / 退回均留痕，同条目保留版本链。",
+ `<button class="btn" onclick="batchAudit()">批量校验</button><button class="btn" onclick="go('exports')">导出校验清单</button>`)
+ +`<div class="panel"><b>5 条校验规则：</b>${AUDIT_RULES.map((r,i)=>`<div>${i+1}. ${r}</div>`).join("")}</div>`
+ +(auditQ.length?auditQ.map((a,i)=>`<div class="panel"><div class="row" style="justify-content:space-between;margin:0"><b>${a.id} · ${esc(a.file)}</b><span class="chip grey">${a.ver} · 来自 ${esc(a.from)}</span></div>
+ <div class="row">${AUDIT_RULES.map((r,k)=>`<label class="small" style="display:inline-flex;gap:4px;align-items:center;min-height:36px"><input type="checkbox" ${a.checks[k]?"checked":""} onchange="auditQ[${i}].checks[k]=this.checked?1:0" style="width:18px;height:18px">规则${k+1}</label>`).join("")}</div>
+ <div class="row"><button class="btn sm pri" onclick="auditAct(${i},true)">通过（回写已提供 / 已核）</button><button class="btn sm danger" onclick="auditAct(${i},false)">退回补充</button>
+ <span class="mut small">${a.checks.every(c=>c)?"5 条规则全过":"尚有规则未过，通过前请确认"}</span></div></div>`).join("")
+ :'<div class="notice green">审核队列已清空。</div>');
+function auditAct(i,pass){const a=auditQ[i];const it=items.find(x=>x.id===a.item);
+ if(it)it.status=pass?"已提供 / 已核":"已提供·待补";
+ auditQ.splice(i,1);buildDuns();log(pass?"审核通过":"审核退回",a.file,pass?"条目回写已提供 / 已核":"退回补充，需求同步");
+ toast(a.file+(pass?" 已通过，A 类齐备度 "+stats().pct+"%":" 已退回补充"));render();}
+function batchAudit(){auditQ.forEach(a=>{a.checks=a.checks.map(()=>1);});log("批量校验","审核队列","5 条规则逐项标记");toast("已批量标记校验项，请逐项确认后通过/退回");render();}
+PAGES.dun=()=>{const s=stats();return head("催办与逾期预警","A 类缺件与「已提供·待补」自动生成催办单，按责任方 / 截止日 / 逾期天数分色。")
+ +gateBanner()
+ +`<div class="row"><button class="btn pri" onclick="genDun()">批量生成催办并回写协同需求</button><button class="btn" onclick="go('exports')">导出催办单</button>
+ <span class="mut small">缺件 ${s.gap} 条 · 催办单 ${duns.length} 张 · 逾期 ${duns.filter(d=>d.over>0).length} 张</span></div>
+ <div class="tbl"><table><tr><th>催办单</th><th>责任方</th><th>缺件数</th><th>其中 A 类</th><th>截止日</th><th>逾期</th><th>状态</th><th>条目</th></tr>
+ ${duns.map(d=>`<tr><td><b>${d.id}</b></td><td>${d.owner}</td><td>${d.count}</td><td>${d.aCount}</td><td>${d.due}</td>
+ <td>${d.over?`<span class="chip r">逾期 ${d.over} 天</span>`:'<span class="chip g">未逾期</span>'}</td><td>${d.st}</td>
+ <td class="small">${d.items.slice(0,8).join("、")}${d.items.length>8?" 等":""}</td></tr>`).join("")}</table></div>`;};
+function genDun(){buildDuns();duns.forEach(d=>{if(!reqs.some(r=>r.item.includes(d.id)))
+ reqs.push({id:"REQ-"+String(reqs.length+1).padStart(2,"0"),item:d.id+" 缺件催办（"+d.count+" 条）",owner:d.owner,status:"待补交",round:1,due:d.due,tl:[["今日 "+role+" 批量生成","按缺件清单催办，条目："+d.items.slice(0,10).join("、")]]});});
+ log("批量生成催办","催办单 "+duns.length+" 张","已回写协同需求");toast("催办单已生成并回写协同需求");render();}
+PAGES.f5=()=>head("五步法投资梳理 · 总览","不是让 AI 写一份行业报告，而是把陌生行业拆成可验证的问题、可定位的事实、可证伪的结论。底稿为可研报告完整版（2026 年 12 月版），梳理日期 2026-12-10。")
+ +`<div class="grid3">${[["① 定「要问什么」","提问清单 24 问、尽调清单 10 类资料包","一问对一证据；拿不到证据标开放风险","f1"],
+ ["② 定「钱在哪」","产业链地图、钱流、利润池、议价权三问","三问全优才标「钱沉淀」；技术壁垒≠议价权","f2"],
+ ["③ 装「解码层」","40 个术语、4 段逐句翻译","只解码不评价；免责句单独拎出；货值≠收入","f3"],
+ ["④ 灌原料、只搬砖","5 批 67 条抽取、18 条交叉核对","数字照抄不重算；未写写「未载明」","f4"],
+ ["⑤ 掉头攻击自己","16 条反方质疑、承认三点、5 条门槛","门槛未关不谈估值","f5b"],
+ ["上游 · 翻译器","四问重写、三源材料池、16 条红线","每句回指原始出处，无锚点不进片","translator"]]
+ .map(s=>`<div class="card"><b>${s[0]}</b><p>${s[1]}</p><p class="mut small">硬纪律：${s[2]}</p><button class="btn sm pri" onclick="go('${s[3]}')">进入</button></div>`).join("")}</div>
+ <h2>五步 ↔ 既有功能页映射（双向可跳）</h2><div class="tbl"><table><tr><th>步骤</th><th>映射页面</th></tr>
+ ${[["① 提问","研判清单 V1.0 · 补充问题 V2.0 · 书面说明 · 协同需求"],["② 钱在哪","产业链地图（独立）· 外链中心 · 口径冲突"],["③ 解码","产品视频位 · 口径冲突核对"],["④ 搬砖","资料库 · 审核校验 · 风险台账"],["⑤ 攻击自己","研判结论 · 研究交付 · 导出中心 · 投资测算"]]
+ .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div>
+ <div class="row"><button class="btn" onclick="go('chainmap')">打开独立产业链地图 →</button><button class="btn" onclick="go('calc')">投资测算 · 双层模型</button></div>`;
+PAGES.f1=()=>head("① 提问清单与尽调清单","24 问 + 10 类资料包。一问对一证据；问不出证据的问题删掉，拿不到证据的标为开放风险带进第五步。")
+ +`<div class="row">${["全部","已答","部分已答","未答"].map(f=>`<button class="btn sm ${f1Filter===f?"pri":""}" onclick="f1Filter='${f}';render()">${f} ${f==="全部"?24:qState.filter(q=>q.st===f).length}</button>`).join("")}
+ <span class="mut small">未答 ${qState.filter(q=>q.st==="未答").length} 问</span></div>`
+ +qState.filter(q=>f1Filter==="全部"||q.st===f1Filter).map(q=>`
+ <details class="fold" id="q-${q.id}"><summary>${q.id} · ${esc(q.q)} <span class="chip ${q.st==="已答"?"g":q.st==="未答"?"r":"a"}">${q.st}</span></summary>
+ <div class="in"><dl class="kv"><dt>为什么现在必须问</dt><dd>${q.why}</dd><dt>材料现状</dt><dd>${q.now}</dd><dt>需补最小证据</dt><dd>${q.min}</dd></dl>
+ <div class="row"><button class="btn sm pri" onclick="openReq('${q.id} ${esc(q.q)}','最小证据：${q.min}')">按最小证据发需求</button>
+ <button class="btn sm" onclick="go('f4')">查抽取记录</button><button class="btn sm" onclick="markRisk('${q.id}')">标开放风险</button></div></div></details>`).join("")
+ +`<h2>尽调清单 10 类资料包</h2><div class="grid3">${PACKS.map((p,i)=>`<div class="card"><b>资料包 ${i+1}</b><p>${p}</p><button class="btn sm" onclick="go('list1')">定位清单条目</button></div>`).join("")}</div>`;
+function markRisk(qid){const q=qState.find(x=>x.id===qid);
+ if(!risks.some(r=>r.topic.includes(qid)))risks.unshift({id:"R-"+(risks.length+1),lv:"中",topic:qid+" 开放风险："+q.q,basis:"第一步提问清单",chap:"五步法",owner:role,st:"待处置"});
+ log("标开放风险",qid,q.q);toast(qid+" 已写入风险台账（现 "+risks.length+" 项）");renderNav();}
+PAGES.f2=()=>head("② 产业链与议价权（数据底表）","6 层 × 6 列底表；图形化结构判断见独立产业链地图页，二者双向可跳。",
+ `<button class="btn pri" onclick="go('chainmap')">打开独立产业链地图 →</button><button class="btn" onclick="go('f1')">回第一步</button><button class="btn" onclick="go('f3')">进解码层</button>`)
+ +`<h2>2.1 六层数据底表</h2><div class="tbl"><table><tr><th>层级</th><th>参与者</th><th>向谁收钱 / 收什么钱</th><th>集中度与议价特征</th><th>最卡脖子的单点</th><th>依据</th></tr>
+ ${CHAIN.map((c,i)=>`<tr id="chain-row-${i}"><td><b>${c.lane.split(" ")[0]}·${c.name}</b>${c.gold?' <span class="chip gold">金框组合</span>':""}</td><td>${c.who}</td><td>${c.money}</td><td>${c.conc}</td><td><span class="chip r">卡点</span> ${c.stuck}</td><td class="small">${c.basis}</td></tr>`).join("")}</table></div>
+ <h2>四条钱流</h2><div class="panel">${MONEY.map((m,i)=>`<p><b>钱流 ${i+1}：</b>${m}</p>`).join("")}</div>
+ <h2>利润池判定（7 环节）</h2><div class="tbl"><table><tr><th>环节</th><th>收益形式</th><th>能否沉淀利润</th><th>判断理由</th></tr>
+ ${PROFIT.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><span class="chip ${p[2].includes("最优")||p[2].includes("较优")?"gold":p[2]==="否"?"r":"a"}">${p[2]}</span></td><td>${p[3]}</td></tr>`).join("")}</table></div>
+ <h2>议价权三问（5 环节）</h2><p class="mut">① 对上游能否压价 ② 对下游能否提价 ③ 同行会不会打价格战。三问全优才标「钱沉淀的地方」；问的是结构性的「能否」，不是当期毛利率。</p>
+ <div class="tbl"><table><tr><th>环节</th><th>压价</th><th>提价</th><th>价格战</th><th>判定</th></tr>
+ ${BARGAIN.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join("")}</table></div>
+ <div class="notice"><b>【判断】</b>钱最可能沉淀在「农业专用视觉资产＋场景 / 渠道组织」这一组合，而非整车制造。报告「业务先行、投资后置、首期委托制造不新建厂房」在产业逻辑上自洽；若以「建厂＋买设备＋股权控股」为投资方案，恰好押在了议价权最弱的环节。纪律：技术壁垒 ≠ 议价权，技术难不等于客户肯多付钱。</div>
+ <details class="fold"><summary>外部竞争格局参照（不作为本项目事实）</summary><div class="in"><p>Burro、全球市场规模等公开参照仅作对照，不并入项目测算、不作为本项目事实。</p><button class="btn sm" onclick="go('links')">外链中心核查政策 / 竞品</button></div></details>`;
+PAGES.f3=()=>head("③ 解码层 · 40 术语与逐句翻译","只解码不评价；免责句单独拎出；货值 ≠ 收入。")
+ +`<div class="row"><input id="termSearch" type="text" placeholder="搜索术语（如：亩次）" oninput="filterTerms()" style="min-width:200px"><span class="mut small" id="termCount">40 个术语</span>
+ <button class="btn sm" onclick="go('video')">对照产品档案</button><button class="btn sm" onclick="go('conflicts')">跳转口径冲突台</button></div>
+ <div class="tbl"><table><tr><th>术语</th><th>解码</th></tr><tbody id="termBody"></tbody></table></div>
+ <h2>逐句翻译（4 段三列）</h2><div class="tbl"><table><tr><th>原文表述</th><th>翻译</th><th>限定语（不可丢）</th></tr>
+ ${TRANSLATE.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</table></div>
+ <h2>免责句单列（4 句）</h2>${DISCLAIMERS.map(d=>`<div class="notice">${d}</div>`).join("")}`;
+function filterTerms(){const q=($("#termSearch")||{}).value||"";
+ const arr=TERMS.filter(t=>t[0].includes(q)||t[1].includes(q));
+ const b=$("#termBody");if(b)b.innerHTML=arr.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join("")||'<tr><td colspan="2">无匹配术语</td></tr>';
+ const c=$("#termCount");if(c)c.textContent="命中 "+arr.length+" 条";}
+PAGES.f4=()=>head("④ 抽取表与交叉核对","5 批 67 条抽取、18 条交叉核对、引用三档。数字照抄不重算、不换算、不合并；未写写「未载明」；强制回指第一步 Q 编号。",
+ `<button class="btn" onclick="pushCross()">批量推送异常到风险台账</button>`)
+ +`<div class="row">${["全部","明确不一致","已自洽澄清","缺失空白"].map(f=>`<button class="btn sm ${crossFilter===f?"pri":""}" onclick="crossFilter='${f}';render()">${f} ${f==="全部"?18:cross.filter(c=>c.st===f).length}</button>`).join("")}</div>
+ <h2>交叉核对（18 条）</h2><div class="tbl"><table><tr><th>编号</th><th>事项</th><th>结论</th><th>处置</th><th>操作</th></tr>
+ ${cross.filter(c=>crossFilter==="全部"||c.st===crossFilter).map(c=>`<tr id="cross-${c.id}"><td><b>${c.id}</b></td><td>${c.topic}</td>
+ <td><span class="chip ${c.st==="已自洽澄清"?"g":c.st==="缺失空白"?"grey":"r"}">${c.st}</span></td><td class="small">${c.note}</td>
+ <td>${c.st!=="已自洽澄清"?`<button class="btn sm" onclick="crossToConflict('${c.id}')">转口径冲突台</button> <button class="btn sm" onclick="crossToRisk('${c.id}')">升级风险</button>`:"—"}</td></tr>`).join("")}</table></div>
+ <h2>引用三档</h2><div class="grid3">
+ <div class="card"><span class="chip g">可直接引用</span><p>已核定、口径一致的事实。</p></div>
+ <div class="card"><span class="chip a">必须带限定语引用</span><p>价格、补贴、回本、亩次、样机、阶段表述等。</p></div>
+ <div class="card"><span class="chip r">不可当作事实引用</span><p>远期设想、外部参照、未载明事项。</p></div></div>
+ <h2>抽取表（5 批 67 条）</h2>${[1,2,3,4,5].map(b=>`<details class="fold"><summary>第 ${b} 批（${extracts.filter(e=>e.batch==="第 "+b+" 批").length} 条）</summary><div class="in">
+ <div class="tbl"><table><tr><th>编号</th><th>主题</th><th>抽取记录</th><th>回指</th><th>来源</th></tr>
+ ${extracts.filter(e=>e.batch==="第 "+b+" 批").map(e=>`<tr><td>${e.id}</td><td>${e.topic}</td><td class="small">${e.txt}</td><td><button class="btn sm" onclick="go('f1','q-${e.q}')">${e.q}</button></td><td class="small">${e.src}</td></tr>`).join("")}</table></div></div></details>`).join("")}`;
+function crossToConflict(id){const c=cross.find(x=>x.id===id);
+ if(!conflicts.some(k=>k.topic.includes(id)))conflicts.unshift({id:"K-"+(conflicts.length+1),topic:id+" "+c.topic,a:"出处 A 口径（见抽取表）",b:"出处 B 口径（见抽取表）",risk:c.note,act:"待统一动作：书面澄清后回写",st:"待统一"});
+ log("交叉核对转口径冲突",id,c.topic);toast(id+" 已转口径冲突台（现 "+conflicts.length+" 组）");renderNav();}
+function crossToRisk(id){const c=cross.find(x=>x.id===id);
+ if(!risks.some(r=>r.topic.includes(id)))risks.unshift({id:"R-"+(risks.length+1),lv:"中",topic:id+" "+c.topic,basis:"第四步交叉核对",chap:"五步法",owner:role,st:"待处置"});
+ log("交叉核对升级风险",id,c.topic);toast(id+" 已升级风险台账（现 "+risks.length+" 项）");renderNav();}
+function pushCross(){let n=0;cross.filter(c=>c.st==="明确不一致").forEach(c=>{if(!risks.some(r=>r.topic.includes(c.id))){risks.unshift({id:"R-"+(risks.length+1),lv:"中",topic:c.id+" "+c.topic,basis:"第四步批量推送",chap:"五步法",owner:role,st:"待处置"});n++;}});
+ log("批量推送异常","交叉核对","新增风险 "+n+" 项");toast("已推送 "+n+" 条异常，风险台账现 "+risks.length+" 项");renderNav();}
+PAGES.f5b=()=>{const g=gates.filter(x=>x.on).length;return head("⑤ 反方质疑与 Go/No-Go 门槛","16 条质疑（6 致命 + 6 重要 + 4 需补证）；说不出「要什么证据才能推翻我」就删；门槛未关不谈估值。",
+ `<button class="btn" onclick="downloadText('五步法全量导出.txt',exportFive())">全量导出 .txt</button><button class="btn" onclick="go('delivery')">看交付页门槛同步</button>`)
+ +`<div class="notice ${g===5?"green":"red"}"><b>Go/No-Go 门槛 ${g}/5</b>：${g===5?"五项门槛已全部满足，可进入估值谈判。":"门槛未关不谈估值——未全关之前不谈估值、不提出作价区间。"}</div>
+ <div class="panel"><h3 style="margin-top:0">5 条门槛（写进协议先决条件）</h3>
+ ${gates.map((x,i)=>`<label style="display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:40px">
+ <input type="checkbox" aria-label="${x.id} ${x.t}" ${x.on?"checked":""} onchange="toggleGate(${i},this.checked)" style="width:19px;height:19px">
+ <span><b>${x.id}</b> ${x.t}</span>${x.on?'<span class="chip g">已关</span>':'<span class="chip r">未关</span>'}</label>`).join("")}</div>
+ <h2>反方质疑（16 条）</h2>${oppose.map(o=>`<details class="fold"><summary>${o.id} · ${esc(o.t)} <span class="chip ${o.lv==="致命"?"r":o.lv==="重要"?"a":"grey"}">${o.lv}</span></summary>
+ <div class="in"><p class="mut">${o.min}</p><div class="row"><button class="btn sm pri" onclick="openReq('${o.id} ${esc(o.t)}','${o.min}')">按最小证据发需求</button>
+ <button class="btn sm" onclick="go('risks')">查风险台账</button></div></div></details>`).join("")}
+ <h2>反方也承认三点</h2><div class="grid3">
+ <div class="card">农业专用视觉资产（数据、人才、多季节验证）比资金更难复制。</div>
+ <div class="card">深农自带场景、政企与园区资源，渠道组织是相对最优环节。</div>
+ <div class="card">「业务先行、投资后置、委托制造不建厂」在产业逻辑上自洽。</div></div>
+ <h2>下一步动作（3 条）</h2><div class="panel"><p>1. 按门槛 G1–G5 逐项取证，证据齐备前不谈估值。</p><p>2. A 类齐备度由 ${stats().pct}% 提升至 80% 闸门以上。</p><p>3. 口径冲突 ${conflicts.filter(c=>c.st!=="已澄清").length} 组完成统一或书面说明。</p></div>`;};
+function toggleGate(i,on){gates[i].on=on;log("门槛勾选",gates[i].id+" "+gates[i].t,on?"已关":"未关");
+ toast(gates[i].id+(on?" 已关":" 已打开")+"，门槛 "+gates.filter(g=>g.on).length+"/5，已同步交付页");render();}
+PAGES.translator=()=>head("投资部「翻译器」· 四问与锚点护栏","翻译的不是语言，是视角。让没碰过原材料的人极短时间对齐四个判断；视频里每一句都能回指原始出处，无锚点不进片。",
+ `<button class="btn" onclick="go('video')">跳转产品视频位</button><button class="btn" onclick="go('library')">资料库</button>`)
+ +`<h2>四问重写</h2><div class="grid2">${[["① 产品是什么","视觉跟随智能转运车：以视觉跟随方式在农业场景转运物料（不提全自动/无人化）。"],
+ ["② 解决什么问题","设施农业/果园等场景的转运人力负担；净减人数与有效日带条件表述。"],
+ ["③ 用于什么场景","种植企业/合作社、家庭农场、智慧农业示范园区、农事服务中心、海外果园。"],
+ ["④ 未来的商业价值","钱沉淀在视觉资产＋渠道组织组合；收益与阶段一律带条件，门槛未关不谈估值。"]]
+ .map(q=>`<div class="card"><b>${q[0]}</b><p>${q[1]}</p></div>`).join("")}</div>
+ <h2>三源材料池</h2><div class="panel"><p>对方给到的研究材料 ／ 网上检索的对方公开素材 ／ 团队产品介绍手册——三者比对，不直接采用对方叙事顺序。</p></div>
+ <h2>端到端八步与 AI 逐层 L0–L6</h2><div class="tbl"><table><tr><th>八步</th><th>AI 层</th><th>说明</th></tr>
+ ${[["汇材","L0 输入","三源材料入池"],["定性","L1 消化","四问对齐"],["重写","L2 重写","视角翻译，收益带条件"],["生成脚本","L3 脚本","37 句旁白、5 张章节卡"],["核准","—","逐句回填锚点，任一句指不回原文即删"],["按脚本合成","L4 元素合成","二号嗓音语速 110、30 号整句字幕"],["成片验收","L5 成片","3 分 03 秒、深海军蓝 HUD"],["交付","L6 交付","锚点表随片交付"]]
+ .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
+ <h2>全片红线 16 条（逐条回指系统页面）</h2><div class="tbl"><table><tr><th>#</th><th>红线</th><th>回指</th></tr>
+ ${REDLINES.map((r,i)=>`<tr><td>${i+1}</td><td>${r}</td><td><button class="btn sm" onclick="go('${i%3===0?"conflicts":i%3===1?"f3":"video"}')">回指页面</button></td></tr>`).join("")}</table></div>
+ <div class="notice blue">制作备注：脚本段落 12、章节卡 5、红线 16、制作备注 5；时间码索引与锚点表随导出固化。</div>`;
+PAGES.chainmap=()=>{const c=CHAIN[chainSel];
+ const node=(i)=>{const n=CHAIN[i];let cls="node"+(n.gold?" goldbox":"")+(chainSel===i?" sel":"");
+  if(chainView==="钱沉淀组合"&&!n.gold)cls+=" dim";
+  return `<button class="${cls}" onclick="chainSel=${i};render()"><span class="dot" title="最卡脖子的单点"></span>
+  <div class="tt">${n.name}${n.gold?' <span class="chip gold">钱沉淀候选组合</span>':""}</div>
+  <div class="small mut">${n.who}</div><div class="small"><b>收什么钱：</b>${n.money}</div>
+  ${chainView==="卡脖子视图"?`<div class="small" style="color:var(--red)"><b>卡点：</b>${n.stuck}</div>`:""}
+  ${chainView==="钱流视图"?`<div class="small" style="color:var(--gold)"><b>钱流：</b>${n.money}</div>`:""}</button>`;};
+ return head("产业链地图 · 独立图形化视图","谁向谁收钱、钱沿哪条线流动、哪一层断了就交不了货、钱最终可能沉淀在哪个组合。数据与第二步底表同源，不另造口径。",
+ `<button class="btn" onclick="go('f2','chain-row-${chainSel}')">在底表中定位此层</button><button class="btn" onclick="go('links')">外链核查政策 / 竞品</button><button class="btn" onclick="go('f5')">回五步法总览</button><button class="btn danger" onclick="go('f5b')">门槛未关不谈估值 →</button><button class="btn pri" onclick="downloadText('产业链地图底稿.md',exportChain());log('导出地图底稿','产业链地图','Markdown 已下载')">↓ 导出地图底稿</button>`)
+ +`<div class="cards"><div class="card"><div class="n">6</div><div class="t">层节点</div></div>
+ <div class="card"><div class="n">4</div><div class="t">条钱流</div></div>
+ <div class="card warn"><div class="n">6</div><div class="t">处卡脖子单点（红点）</div></div>
+ <div class="card"><div class="n">2</div><div class="t">金框节点（钱沉淀候选组合）</div></div></div>
+ <div class="row">${["结构总览","钱流视图","卡脖子视图","钱沉淀组合"].map(v=>`<button class="btn sm ${chainView===v?"pri":""}" onclick="chainView='${v}';log('切换地图视图','产业链地图','${v}');render()">${v}</button>`).join("")}
+ <span style="flex:1"></span><button class="btn sm" onclick="chainZoom=Math.max(70,chainZoom-10);render()">－ 缩小</button>
+ <span class="b">${chainZoom}%</span><button class="btn sm" onclick="chainZoom=100;render()">还原</button>
+ <button class="btn sm" onclick="chainZoom=Math.min(130,chainZoom+10);render()">＋ 放大</button>
+ <button class="btn sm" onclick="chainSel=1;chainView='钱沉淀组合';render()">定位「钱沉淀」组合</button></div>
+ <div class="mapwrap"><div class="mapinner" style="transform:scale(${chainZoom/100});width:${10000/chainZoom}%">
+ <div class="band gold"><b>技术方并行钱流</b>（金色虚线）：① 有偿技术开发费 120 万元（已实现）→ ② 技术许可费 / 销售分成 → ③ 远期知识产权作价入股 · 与整机钱流并行，不等于整机销售收入</div>
+ <div class="lanes">
+  <div class="lane-t">上游 UPSTREAM</div><div class="lane">${node(0)}${node(1)}</div>
+  <div class="flowcol"><div><div class="arr">→</div>交付 / 供给流</div><div class="money"><div class="arr">←</div>钱流（货款）</div></div>
+  <div class="lane">${node(2)}${node(3)}${node(4)}</div>
+  <div class="flowcol"><div><div class="arr">→</div>交付 / 服务流</div><div class="money"><div class="arr">←</div>购机款 / 租赁费 / 服务费</div></div>
+  <div class="lane">${node(5)}</div>
+ </div>
+ <div class="small" style="text-align:center;color:var(--gold);margin:6px 0">┄ 农业专用视觉模型与场景数据 ＋ 渠道与客户组织（深农位置）：组合才是钱沉淀处 ┄</div>
+ <div class="band grey"><b>政府端补贴</b>：中央财政最高 1000 元/台，按 9.5 万元参考价仅占 1.05%，几乎不改变钱流；150 kg 未获补贴资格。</div>
+ </div></div>
+ <p class="small mut">图例：蓝线＝交付／供给流；金虚线＝钱流；<span style="color:var(--red)">●</span> 红点＝最卡脖子单点；金框＝钱沉淀候选组合（相对最优，非三问全优）。中游三节点自上而下为研发与定型、制造与集成、渠道与运营。</p>
+ <div class="panel"><h3 style="margin-top:0">层详情 · ${c.lane.split(" ")[0]}·${c.name}</h3>
+ <dl class="kv"><dt>参与者</dt><dd>${c.who}</dd><dt>收什么钱</dt><dd>${c.money}</dd><dt>集中度</dt><dd>${c.conc}</dd>
+ <dt>最卡脖子的单点</dt><dd>${c.stuck}</dd><dt>材料依据</dt><dd>${c.basis}</dd>
+ <dt>议价权三问</dt><dd>${(BARGAIN.find(b=>c.name.includes(b[0].slice(0,4))||b[0].includes(c.name.slice(0,4)))||["—","见第二步底表","","",""])[4]||"见第二步底表"}</dd></dl>
+ <div class="row"><button class="btn sm pri" onclick="openReq('产业链卡点 · ${c.name}','卡点：${c.stuck}。请提供最小证据。')">按卡点发起资料需求</button>
+ <button class="btn sm" onclick="go('f1')">关联必答问题（第一步）</button></div></div>
+ <details class="fold"><summary>钱流主线（4 条）</summary><div class="in">${MONEY.map((m,i)=>`<p><b>钱流 ${i+1}：</b>${m}</p>`).join("")}</div></details>
+ <details class="fold"><summary>卡脖子单点（6 处）</summary><div class="in">${CHAIN.map((n,i)=>`<div class="row" style="justify-content:space-between"><span><b>${n.name}</b>：${n.stuck}</span><button class="btn sm" onclick="chainSel=${i};render();window.scrollTo({top:300,behavior:'smooth'})">定位节点</button></div>`).join("")}</div></details>
+ <details class="fold"><summary>利润池判定（7 环节）</summary><div class="in"><div class="tbl"><table><tr><th>环节</th><th>收益形式</th><th>能否沉淀</th><th>判断理由</th></tr>
+ ${PROFIT.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join("")}</table></div></div></details>
+ <details class="fold"><summary>依据与口径纪律 / 外部参照</summary><div class="in"><p>逐节点依据见层详情；来源分层：材料事实 / 判断 / 外部参照。外部竞争格局参照（Burro 等）<b>不作为本项目事实</b>。</p>
+ <button class="btn sm" onclick="go('links')">外链中心</button></div></details>
+ <div class="notice"><b>【判断】</b>钱最可能沉淀在「农业专用视觉资产＋场景 / 渠道组织」组合，而非整车制造；严格意义上三问全优的环节目前不存在。</div>`;};
+PAGES.conflicts=()=>head("口径冲突与数据核对台","15 组多口径事项：挂接 A / B 口径出处、差异与风险、待统一动作。不自动「调和」不同时点、不同口径的矛盾。",
+ `<button class="btn" onclick="go('exports')">导出核对表</button>`)
+ +`<div class="row">${["全部","待统一","需书面说明","已澄清"].map(f=>`<button class="btn sm ${confTab===f?"pri":""}" onclick="confTab='${f}';render()">${f} ${f==="全部"?conflicts.length:conflicts.filter(c=>c.st===f).length}</button>`).join("")}</div>
+ <div class="tbl"><table><tr><th>编号 / 事项</th><th>A 口径</th><th>B 口径</th><th>差异与风险</th><th>待统一动作</th><th>状态</th><th>操作</th></tr>
+ ${conflicts.filter(c=>confTab==="全部"||c.st===confTab).map(c=>`<tr><td><b>${c.id}</b><br>${esc(c.topic)}</td><td>${esc(c.a)}</td><td>${esc(c.b)}</td><td>${esc(c.risk)}</td><td>${esc(c.act)}</td>
+ <td><span class="chip ${c.st==="已澄清"?"g":c.st==="待统一"?"r":"a"}">${c.st}</span></td>
+ <td><button class="btn sm" onclick="openReq('${c.id} ${esc(c.topic)} 口径澄清','${esc(c.act)}')">发起澄清</button>
+ ${c.st!=="已澄清"?`<button class="btn sm" onclick="clarify('${c.id}')">标记已澄清</button>`:""}</td></tr>`).join("")}</table></div>`;
+function clarify(id){conflicts.find(c=>c.id===id).st="已澄清";log("口径澄清",id,"已澄清");toast(id+" 已标记已澄清");render();}
+PAGES.risks=()=>head("风险台账（Red Flag）",risks.length+" 项分级风险：来自情况说明待补事项、五步法开放风险与反方质疑。",
+ `<button class="btn" onclick="go('exports')">导出风险台账</button>`)
+ +`<div class="cards"><div class="card warn"><div class="n">${risks.filter(r=>r.lv==="高").length}</div><div class="t">高风险</div></div>
+ <div class="card"><div class="n">${risks.filter(r=>r.lv==="中").length}</div><div class="t">中风险</div></div>
+ <div class="card ok"><div class="n">${risks.filter(r=>r.lv==="低").length}</div><div class="t">低风险</div></div></div>
+ <div class="tbl"><table><tr><th>编号</th><th>等级</th><th>事项</th><th>依据</th><th>影响章节</th><th>责任方</th><th>处置状态</th></tr>
+ ${risks.map((r,i)=>`<tr><td><b>${r.id}</b></td><td><span class="chip ${r.lv==="高"?"r":r.lv==="中"?"a":"g"}">${r.lv}</span></td><td>${esc(r.topic)}</td><td class="small">${esc(r.basis)}</td><td>${r.chap}</td><td class="small">${r.owner}</td>
+ <td><select aria-label="${r.id} 处置状态" onchange="risks[${i}].st=this.value;log('风险处置','${r.id}',this.value);toast('${r.id} 状态已更新')">${["待处置","处置中","监测","已关闭"].map(s=>`<option ${s===r.st?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`;
+PAGES.conclusion=()=>{const s=stats();return head("研判结论 · 投资立项建议书","13 模块结论（V1.0 九章 + V2.0 四模块）、8 项待决、4 阶段分期出资条件。不预设评估结论、不提出作价区间。",
+ `<button class="btn pri" onclick="toast('建议书摘要已生成，见下方与导出中心')">生成建议书摘要</button><button class="btn" onclick="go('exports')">导出结论</button>`)
+ +gateBanner()
+ +`<div class="grid2">${CONCL_MODS.map((m,i)=>{const st=i%4===0?"存疑":i%4===1?"待补":"已验证（部分）";
+   return `<div class="card"><b>模块 ${i+1} · ${m}</b> <span class="chip ${st.startsWith("已")?"g":st==="存疑"?"a":"r"}">${st}</span>
+   <p class="mut small">${st==="待补"?"关键证据未齐，结论暂缓；缺件见催办单。":st==="存疑"?"存在口径冲突或开放风险，须书面澄清。":"已验证部分可引用（带限定语），未载明事项单列。"}</p></div>`;}).join("")}</div>
+ <h2>待决事项（8 项）</h2><div class="panel">${PENDINGS.map((p,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>待决 ${i+1}</b> ${p}</div>`).join("")}</div>
+ <h2>分期出资条件（4 阶段）</h2><div class="tbl"><table><tr><th>阶段</th><th>触发条件</th><th>投入口径</th></tr>
+ ${MILESTONES.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join("")}</table></div>
+ <div class="notice">当前 A 类齐备度 ${s.pct}%（闸门 80%）、门槛 ${gates.filter(g=>g.on).length}/5。建议书结论以证据齐备与门槛关闭为前提；前期 8000 万元 A 轮规划不属于本阶段投入要求。</div>`;};
+PAGES.delivery=()=>{const g=gates.filter(x=>x.on).length;return head("研究留存 · 成果交付 · 全周期留痕","按项目整体沉淀研究过程与结果，支持不同研究人员之间在线移交；A 类齐备度作为立项建议书闸门。",
+ `<button class="btn pri" onclick="handover()">发起成果移交</button><button class="btn" onclick="go('exports')">导出固化</button>`)
+ +gateBanner()
+ +`<div class="panel"><h3 style="margin-top:0">Go/No-Go 门槛（与第五步实时同步）</h3>
+ ${gates.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${x.id}</b> ${x.t} ${x.on?'<span class="chip g">已关</span>':'<span class="chip r">未关</span>'}</div>`).join("")}
+ <p class="${g===5?"":"mut"}">${g===5?"<b>五项门槛已全部满足</b>，可进入估值谈判。":"门槛未全关：不谈估值、不提出作价区间。"} <button class="btn sm" onclick="go('f5b')">去第五步勾选</button></p></div>
+ <h2>版本链</h2><div class="tbl"><table><tr><th>版本</th><th>主题</th><th>主要增量</th></tr>
+ ${[["V1","清单内嵌","九章 54 项 + 第十章 9 条 = 63 项"],["V2","双轮清单","四模块 58 项、A 类闸门"],["V3","协同与分析","需求往返、审核、催办、冲突、风险、结论、移交、导出"],["V4","外部资源","9 份回馈归档、外链中心、视频位"],["V5","交互层","快捷导航、折叠面板、回到顶部"],["V6","方法论显式化","五步法工作区、翻译器、编号互链、门槛同步"],["V6.1–V6.2","产业链地图独立化","独立图形页、4 视图、底稿导出"],["V6.3","投资测算独立页","双层模型、4 图、10 参数、导出 9 类"]]
+ .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
+ <h2>全周期留痕（${logs.length} 条）</h2><div class="tbl"><table><tr><th>时间</th><th>角色</th><th>动作</th><th>对象</th><th>结果</th></tr>
+ ${logs.map(l=>`<tr><td class="small">${l[0]}</td><td class="small">${l[1]}</td><td>${l[2]}</td><td class="small">${esc(l[3])}</td><td class="small">${esc(l[4])}</td></tr>`).join("")}</table></div>
+ <p class="mut small">交互状态仅存内存（本期无后端）；正式留档走导出固化。刷新后交互状态重置。</p>`;};
+function handover(){log("成果移交","研究交付","移交记录已生成，含版本链与留痕");toast("移交记录已生成并写入留痕");render();}
+function downloadText(name,text){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function exportChain(){return "# 产业链地图底稿\n\n## 6 层结构与卡脖子单点\n"+CHAIN.map(c=>`- ${c.lane.split(" ")[0]}·${c.name}：${c.who}；收什么钱：${c.money}；卡点：${c.stuck}；依据：${c.basis}`).join("\n")
+ +"\n\n## 4 条钱流\n"+MONEY.map((m,i)=>(i+1)+". "+m).join("\n")
+ +"\n\n## 5 环节议价权三问\n"+BARGAIN.map(b=>`- ${b[0]}：压价 ${b[1]} / 提价 ${b[2]} / 价格战 ${b[3]} → ${b[4]}`).join("\n")
+ +"\n\n## 7 环节利润池\n"+PROFIT.map(p=>`- ${p[0]}：${p[2]}（${p[3]}）`).join("\n")
+ +"\n\n【判断】钱最可能沉淀在「农业专用视觉资产＋场景/渠道组织」组合，而非整车制造。\n外部参照不作为本项目事实。\n";}
+function exportFive(){return "五步法投资梳理（全量）\n\n24 问：\n"+qState.map(q=>q.id+" "+q.q+" ["+q.st+"]").join("\n")
+ +"\n\n16 条反方质疑：\n"+oppose.map(o=>o.id+" ["+o.lv+"] "+o.t).join("\n")
+ +"\n\nGo/No-Go 门槛 "+gates.filter(g=>g.on).length+"/5：\n"+gates.map(g=>g.id+" "+g.t+" ["+(g.on?"已关":"未关")+"]").join("\n")
+ +"\n\n门槛未关不谈估值。\n";}
+function exportCalc(){const a=calcA();const b1=calc.b1Price/(calc.b1Save*calc.b1coef);
+ return "# 投资测算底稿\n\n【测算声明】参数化情景测算，不是可研报告结论，不构成估值、出资或报价依据。门槛没关之前不谈估值。\n\n"
+ +"参数：首期投入 "+calc.I0+" 万元【假设】，含税单价 "+calc.P+" 万元/台，增值税 "+calc.vat+"%，期间费用率 "+calc.fee+"%【假设】，所得税 "+calc.tax+"%【假设】，销量 100/110/120/130/140 台（合计 600 台）。\n"
+ +"C(Q)=6.2×Q^(-α)，α="+ALPHA.toFixed(4)+"，C(100)="+costQ(100).toFixed(2)+" 万元，C(600)="+costQ(600).toFixed(2)+" 万元。\n\n"
+ +"| 年 | 销量 | 不含税收入 | 制造成本 | 期间费用 | 税后净利 | 累计净现金流 |\n|---|---|---|---|---|---|---|\n"
+ +a.rows.map(r=>`| ${r.y} | ${r.Q} | ${r.rev.toFixed(1)} | ${r.mc.toFixed(1)} | ${r.fee.toFixed(1)} | ${r.net.toFixed(1)} | ${r.cum.toFixed(1)} |`).join("\n")
+ +"\n\n静态股权回收期："+(a.payback?a.payback.toFixed(2)+" 年":">5 年（五年内未回收）")
+ +"\n单机客户自购回本："+b1.toFixed(2)+" 年（"+calc.b1Price+" ÷ "+(calc.b1Save*calc.b1coef).toFixed(2)+"）"
+ +"\n有效日保本：约 "+Math.round(108*300/calc.b2Fee)+" 日（日费 "+calc.b2Fee+" 元，9.5 万方案）\n";}
+const EXPORTS=[
+ ["资料包目录",()=>"# 资料包目录\n\n"+LIBRARY.map((f,i)=>(i+1)+". "+f).join("\n")+"\n\n产品介绍视频位：待指定视频文件。资料挂接 85 项。\n"],
+ ["齐备度校验清单",()=>{const s=stats();return "# A 类齐备度校验清单\n\nA 类 "+s.aOk+"/"+s.aTotal+" = "+s.pct+"%（闸门 80%），待补缺件 "+s.gap+" 条。\n\n"+items.map(i=>`- [${OK.has(i.status)?"x":" "}] ${i.id} ${i.name}（${i.pri} 类，${i.status}）`).join("\n")+"\n";}],
+ ["缺件催办单",()=>"# 缺件催办单\n\n"+duns.map(d=>`- ${d.id} ${d.owner}：缺件 ${d.count} 条（A 类 ${d.aCount}），截止 ${d.due}${d.over?"，逾期 "+d.over+" 天":""}；条目 ${d.items.join("、")}`).join("\n")+"\n"],
+ ["口径冲突核对表",()=>"# 口径冲突核对表\n\n"+conflicts.map(c=>`- ${c.id} ${c.topic}：A「${c.a}」/ B「${c.b}」；风险：${c.risk}；动作：${c.act}；状态：${c.st}`).join("\n")+"\n"],
+ ["风险台账",()=>"# 风险台账\n\n"+risks.map(r=>`- ${r.id} [${r.lv}] ${r.topic}；依据：${r.basis}；责任方：${r.owner}；状态：${r.st}`).join("\n")+"\n"],
+ ["研判结论摘要",()=>"# 研判结论摘要\n\n13 模块："+CONCL_MODS.join("、")+"\n待决 8 项："+PENDINGS.join("；")+"\n分期出资 4 阶段："+MILESTONES.map(m=>m[0]+"（"+m[1]+"）").join("；")+"\n门槛 "+gates.filter(g=>g.on).length+"/5，门槛未关不谈估值。\n"],
+ ["五步法投资梳理",()=>exportFive()],
+ ["产业链地图底稿",()=>exportChain()],
+ ["投资测算底稿",()=>exportCalc()]];
+let expSel=0;
+PAGES.exports=()=>head("导出中心","9 类导出项：预览、复制、下载 .md；导出动作写入全周期留痕。")
+ +`<div class="row">${EXPORTS.map((e,i)=>`<button class="btn sm ${expSel===i?"pri":""}" onclick="expSel=${i};render()">${i+1}. ${e[0]}</button>`).join("")}</div>
+ <div class="panel"><div class="row" style="margin-top:0"><b>${expSel+1}. ${EXPORTS[expSel][0]}</b><span style="flex:1"></span>
+ <button class="btn sm" onclick="copyExport()">复制</button>
+ <button class="btn sm pri" onclick="downloadText('${EXPORTS[expSel][0]}.md',EXPORTS[expSel][1]());log('导出','${EXPORTS[expSel][0]}','Markdown 已下载');toast('已下载 ${EXPORTS[expSel][0]}.md')">下载 .md</button></div>
+ <pre class="md">${esc(EXPORTS[expSel][1]())}</pre></div>`;
+function copyExport(){const t=EXPORTS[expSel][1]();
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("已复制到剪贴板"),()=>toast("复制失败，请用下载"));
+ else toast("当前环境不支持复制，请用下载");
+ log("导出复制",EXPORTS[expSel][0],"已复制");}
+/* ---- 投资测算 ---- */
+const PARAMS=[["I0","首期股权投入 I₀（万元）【假设】"],["P","含税单价 P（万元/台）"],["vat","增值税率（%）"],["fee","期间费用率（%）【假设】"],["tax","所得税率（%）【假设】"],
+ ["b1Price","B1 购机价（万元）"],["b1Save","B1 年净节工收益（万元）"],["b2Fee","B2 日收费（元）"],["b2Days","B2 年有效日（日）"],["b3Q","B3 目标批量 Q（台）"]];
+function setScenario(name){calc.scenario=name;
+ if(name==="基准")Object.assign(calc,{I0:600,P:8.5,vat:13,fee:25,tax:25});
+ if(name==="审慎")Object.assign(calc,{I0:1000,P:8.0,fee:32});
+ if(name==="乐观")Object.assign(calc,{I0:400,P:9.5,fee:18});
+ log("测算情景切换","投资测算",name);render();}
+function chartA(a){const W=720,H=340,L=52,R=56,T=18,B=38,iw=W-L-R,ih=H-T-B;
+ const maxV=Math.max(...a.rows.map(r=>Math.max(r.rev,r.total)))*1.12;
+ const cumMin=Math.min(-calc.I0,...a.rows.map(r=>r.cum)),cumMax=Math.max(80,...a.rows.map(r=>r.cum));
+ const y=v=>T+ih-(v/maxV)*ih, yc=v=>T+ih-((v-cumMin)/(cumMax-cumMin))*ih;
+ const gw=iw/5,bw=gw/4.6;let s="";
+ a.rows.forEach((r,i)=>{const x=L+gw*i+gw*0.14;
+  [["#1457c8",r.rev],["#e8833a",r.total],["#2e9e5b",r.net]].forEach((b,k)=>{
+   s+=`<rect x="${x+bw*k}" y="${y(Math.max(b[1],0))}" width="${bw-2}" height="${Math.max(ih-(y(Math.max(b[1],0))-T),0)}" fill="${b[0]}" rx="2"><title>第${r.y}年 ${b[1].toFixed(1)} 万元</title></rect>`;});
+  s+=`<text x="${L+gw*i+gw/2}" y="${H-14}" text-anchor="middle" font-size="12" fill="#64748f">第${r.y}年 ${r.Q}台</text>`;});
+ const pts=a.rows.map((r,i)=>`${L+gw*i+gw/2},${yc(r.cum)}`).join(" ");
+ s+=`<line x1="${L}" x2="${W-R}" y1="${yc(0)}" y2="${yc(0)}" stroke="#c92a2a" stroke-width="1.6"/>`;
+ s+=`<polyline points="${pts}" fill="none" stroke="#0b3d91" stroke-width="2.4" stroke-dasharray="6 3"/>`;
+ a.rows.forEach((r,i)=>{s+=`<circle cx="${L+gw*i+gw/2}" cy="${yc(r.cum)}" r="4" fill="#0b3d91"><title>累计 ${r.cum.toFixed(1)} 万元</title></circle>`;});
+ if(a.payback){const i=Math.floor(a.payback),frac=a.payback-i;
+  const x=L+gw*(i-0.5+frac)+gw/2;s+=`<circle cx="${x}" cy="${yc(0)}" r="8" fill="none" stroke="#c92a2a" stroke-width="2.4"/><text x="${x}" y="${yc(0)-14}" text-anchor="middle" font-size="12" fill="#c92a2a">回本 ${a.payback.toFixed(2)} 年</text>`;}
+ s+=`<text x="${L}" y="14" font-size="12" fill="#64748f">左轴 万元：■不含税收入 ■总成本 ■税后净利</text><text x="${W-R}" y="14" text-anchor="end" font-size="12" fill="#0b3d91">右轴：累计净现金流</text>`;
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="股权五年收入成本利润与累计现金流图">${s}</svg>`;}
+function lineChart(series,xMax,yMax,xLabel,marks){const W=720,H=300,L=52,R=20,T=18,B=38,iw=W-L-R,ih=H-T-B;
+ const X=v=>L+v/xMax*iw,Y=v=>T+ih-v/yMax*ih;let s="";
+ s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ih}" stroke="#dbe4f0"/><line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" stroke="#dbe4f0"/>`;
+ series.forEach(sr=>{const pts=sr.pts.map(p=>X(p[0])+","+Y(p[1])).join(" ");
+  s+=`<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="2.4" ${sr.dash?'stroke-dasharray="6 3"':""}/>`;
+  const last=sr.pts[sr.pts.length-1];s+=`<text x="${Math.min(X(last[0])+6,W-150)}" y="${Y(last[1])-4}" font-size="12" fill="${sr.color}">${sr.name}</text>`;});
+ (marks||[]).forEach(m=>{s+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${T+ih}" stroke="#c92a2a" stroke-dasharray="4 3"/><text x="${X(m.x)+5}" y="${T+14}" font-size="12" fill="#c92a2a">${m.label}</text>`;});
+ s+=`<text x="${W-R}" y="${H-10}" text-anchor="end" font-size="12" fill="#64748f">${xLabel}</text>`;
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;}
+function calcBody(){const a=calcA();
+ const b1=calc.b1Price/(calc.b1Save*calc.b1coef);
+ const F=108*300,be95=F/calc.b2Fee,be65=be95*0.815,netB2=(calc.b2Days*calc.b2Fee-F)/10000;
+ const qs=[1,50,100,200,600];
+ const b1Series=[["基准 80% 兑现率",1,"#1457c8"],["兑现率 60%",0.72,"#e8833a"],["仅净减 1 人",0.19,"#c92a2a"]]
+  .map(s=>({name:s[0],color:s[2],pts:[[0,0],[8,calc.b1Save*s[1]*8]]}));
+ return `<div class="cards">
+ <div class="card"><div class="n">${a.payback?a.payback.toFixed(2)+" 年":">5 年"}</div><div class="t">A 静态股权回收期（${calc.scenario}情景）</div></div>
+ <div class="card"><div class="n">${a.totalNet.toFixed(0)} 万</div><div class="t">五年税后净利合计 · 期末累计 ${a.rows[4].cum>=0?"+":""}${a.rows[4].cum.toFixed(0)} 万元</div></div>
+ <div class="card"><div class="n">${b1.toFixed(2)} 年</div><div class="t">B1 单机客户自购回本</div></div>
+ <div class="card"><div class="n">${Math.round(be95)} 日</div><div class="t">B2 有效日保本（9.5 万方案；6.5 万方案约 ${Math.round(be65)} 日）</div></div>
+ <div class="card"><div class="n">${costQ(calc.b3Q).toFixed(2)} 万</div><div class="t">B3 C(${calc.b3Q}) 单台成本（较 6.20 万降 ${((1-costQ(calc.b3Q)/6.2)*100).toFixed(1)}%）</div></div></div>
+ <h2>A 层 · 股权五年模型</h2>${chartA(a)}
+ <div class="tbl"><table><tr><th>年</th><th>销量</th><th>C(Q) 万/台</th><th>不含税收入</th><th>制造成本</th><th>期间费用</th><th>税后净利</th><th>累计净现金流</th></tr>
+ ${a.rows.map(r=>`<tr><td>第 ${r.y} 年</td><td>${r.Q} 台</td><td>${r.C.toFixed(2)}</td><td>${r.rev.toFixed(1)}</td><td>${r.mc.toFixed(1)}</td><td>${r.fee.toFixed(1)}</td><td>${r.net.toFixed(1)}</td><td><b>${r.cum.toFixed(1)}</b></td></tr>`).join("")}</table></div>
+ <p class="mut small">公式：C(Q)=6.2×Q^(−α)，α=ln(6.2/4.25)/ln(100)≈${ALPHA.toFixed(4)}；不含税收入=含税收入/(1+增值税率)；税后净利=(不含税收入−制造成本−期间费用)×(1−所得税率)；累计净现金流=Σ税后净利−I₀。不含折旧加回、营运资金与残值，为简化静态口径。销量路径 100/110/120/130/140 台合计 600 台，对齐报告「五年 600 台 / 5700 万元装备销售」，逐年拆分为【假设】。</p>
+ <h2>B1 · 单机客户自购回本</h2>
+ <div class="row">${[["基准（80% 兑现）",1],["兑现率 60%",0.72],["仅净减 1 人",0.19]].map(s=>`<button class="btn sm ${calc.b1coef===s[1]?"pri":""}" onclick="calc.b1coef=${s[1]};log('B1 情景切换','投资测算','${s[0]}');renderCalcBody()">${s[0]}</button>`).join("")}</div>
+ ${lineChart(b1Series.concat([{name:"购机价 "+calc.b1Price+" 万",color:"#64748f",dash:true,pts:[[0,calc.b1Price],[8,calc.b1Price]]}]),8,Math.max(calc.b1Save*8,calc.b1Price*1.4),"年（累计节工收益，万元）",[{x:Math.min(b1,8),label:"回本 "+b1.toFixed(2)+" 年"}])}
+ <p class="mut small">默认 9.5 ÷ 5.89 = 1.61 年，与报告表 3-9 重点场景 1.61–1.78 年一致；5.89 万元已含 80% 现金兑现率与年运行预算 5000 元假设，不再重复扣减。60% 兑现率报告区间 2.21–2.45 年，仅净减 1 人 6.84–10.00 年；情景系数按报告区间中值反推，属自建换算。</p>
+ <h2>B2 · 单机按有效作业日盈亏平衡</h2>
+ ${lineChart([{name:"年净现金（万元）",color:"#1457c8",pts:[[0,-F/10000],[160,(160*calc.b2Fee-F)/10000]]},
+ {name:"保本线",color:"#64748f",dash:true,pts:[[0,0],[160,0]]}],160,Math.max(2,(160*calc.b2Fee-F)/10000*1.15),"有效作业日",[{x:be95,label:"保本 "+Math.round(be95)+" 日"}])}
+ <p class="mut small">报告表 6-4：9.5 万元方案按 120 个有效日保本 108 日、年经济收益 0.31 万元；保本日价 274.3 / 222.4 元；建议日收费 280–320 元。当前 ${calc.b2Days} 日 × ${calc.b2Fee} 元的自建模型年净现金约 ${netB2.toFixed(2)} 万元，与报告 0.31 万元口径不同，不并入报告数字。</p>
+ <h2>B3 · 规模降本曲线 C(Q)（同时驱动 A 层制造成本）</h2>
+ ${lineChart([{name:"C(Q) 万元/台",color:"#1457c8",pts:Array.from({length:31},(_,i)=>{const q=1+i*20;return[q,costQ(q)];})}],600,6.8,"年批量 Q（台）",[{x:100,label:"C(100)=4.25 万"}])}
+ <div class="tbl"><table><tr><th>年批量 Q</th><th>C(Q) 万元/台</th><th>较 6.20 万降幅</th><th>口径</th></tr>
+ ${qs.map(q=>`<tr><td>${q} 台</td><td>${costQ(q).toFixed(2)}</td><td>${((1-costQ(q)/6.2)*100).toFixed(1)}%</td><td>${q===1?"报告锚点":q===100?"报告目标成本锚点":q===200?"报告 200 台/年规划":q===600?"报告五年 600 台":"自建外推"}</td></tr>`).join("")}</table></div>
+ <p class="mut small">曲线为两点拟合的幂律外推，非报告数据；4.25 万元是目标成本而非已实现成本，对应 Q15 仍为未答。</p>`;}
+function renderCalcBody(){const el=$("#calcBody");if(el)el.innerHTML=calcBody();}
+PAGES.calc=()=>head("投资测算 · 双层模型","产业链地图解决「钱在哪」，本页解决「钱多久回来」。A 股权回收期与 B 单机回本口径不同，不可相加、不可互相替代；B2 问的是保本日数而非回本年数。",
+ `<button class="btn" onclick="go('f5b')">第五步 Go/No-Go 门槛</button><button class="btn" onclick="go('chainmap')">产业链地图</button><button class="btn" onclick="go('f2')">第二步产业链</button><button class="btn pri" onclick="downloadText('投资测算底稿.md',exportCalc());log('导出测算底稿','投资测算','Markdown 已下载')">↓ 导出测算底稿</button>`)
+ +`<div class="notice red"><b>【测算声明】</b>本页全部结果为参数化情景测算，不是可研报告结论，不构成估值、出资或报价依据。报告第 11 章明确「完整五年财务模型仍待补充」，并声明「不预设评估结论，亦不提出作价区间」；前期 8000 万元 A 轮融资规划不属于本阶段投入要求。凡取自报告的数字均标注出处，凡为测算假设的均标注【假设】。<b>门槛没关之前不谈估值。</b></div>
+ <div class="row"><b>A 层情景：</b>${[["基准","600 万 / 8.5 万 / 25% → 4.65 年"],["审慎","1000 万 / 8.0 万 / 32% → 五年未回收"],["乐观","400 万 / 9.5 万 / 18% → 1.91 年"]]
+ .map(s=>`<button class="btn sm ${calc.scenario===s[0]?"pri":""}" onclick="setScenario('${s[0]}')">${s[0]}（${s[1]}）</button>`).join("")}</div>
+ <div class="panel"><h3 style="margin-top:0">10 个可调参数（实时重算）</h3><div class="params">
+ ${PARAMS.map(p=>`<label>${p[1]}<input type="number" step="any" value="${calc[p[0]]}" aria-label="${p[1]}" oninput="calc.${p[0]}=parseFloat(this.value)||0;calc.scenario='自定义';renderCalcBody()"></label>`).join("")}
+ </div><p class="mut small">含税单价取报告可成交价带 8.00–9.50 万元（9.5 万为参考价）；增值税 13% 为报告示例税率，非经核实的实际税务口径。</p></div>
+ <div id="calcBody">${calcBody()}</div>
+ <details class="fold"><summary>报告原文锚点（不可被测算覆盖）</summary><div class="in"><div class="tbl"><table><tr><th>锚点</th><th>报告数字 / 原文</th><th>出处</th></tr>
+ ${[["单台成本","6.2 万 → 100 台级目标成本 4.25 万，降 31.5%","表 8-1、PDF 页 45–46；Q15 未答"],
+ ["价格","9.5 万含税参考价；可成交带 8.00–9.50 万；客户 1.5 年回本上限 8.00–8.83 万","第 6 章、PDF 页 37"],
+ ["制造经营空间","415.7 万元 / 49.4%，尚需覆盖渠道、研发、技术使用、质保、售后及管理","表 8-2、PDF 页 46"],
+ ["五年规模","五年 600 台、5700 万元装备销售；首年 100 台；200 台/年","PDF 页 15、37、41"],
+ ["客户回本","1.61–1.78 年；兑现率 60% 为 2.21–2.45 年；仅净减 1 人 6.84–10.00 年","表 3-9 / 3-10"],
+ ["服务化保本","120 日 / 保本 108 日 / 年经济收益 0.31 万元；保本日价 274.3 / 222.4 元","表 6-4、PDF 页 21、39"],
+ ["缺口与纪律","完整五年财务模型仍待补充；不预设评估结论、不提作价区间；8000 万 A 轮非本阶段投入要求","第 11 章、第 9 章、PDF 页 46"]]
+ .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</table></div></div></details>`;
+/* ============ 渲染入口 ============ */
+function render(){$("#page").innerHTML=(PAGES[cur]||PAGES.overview)();
+ if(cur==="list1"||cur==="list2")renderListBody();
+ if(cur==="f3")filterTerms();}
+renderNav();render();
+</script>
+</body>
+</html>
